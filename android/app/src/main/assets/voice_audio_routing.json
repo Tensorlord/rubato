@@ -1,0 +1,10 @@
+{
+  "schema": "voice-audio-routing-v2",
+  "routeReleaseDeadlineMs": 1000,
+  "routeQuietIntervalMs": 750,
+  "wakeRearmWithoutReleaseDeadlineMs": 2000,
+  "automaticAcquisitionAttemptsPerEligibilityEvent": 1,
+  "unknownStateSnapshotRetries": 0,
+  "firstLiveFrameDeadlineMs": 3000,
+  "headsetCommandCaptureEnabled": true
+}

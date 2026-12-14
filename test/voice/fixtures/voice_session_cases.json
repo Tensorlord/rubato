@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "cases": {
+    "wakeDisabledDuringCommand": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "wakeOff", "demand": true, "cancelled": false},
+      {"action": "microphoneReleased", "demand": true, "lease": true},
+      {"action": "routeReleased", "demand": false, "lease": false}
+    ],
+    "nativeStopWithActivityAlive": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "stop", "stopped": true, "cancelled": true, "demand": true},
+      {"action": "visible", "stopped": true, "cancelled": true},
+      {"action": "microphoneReleased", "demand": true},
+      {"action": "routeReleased", "demand": false, "lease": false}
+    ],
+    "foregroundServiceUnavailable": [
+      {"action": "activityReady"},
+      {"action": "beginRoute", "lease": true, "serviceBound": false},
+      {"action": "hidden", "cancelled": true},
+      {"action": "microphoneReleased", "lease": true},
+      {"action": "routeReleased", "lease": false},
+      {"action": "beginRoute", "lease": false}
+    ],
+    "oldServiceDestroyedAfterNewSession": [
+      {"action": "ready"},
+      {"action": "newService"},
+      {"action": "beginRoute", "lease": true, "serviceBound": true},
+      {"action": "oldServiceDestroyed", "lease": true, "cancelled": false},
+      {"action": "hidden", "cancelled": false}
+    ],
+    "stopOrLogoutWhileSuspended": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "hidden", "cancelled": false},
+      {"action": "logout", "cancelled": true, "demand": true},
+      {"action": "stop", "stopped": true, "demand": true},
+      {"action": "routeUnavailable", "lease": false, "demand": false},
+      {"action": "login", "stopped": true, "demand": false}
+    ],
+    "clearingExpiryWithStuckReader": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "wakeOff", "demand": true},
+      {"action": "routeUnavailable", "lease": false, "demand": false},
+      {"action": "beginRejected", "lease": false},
+      {"action": "microphoneReleased"},
+      {"action": "beginRoute", "lease": true}
+    ],
+    "staleCaptureRelease": [
+      {"action": "ready"},
+      {"action": "beginRoute"},
+      {"action": "microphoneReleased"},
+      {"action": "routeReleased", "lease": false},
+      {"action": "beginRoute", "lease": true},
+      {"action": "oldCaptureReleased", "lease": true},
+      {"action": "wakeOff", "demand": true}
+    ],
+    "oldServiceOwnsOldLease": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "newService"},
+      {"action": "oldServiceDestroyed", "lease": true, "cancelled": true}
+    ],
+    "routeSettlesBeforeMicrophoneRelease": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "wakeOff", "demand": true},
+      {"action": "routeReleased", "lease": true, "demand": true},
+      {"action": "microphoneReleased", "lease": false, "demand": false}
+    ],
+    "plannedStopRetiresService": [
+      {"action": "ready"},
+      {"action": "serviceRetired"},
+      {"action": "hidden"},
+      {"action": "beginRoute", "lease": false},
+      {"action": "visible"},
+      {"action": "beginRoute", "lease": true, "serviceBound": false}
+    ],
+    "permissionLossRetainsLease": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "permissionLost", "cancelled": true, "demand": true},
+      {"action": "routeUnavailable", "lease": false, "demand": false}
+    ],
+    "queuedStartWhileRouteReleases": [
+      {"action": "ready"},
+      {"action": "wakeOff"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "microphoneReleased", "lease": true},
+      {"action": "beginRoute", "lease": true, "serviceBound": true},
+      {"action": "oldRouteReleased", "lease": true, "demand": true},
+      {"action": "microphoneReleased", "lease": true},
+      {"action": "routeReleased", "lease": false, "demand": false}
+    ],
+    "supersededLeaseKeepsServiceDemand": [
+      {"action": "ready"},
+      {"action": "wakeOff"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "microphoneReleased"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "microphoneReleased"},
+      {"action": "routeReleased", "lease": false, "demand": true},
+      {"action": "oldRouteReleased", "demand": false}
+    ],
+    "queuedStartNeedsReleasedMicrophone": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "beginRejected", "lease": true},
+      {"action": "routeReleased", "lease": true},
+      {"action": "beginRejected", "lease": true}
+    ],
+    "cleanupUnavailableUntilNextSettlement": [
+      {"action": "ready"},
+      {"action": "beginRoute", "lease": true},
+      {"action": "microphoneReleased"},
+      {"action": "beginRoute", "lease": true, "cleanupUnavailable": false},
+      {"action": "oldRouteUnavailable", "lease": true, "cleanupUnavailable": true},
+      {"action": "microphoneReleased"},
+      {"action": "routeReleased", "lease": false, "cleanupUnavailable": false}
+    ],
+    "tapAfterNotificationStopIsActivityOnly": [
+      {"action": "ready"},
+      {"action": "stop", "stopped": true, "captureStopped": true, "demand": false, "wakeWanted": false},
+      {"action": "beginRejected", "lease": false},
+      {"action": "tap", "lease": true, "serviceBound": false, "stopped": true, "captureStopped": false, "demand": false, "wakeWanted": false},
+      {"action": "newService", "stopped": true, "demand": false, "wakeWanted": false},
+      {"action": "visible", "cancelled": false, "stopped": true, "demand": false},
+      {"action": "microphoneReleased", "lease": true},
+      {"action": "routeReleased", "lease": false, "stopped": true, "demand": false, "wakeWanted": false}
+    ],
+    "tapCapturedActivityOnlyCancelsOnHidden": [
+      {"action": "ready"},
+      {"action": "stop"},
+      {"action": "tap", "lease": true, "serviceBound": false},
+      {"action": "hidden", "cancelled": true, "stopped": true, "demand": false}
+    ],
+    "tapNeedsVisibilityAfterStop": [
+      {"action": "ready"},
+      {"action": "stop"},
+      {"action": "hidden"},
+      {"action": "tapRejected", "refusal": "notVisible", "captureStopped": true, "stopped": true}
+    ],
+    "tapNeedsPermissionAfterStop": [
+      {"action": "ready"},
+      {"action": "stop"},
+      {"action": "permissionLost"},
+      {"action": "tapRejected", "refusal": "microphonePermission", "captureStopped": true}
+    ],
+    "tapNeedsLoginAfterStop": [
+      {"action": "ready"},
+      {"action": "stop"},
+      {"action": "logout"},
+      {"action": "tapRejected", "refusal": "notAuthenticated", "captureStopped": true}
+    ],
+    "logoutAndPermissionLossCancelTapCapture": [
+      {"action": "ready"},
+      {"action": "stop"},
+      {"action": "tap", "lease": true},
+      {"action": "logout", "cancelled": true, "stopped": true, "demand": false},
+      {"action": "microphoneReleased"},
+      {"action": "routeReleased", "lease": false},
+      {"action": "login", "stopped": true, "demand": false},
+      {"action": "tap", "lease": true, "cancelled": false},
+      {"action": "permissionLost", "cancelled": true, "stopped": true, "demand": false}
+    ],
+    "stopWhileTapCaptureRunsCancelsIt": [
+      {"action": "ready"},
+      {"action": "stop"},
+      {"action": "tap", "lease": true, "cancelled": false},
+      {"action": "stop", "cancelled": true, "captureStopped": true, "stopped": true}
+    ],
+    "resumeClearsBothIntents": [
+      {"action": "ready"},
+      {"action": "stop", "captureStopped": true, "stopped": true},
+      {"action": "resume", "captureStopped": false, "stopped": false}
+    ]
+  }
+}

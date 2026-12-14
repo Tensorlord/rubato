@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "scenarios": {
+    "cancelBeforeStart": {"starts": 0, "released": true},
+    "cancelWhileListening": {"starts": 1, "cancels": 1, "released": false},
+    "normalCompletion": {"transcript": "next track", "released": false},
+    "delayedCallbacks": {"transcript": "late result", "released": false},
+    "repeatedCancellation": {"cancels": 1},
+    "timerAfterCompletion": {"transcript": "next track", "cancels": 0},
+    "listenDeadline": {"cancels": 1, "released": false},
+    "capabilityDisabled": {"starts": 0, "released": false, "message": "Microphone unavailable — speech session cleanup incomplete."}
+  }
+}

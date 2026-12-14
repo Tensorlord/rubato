@@ -1,0 +1,94 @@
+{
+  "schema": "cohort-policy-v1",
+  "canonical": {
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "encoding": "PCM_S16LE"
+  },
+  "internal_background": {
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "sample_width_bytes": 8,
+    "encoding": "FLOAT64_LE",
+    "representation": "internal_float_not_training_pcm"
+  },
+  "limits": {
+    "max_source_bytes": 268435456,
+    "max_json_bytes": 16777216,
+    "hash_read_bytes": 1048576
+  },
+  "resampling": {
+    "window": "kaiser",
+    "beta": 5.0,
+    "padtype": "constant",
+    "cval": 0.0
+  },
+  "channel_policy": "float64_arithmetic_mean",
+  "hard_rejected_bases": [
+    "openai-ash-02-1"
+  ],
+  "expected": {
+    "backgrounds": 50,
+    "recordings": 4,
+    "negatives": 173,
+    "excluded": 1,
+    "foreground_counts": {
+      "tts": 274,
+      "redmi": 169
+    }
+  },
+  "labels": {
+    "redmi_voice": "owner",
+    "ambient_provider": "owner_recorded",
+    "ambient_voice": "ambient",
+    "split": "train",
+    "status": "prepared_not_admitted"
+  },
+  "short_tts_authority": "weak_short_whole_clip_owner_train_only_policy",
+  "redmi_occasion": "owner-confirmed-redmi-session-1",
+  "recording_date": null,
+  "historical_level_reference_exclusion": {
+    "source_filename": "redmi_headset_7.wav",
+    "attempt_id": "attempt-0013",
+    "excluded_from_level_reference_only": true
+  },
+  "target_interval_schema": "typed-target-interval-v1",
+  "classification": {
+    "reviewed_positive_provider": "redmi",
+    "foreground_by_provider": {
+      "redmi": "redmi",
+      "azure": "tts",
+      "openai": "tts",
+      "elevenlabs": "tts",
+      "piper": "tts"
+    },
+    "background_by_source": {
+      "gym2": "gym",
+      "gym3": "gym",
+      "gym5": "gym",
+      "street6": "street6"
+    },
+    "negative_by_condition": {
+      "gym": "gym",
+      "street": "street6"
+    },
+    "route_by_provider": {
+      "redmi": "pc_buds",
+      "azure": "synthetic",
+      "openai": "synthetic",
+      "elevenlabs": "synthetic",
+      "piper": "synthetic"
+    },
+    "route_by_source": {
+      "gym2": "phone_microphone",
+      "gym3": "phone_microphone",
+      "gym5": "phone_microphone",
+      "street6": "phone_microphone"
+    },
+    "route_by_condition": {
+      "gym": "phone_microphone",
+      "street": "phone_microphone"
+    }
+  }
+}

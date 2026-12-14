@@ -1,0 +1,20 @@
+# Independently authored synthetic inputs. A dash means the field is absent.
+# name: schema|activation|teardown|release|quiet|rearm|firstLiveFrame|attempts|retries|rolloutEnabled|utteranceCap|expected
+valid: voice-audio-routing-v2|1500|1000|1000|750|2000|2500|1|0|false|10000|accept
+validRolloutEnabled: voice-audio-routing-v2|1500|1000|1000|750|2000|2500|1|0|true|10000|accept
+unknownFirstLiveFrame: voice-audio-routing-v2|1500|1000|1000|750|2000|-|1|0|false|10000|reject
+missingRollout: voice-audio-routing-v2|1500|1000|1000|750|2000|2500|1|0|-|10000|reject
+nonBooleanRollout: voice-audio-routing-v2|1500|1000|1000|750|2000|2500|1|0|1|10000|reject
+missingRelease: voice-audio-routing-v2|1500|1000|-|750|2000|2500|1|0|false|10000|reject
+missingQuiet: voice-audio-routing-v2|1500|1000|1000|-|2000|2500|1|0|false|10000|reject
+missingRearm: voice-audio-routing-v2|1500|1000|1000|750|-|2500|1|0|false|10000|reject
+wrongSchema: unsupported|1500|1000|1000|750|2000|2500|1|0|false|10000|reject
+earlierSchema: voice-audio-routing-v1|1500|1000|1000|750|2000|2500|1|0|false|10000|reject
+activationOrdering: voice-audio-routing-v2|1500|1000|1000|750|2000|1500|1|0|false|10000|reject
+utteranceOrdering: voice-audio-routing-v2|1500|1000|1000|750|2000|10000|1|0|false|10000|reject
+quietOrdering: voice-audio-routing-v2|1500|1000|1000|1001|2000|2500|1|0|false|10000|reject
+quietEqualsRelease: voice-audio-routing-v2|1500|1000|1000|1000|2000|2500|1|0|false|10000|accept
+rearmOrdering: voice-audio-routing-v2|1500|1000|1000|750|1000|2500|1|0|false|10000|reject
+invalidAttemptBudget: voice-audio-routing-v2|1500|1000|1000|750|2000|2500|2|0|false|10000|reject
+invalidSnapshotRetries: voice-audio-routing-v2|1500|1000|1000|750|2000|2500|1|1|false|10000|reject
+fractionalFirstLiveFrame: voice-audio-routing-v2|1500|1000|1000|750|2000|1.5|1|0|false|10000|reject

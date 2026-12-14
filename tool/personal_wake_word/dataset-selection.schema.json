@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "sources", "exclude_sources", "exclude_voices", "variants", "backgrounds", "include_negatives"],
+  "properties": {
+    "schema": {"const": "dataset-selection"},
+    "version": {"const": 1},
+    "sources": {"type": "array", "uniqueItems": true, "items": {"enum": ["redmi", "azure", "openai", "elevenlabs", "piper"]}},
+    "exclude_sources": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "exclude_voices": {"type": "array", "uniqueItems": true, "items": {"type": "object", "additionalProperties": false, "required": ["provider", "voice"], "properties": {"provider": {"enum": ["redmi", "azure", "openai", "elevenlabs", "piper"]}, "voice": {"type": "string", "minLength": 1}}}},
+    "variants": {"type": "array", "uniqueItems": true, "items": {"enum": ["clean", "mixed"]}},
+    "backgrounds": {"type": "array", "uniqueItems": true, "items": {"enum": ["gym", "street6", "room_tone", "clean"]}},
+    "include_negatives": {"type": "boolean"},
+    "negative_kinds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["gym", "street6", "digital_silence", "quiet_room", "keyboard", "mouse", "knock_tap", "speech", "near_miss", "music", "background_only"]}},
+    "channels": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"}}
+  }
+}

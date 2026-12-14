@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 1,
+  "$ref": "#/$defs/config",
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "training_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer_manifest_sha256",
+        "full_index_sha256",
+        "cohort_sha256"
+      ],
+      "properties": {
+        "producer_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "full_index_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cohort_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "purpose",
+        "source",
+        "intake",
+        "classifier",
+        "checkpoint",
+        "training_identity",
+        "audio_root",
+        "runtime",
+        "evaluation",
+        "limits",
+        "output",
+        "checkpoint_receipt",
+        "development_locators",
+        "frontend_models"
+      ],
+      "properties": {
+        "schema": {
+          "const": "dev-evaluation"
+        },
+        "purpose": {
+          "const": "development_negative_inference_only"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root"
+          ],
+          "properties": {
+            "root": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "intake": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profiles",
+            "profile",
+            "profile_sha256"
+          ],
+          "properties": {
+            "profiles": {
+              "$ref": "#/$defs/binding"
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "profile_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "classifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile",
+            "profile_sha256"
+          ],
+          "properties": {
+            "profile": {
+              "$ref": "#/$defs/binding"
+            },
+            "profile_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/binding"
+        },
+        "training_identity": {
+          "$ref": "#/$defs/training_identity"
+        },
+        "audio_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soft_device_placement",
+            "expected_gpu_count",
+            "compute_capability",
+            "memory_growth",
+            "synchronous_execution",
+            "required_tensor_float_32_execution",
+            "tensorflow_version",
+            "effective_keras_version",
+            "analytic_fixture",
+            "qualification_repeats"
+          ],
+          "properties": {
+            "soft_device_placement": {
+              "const": false
+            },
+            "expected_gpu_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "compute_capability": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "memory_growth": {
+              "type": "boolean"
+            },
+            "synchronous_execution": {
+              "type": "boolean"
+            },
+            "required_tensor_float_32_execution": {
+              "type": "boolean"
+            },
+            "tensorflow_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "effective_keras_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "analytic_fixture": {
+              "$ref": "#/$defs/binding"
+            },
+            "qualification_repeats": {
+              "type": "integer",
+              "minimum": 2
+            }
+          }
+        },
+        "evaluation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "threshold",
+            "warmup_hops",
+            "cooldown_samples",
+            "chunk_samples",
+            "batch_windows"
+          ],
+          "properties": {
+            "threshold": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "warmup_hops": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cooldown_samples": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "chunk_samples": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "batch_windows": {
+              "const": 1,
+              "type": "integer"
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "metadata_bytes",
+            "maximum_checkpoint_bytes",
+            "maximum_record_samples",
+            "maximum_records",
+            "maximum_windows",
+            "maximum_output_bytes",
+            "maximum_seconds",
+            "header_bytes"
+          ],
+          "properties": {
+            "metadata_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_checkpoint_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_record_samples": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_records": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_windows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_output_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_seconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "header_bytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint_receipt": {
+          "$ref": "#/$defs/binding"
+        },
+        "development_locators": {
+          "$ref": "#/$defs/development_locators"
+        },
+        "frontend_models": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mel",
+            "embedding"
+          ],
+          "properties": {
+            "mel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "embedding": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "binder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "training_config",
+        "training_report",
+        "checkpoint",
+        "output",
+        "limits",
+        "development_locators"
+      ],
+      "properties": {
+        "schema": {
+          "const": "dev-checkpoint-binding"
+        },
+        "training_config": {
+          "$ref": "#/$defs/binding"
+        },
+        "training_report": {
+          "$ref": "#/$defs/binding"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/binding"
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "metadata_bytes",
+            "maximum_checkpoint_bytes",
+            "maximum_record_samples",
+            "maximum_records",
+            "maximum_windows",
+            "maximum_output_bytes",
+            "maximum_seconds",
+            "header_bytes"
+          ],
+          "properties": {
+            "metadata_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_checkpoint_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_record_samples": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_records": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_windows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_output_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maximum_seconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "header_bytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "development_locators": {
+          "$ref": "#/$defs/development_locators"
+        }
+      }
+    },
+    "development_locators": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest"
+      ],
+      "properties": {
+        "manifest": {
+          "$ref": "#/$defs/binding"
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "checkpoint",
+        "training_config",
+        "training_report",
+        "training_identity",
+        "dataset_sha256",
+        "classifier_profile_sha256",
+        "optimizer_updates_in_training"
+      ],
+      "properties": {
+        "schema": {
+          "const": "dev-checkpoint-receipt"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/binding"
+        },
+        "training_config": {
+          "$ref": "#/$defs/binding"
+        },
+        "training_report": {
+          "$ref": "#/$defs/binding"
+        },
+        "training_identity": {
+          "$ref": "#/$defs/training_identity"
+        },
+        "dataset_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "classifier_profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "optimizer_updates_in_training": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

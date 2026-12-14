@@ -1,0 +1,4405 @@
+{
+  "schema": "sanitized-original-source-records",
+  "version": 1,
+  "profile": "history_train",
+  "selection": {
+    "schema": "dataset-profile",
+    "sources": [
+      "redmi",
+      "azure",
+      "openai",
+      "elevenlabs",
+      "piper"
+    ],
+    "exclude_voices": [],
+    "variants": [
+      "clean",
+      "mixed"
+    ],
+    "backgrounds": [
+      "gym",
+      "street6"
+    ],
+    "sampler_groups": []
+  },
+  "authority": {
+    "owner_review_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "revocation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "partitions": [
+    {
+      "ancestors": [],
+      "identities": [
+        "5a701cfb4572b75e7b1c580339af7afef59f4a23b3a665c5a353c69169c4a84c"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "69666841b877d1a874ac5ab4e04ecce96018b7de315728389304f4f13b2e7d07",
+        "8c68fe8174def1adcf83a632cd29fa1b14a12a5082086422bffb691809f50df2",
+        "b0a42ceb47766f3c4c6e43406af8d41c0fd3a1d618bf85b3f93ecb10f7bf9725"
+      ],
+      "identities": [
+        "994176d28cf0450f899c96acdd3f1ebc6768a984e3b26bf69e88f0ee845a9815",
+        "f33275b541896be51c21809e37cae62b02478f191bb8b93c832194e2ffd6e7f0",
+        "openai-ash-05-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "e5d73cda2754e0c34d80cb5186b5daaf0a9c8ce0c3d784ac6be251f3b680ba70"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "49064cbc01a23992fc49488e2c9471824188e90c21edfa29a4107e7bc1a5b6b1",
+        "5f95743803d9dc60e1608bf13f06f76b1efa02d6af3ad499d3ad206e67ced0f6",
+        "80f1213300c391d41befbb5106a89b8fb490b85bf15c45d7347c7c8f0042f26f"
+      ],
+      "identities": [
+        "8e4cca5dbd4d4dbae3fa5c658b5f81c38026d1c0df2e980073aa61eb5f64f364",
+        "fa37672c026d3ce036e6cc97251cd76ca59c9524d32ac3d1422fece7659e1df2",
+        "openai-ash-10-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "47e264623400b4a175daa733f91d88bded8351d05471c5454727c1c8a1d1b8c1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "2f55ef101814427a6a12e9075d55799015a4ad34edcae747977bb1238677fa47",
+        "47e264623400b4a175daa733f91d88bded8351d05471c5454727c1c8a1d1b8c1",
+        "893645793f08976ddd301cf7ebc6904f0db1141645d81ff4f51a9259d0d40910"
+      ],
+      "identities": [
+        "26dbf0bcde0a6c60484271e9a58f70825209c24dc7ed136c33989a3aeada1f12",
+        "a563ca1a75383fe9295ad322ef2b81cdbe176d8b6da5a6a9f34fa58cc7f2fabb",
+        "openai-ash-18-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "483a6408d0b1f999c7b418041dfd6dceb68833b3e0c88541b90a6149edd808f0"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "0e262518b8a6291ce22dd59a1c646524e6133a642a4a3784caffd95628f45dce",
+        "c757aef948a078609ce4eae6c371d5c2d008a48fc89c7cbd88350af9f3d96c28",
+        "d4398ce3540ff2fcb318a2480382e223f7a1579117471cf655011e5cdb695369"
+      ],
+      "identities": [
+        "227bd7b9aec0558788f80038c5960136441742ab9fb060710516cd5b5d718825",
+        "b94b3282bd22a1a8475c0e72de1be3ad57045efc7df7ecc20efe3ef1bef5deb6",
+        "openai-ash-13-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "77eb50c8522e089011086216f1324afafaf9497821805f6a6542a8d547147259",
+        "97ae3021810e4139255df171e6a34d91768da9db21c33a8d606b589284ca1773",
+        "e5d73cda2754e0c34d80cb5186b5daaf0a9c8ce0c3d784ac6be251f3b680ba70"
+      ],
+      "identities": [
+        "c3155c3af475bec44f9e72427c48d204c9c893df9a26a2cd93c8ae225a525ca8",
+        "c747c53e45ee1139f9404f7d64276d174c2fb61d027f091b1c38f173e2bad5f4",
+        "openai-ash-11-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "9b2894081312d28846bb901b895f767fe24dada8c7034704e358e5465532f1d4"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "77eb50c8522e089011086216f1324afafaf9497821805f6a6542a8d547147259"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8",
+        "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d",
+        "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+      ],
+      "identities": [
+        "86dbbad60b9ef45757ce21856749c18ff72f82a0aa56d923bced5b9936a59910",
+        "8da1ad9e0fbc312776028e5020fcd7b7af3c97b1724ae654588e914538029d80",
+        "openai-ash-01-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "10c45c0ddc82dd4eca76027431c7c75b4c2fdf4dbf7075cd4fa65164066f9f86",
+        "33e5c5f49cf1dfaf41d4d7f14dade57d9facc96d08b5679ada604aaa3ad9c32b",
+        "5579bd5756c9ba7388f5dc9f4969b8aa9400fc1daad40fd7b052b03258788cac"
+      ],
+      "identities": [
+        "112af7cee43ce10405945d41e12c9b4d2c4ec7f4e1c62f2e5f92f6bfd1f802cc",
+        "972d853f69b7e975bc527c8d918f3c2006b11df1a1cca063dd9f472378d10f41",
+        "openai-ash-12-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "3c6f13f0e03601567a202a9b17322ed731381d56ecd28fa95ee62ac1a6ce1c67",
+        "483a6408d0b1f999c7b418041dfd6dceb68833b3e0c88541b90a6149edd808f0",
+        "d3d41b107815bd745bd636c0d42a8cae23dced40c4659b7432e9d4f8996a9a71"
+      ],
+      "identities": [
+        "1368d17f719108f1f0511ae6f1500f96cd3ae247fad371fef12653c9f7e68b99",
+        "5b3d497758d3fffdf4cc537cd136dc2815b9ba44bc9226b633c9897c5fd4162b",
+        "openai-ash-03-2"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "ec468c9dafb6a7171480a2e4abfe5f061aa07e75af37359fd7d80cbb098b713d"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "5a701cfb4572b75e7b1c580339af7afef59f4a23b3a665c5a353c69169c4a84c",
+        "9b2894081312d28846bb901b895f767fe24dada8c7034704e358e5465532f1d4",
+        "c5af8fe09337ce2b1bb53bfe1e8543a58497e389d8f0124f529f0e79e0dd930a"
+      ],
+      "identities": [
+        "0b0c8b7ad666516563ea4704a55b52e4e28bde630c43432bd76ffb9826b0089a",
+        "5eeacd2b1f6529dbd56e2779a0e4d914930967814c236190c34787ee0984ae20",
+        "openai-ash-17-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "28587f0d42b293edfc9f83413b5c2c9b70f35bcc0327259d005d4b880ed7b692"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "5871e4927b9d921cccbb17f5be73c5fcc593ff5dff604536ba77a41262d9d9ee"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "ce0e30a888f7b9a6120d09996ac62514c4f688277f4332aceabd778f1a4c2006"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "3e78b55c97dfb99edcd8e0c034aed76e039b26b79a02853d061755ead77ce47a"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "e178dfe0191e5836177e3fdddec004374d720884a1f080614b47f4d825f7c1f2"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "28d815fae394d0818e26d6da783306d6099853af60677128b96ec6c60c2e4de5"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "d4398ce3540ff2fcb318a2480382e223f7a1579117471cf655011e5cdb695369"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "28587f0d42b293edfc9f83413b5c2c9b70f35bcc0327259d005d4b880ed7b692",
+        "7dff6c2052e29ef0c42196a8ce6793b0435bb4f85f86777ca16504e5b947f399",
+        "ce0e30a888f7b9a6120d09996ac62514c4f688277f4332aceabd778f1a4c2006"
+      ],
+      "identities": [
+        "499c0f8b146dcebf5efc7bbf5a0e67ef0693a63bac33ef373e8cf7e1af12d4ff",
+        "60c5926fb29b5c1bebb1eb8cdbb15e68598410f82c887529a60a086ab59ba6d9",
+        "openai-ash-16-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "33e5c5f49cf1dfaf41d4d7f14dade57d9facc96d08b5679ada604aaa3ad9c32b"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "28d815fae394d0818e26d6da783306d6099853af60677128b96ec6c60c2e4de5",
+        "3e78b55c97dfb99edcd8e0c034aed76e039b26b79a02853d061755ead77ce47a",
+        "e178dfe0191e5836177e3fdddec004374d720884a1f080614b47f4d825f7c1f2"
+      ],
+      "identities": [
+        "04807df8786ea5d61d1ff5a9b94fcbdc88b273ce7a178ae4a423976d91f1642a",
+        "fdad26d2c5bdc282240aff80cd697b9371b025035573cc99e5619824cec092c2",
+        "openai-ash-04-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "10c45c0ddc82dd4eca76027431c7c75b4c2fdf4dbf7075cd4fa65164066f9f86"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "5871e4927b9d921cccbb17f5be73c5fcc593ff5dff604536ba77a41262d9d9ee",
+        "924fc29d7d9a0a3f1a6d038eae48b634621a64da172ace3281c298a2ffeeaf86",
+        "edad52c5252ea5cf15607f5f050053928f00fefdfcef2e6556c8ea4f136f91f7"
+      ],
+      "identities": [
+        "44a158a68c20a8ad9661d0f31212101b678fde55aa150ccc13e97c8437c3ec9e",
+        "8aa4b16dc0c5df0ab53a06b83396b575befda398fd4e084cbfbb35a92a1bd4dd",
+        "openai-ash-07-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "3c6f13f0e03601567a202a9b17322ed731381d56ecd28fa95ee62ac1a6ce1c67"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "d5e41dc9ba097dc0d977877f15d0b705b969e6dbc5d102f5fa05066d70bed4a9"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "2f55ef101814427a6a12e9075d55799015a4ad34edcae747977bb1238677fa47"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "893645793f08976ddd301cf7ebc6904f0db1141645d81ff4f51a9259d0d40910"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "69666841b877d1a874ac5ab4e04ecce96018b7de315728389304f4f13b2e7d07"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "edad52c5252ea5cf15607f5f050053928f00fefdfcef2e6556c8ea4f136f91f7"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "0e262518b8a6291ce22dd59a1c646524e6133a642a4a3784caffd95628f45dce"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [
+        "d5e41dc9ba097dc0d977877f15d0b705b969e6dbc5d102f5fa05066d70bed4a9",
+        "ec468c9dafb6a7171480a2e4abfe5f061aa07e75af37359fd7d80cbb098b713d",
+        "eea3c3c8b93acb4fa2e36e6edd67a23dbb7e3e4ee63d80efe4c5312d993c63de"
+      ],
+      "identities": [
+        "9caac0628f029876e6b234396d5d71028adb7504e86e34ab0302a3f7d0b083b1",
+        "f60c4a3a14bea3ff88e3eb38da0c8bbf4434fb84aba3545471458bc0e0736e0f",
+        "openai-ash-06-1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "eea3c3c8b93acb4fa2e36e6edd67a23dbb7e3e4ee63d80efe4c5312d993c63de"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "49064cbc01a23992fc49488e2c9471824188e90c21edfa29a4107e7bc1a5b6b1"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "97ae3021810e4139255df171e6a34d91768da9db21c33a8d606b589284ca1773"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "c757aef948a078609ce4eae6c371d5c2d008a48fc89c7cbd88350af9f3d96c28"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "7dff6c2052e29ef0c42196a8ce6793b0435bb4f85f86777ca16504e5b947f399"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "d3d41b107815bd745bd636c0d42a8cae23dced40c4659b7432e9d4f8996a9a71"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "8c68fe8174def1adcf83a632cd29fa1b14a12a5082086422bffb691809f50df2"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "b0a42ceb47766f3c4c6e43406af8d41c0fd3a1d618bf85b3f93ecb10f7bf9725"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "924fc29d7d9a0a3f1a6d038eae48b634621a64da172ace3281c298a2ffeeaf86"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "5579bd5756c9ba7388f5dc9f4969b8aa9400fc1daad40fd7b052b03258788cac"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "5f95743803d9dc60e1608bf13f06f76b1efa02d6af3ad499d3ad206e67ced0f6"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "c5af8fe09337ce2b1bb53bfe1e8543a58497e389d8f0124f529f0e79e0dd930a"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    },
+    {
+      "ancestors": [],
+      "identities": [
+        "80f1213300c391d41befbb5106a89b8fb490b85bf15c45d7347c7c8f0042f26f"
+      ],
+      "occasions": [
+        {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        }
+      ],
+      "provider": "openai",
+      "role": "positive",
+      "split": "train",
+      "voice": "openai:ash"
+    }
+  ],
+  "original_truth": [
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-01-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 27200,
+        "pcm_sha256": "86dbbad60b9ef45757ce21856749c18ff72f82a0aa56d923bced5b9936a59910",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-01-1",
+      "lineage": [
+        "openai-ash-01-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3",
+        "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 1.7,
+        "frames": 40800,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8",
+        "playback": {
+          "bytes": 81644,
+          "relative_path": "2cec93960f3b9255c267634f357bdd39a22995ed6114404c2695c90f23303c26-before.wav",
+          "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+        },
+        "rate": 24000,
+        "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 217728,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          27200
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 54444,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "8da1ad9e0fbc312776028e5020fcd7b7af3c97b1724ae654588e914538029d80"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "authority": "weak_short_whole_clip_owner_train_only_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          27200
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 40800,
+        "source_original_native_enclosure": [
+          0,
+          40800
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-03-2",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 28000,
+        "pcm_sha256": "1368d17f719108f1f0511ae6f1500f96cd3ae247fad371fef12653c9f7e68b99",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": -1.218686269909682
+      },
+      "id": "openai-ash-03-2",
+      "lineage": [
+        "openai-ash-03-2",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "3c6f13f0e03601567a202a9b17322ed731381d56ecd28fa95ee62ac1a6ce1c67",
+        "d3d41b107815bd745bd636c0d42a8cae23dced40c4659b7432e9d4f8996a9a71"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 1.75,
+        "frames": 42000,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "d3d41b107815bd745bd636c0d42a8cae23dced40c4659b7432e9d4f8996a9a71",
+        "playback": {
+          "bytes": 84044,
+          "relative_path": "39c9dece9440118f22b007229908da93777c5eaf5ca6f8de3e3bbc611fa88640-before.wav",
+          "sha256": "3c6f13f0e03601567a202a9b17322ed731381d56ecd28fa95ee62ac1a6ce1c67"
+        },
+        "rate": 24000,
+        "sha256": "3c6f13f0e03601567a202a9b17322ed731381d56ecd28fa95ee62ac1a6ce1c67"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 224128,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "483a6408d0b1f999c7b418041dfd6dceb68833b3e0c88541b90a6149edd808f0"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          28000
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 56044,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "5b3d497758d3fffdf4cc537cd136dc2815b9ba44bc9226b633c9897c5fd4162b"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "authority": "weak_short_whole_clip_owner_train_only_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          28000
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 42000,
+        "source_original_native_enclosure": [
+          0,
+          42000
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-04-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 24800,
+        "pcm_sha256": "fdad26d2c5bdc282240aff80cd697b9371b025035573cc99e5619824cec092c2",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-04-1",
+      "lineage": [
+        "openai-ash-04-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "3e78b55c97dfb99edcd8e0c034aed76e039b26b79a02853d061755ead77ce47a",
+        "e178dfe0191e5836177e3fdddec004374d720884a1f080614b47f4d825f7c1f2"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 1.55,
+        "frames": 37200,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "e178dfe0191e5836177e3fdddec004374d720884a1f080614b47f4d825f7c1f2",
+        "playback": {
+          "bytes": 74444,
+          "relative_path": "40d0bb5d5ec7d296856a7e1a8a0b07ef2c7059979896dc246402830a049deaf1-before.wav",
+          "sha256": "3e78b55c97dfb99edcd8e0c034aed76e039b26b79a02853d061755ead77ce47a"
+        },
+        "rate": 24000,
+        "sha256": "3e78b55c97dfb99edcd8e0c034aed76e039b26b79a02853d061755ead77ce47a"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 198528,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "28d815fae394d0818e26d6da783306d6099853af60677128b96ec6c60c2e4de5"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          24800
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 49644,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "04807df8786ea5d61d1ff5a9b94fcbdc88b273ce7a178ae4a423976d91f1642a"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "authority": "weak_short_whole_clip_owner_train_only_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          24800
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 37200,
+        "source_original_native_enclosure": [
+          0,
+          37200
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-05-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 32800,
+        "pcm_sha256": "994176d28cf0450f899c96acdd3f1ebc6768a984e3b26bf69e88f0ee845a9815",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-05-1",
+      "lineage": [
+        "openai-ash-05-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "8c68fe8174def1adcf83a632cd29fa1b14a12a5082086422bffb691809f50df2",
+        "b0a42ceb47766f3c4c6e43406af8d41c0fd3a1d618bf85b3f93ecb10f7bf9725"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 2.05,
+        "frames": 49200,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "b0a42ceb47766f3c4c6e43406af8d41c0fd3a1d618bf85b3f93ecb10f7bf9725",
+        "playback": {
+          "bytes": 98444,
+          "relative_path": "673c055e58a1e79147059dbf44b4892bac3971c58531451d31fd430dbaa2ec01-before.wav",
+          "sha256": "8c68fe8174def1adcf83a632cd29fa1b14a12a5082086422bffb691809f50df2"
+        },
+        "rate": 24000,
+        "sha256": "8c68fe8174def1adcf83a632cd29fa1b14a12a5082086422bffb691809f50df2"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 262528,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "69666841b877d1a874ac5ab4e04ecce96018b7de315728389304f4f13b2e7d07"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          32800
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 65644,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "f33275b541896be51c21809e37cae62b02478f191bb8b93c832194e2ffd6e7f0"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          32800
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          32800
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 49200,
+        "source_original_native_enclosure": [
+          0,
+          49200
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-06-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 28800,
+        "pcm_sha256": "f60c4a3a14bea3ff88e3eb38da0c8bbf4434fb84aba3545471458bc0e0736e0f",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-06-1",
+      "lineage": [
+        "openai-ash-06-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "eea3c3c8b93acb4fa2e36e6edd67a23dbb7e3e4ee63d80efe4c5312d993c63de",
+        "ec468c9dafb6a7171480a2e4abfe5f061aa07e75af37359fd7d80cbb098b713d"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 1.8,
+        "frames": 43200,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "ec468c9dafb6a7171480a2e4abfe5f061aa07e75af37359fd7d80cbb098b713d",
+        "playback": {
+          "bytes": 86444,
+          "relative_path": "f07148fcdc853758129c45f2be05b120c3142d850ac79e6f373fc1678e54623c-before.wav",
+          "sha256": "eea3c3c8b93acb4fa2e36e6edd67a23dbb7e3e4ee63d80efe4c5312d993c63de"
+        },
+        "rate": 24000,
+        "sha256": "eea3c3c8b93acb4fa2e36e6edd67a23dbb7e3e4ee63d80efe4c5312d993c63de"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 230528,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "d5e41dc9ba097dc0d977877f15d0b705b969e6dbc5d102f5fa05066d70bed4a9"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          28800
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 57644,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "9caac0628f029876e6b234396d5d71028adb7504e86e34ab0302a3f7d0b083b1"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "authority": "weak_short_whole_clip_owner_train_only_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          28800
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 43200,
+        "source_original_native_enclosure": [
+          0,
+          43200
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-07-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 33600,
+        "pcm_sha256": "8aa4b16dc0c5df0ab53a06b83396b575befda398fd4e084cbfbb35a92a1bd4dd",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-07-1",
+      "lineage": [
+        "openai-ash-07-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "5871e4927b9d921cccbb17f5be73c5fcc593ff5dff604536ba77a41262d9d9ee",
+        "edad52c5252ea5cf15607f5f050053928f00fefdfcef2e6556c8ea4f136f91f7"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 2.1,
+        "frames": 50400,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "edad52c5252ea5cf15607f5f050053928f00fefdfcef2e6556c8ea4f136f91f7",
+        "playback": {
+          "bytes": 100844,
+          "relative_path": "5a185fab613b8c59db0ecf14b3ff7b075e16c2ce314e412d1ad8b878d4dae826-before.wav",
+          "sha256": "5871e4927b9d921cccbb17f5be73c5fcc593ff5dff604536ba77a41262d9d9ee"
+        },
+        "rate": 24000,
+        "sha256": "5871e4927b9d921cccbb17f5be73c5fcc593ff5dff604536ba77a41262d9d9ee"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 268928,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "924fc29d7d9a0a3f1a6d038eae48b634621a64da172ace3281c298a2ffeeaf86"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          33600
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 67244,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "44a158a68c20a8ad9661d0f31212101b678fde55aa150ccc13e97c8437c3ec9e"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          25280
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          25280
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 50400,
+        "source_original_native_enclosure": [
+          0,
+          37920
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [
+          [
+            25280,
+            33600
+          ]
+        ],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-10-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 32000,
+        "pcm_sha256": "fa37672c026d3ce036e6cc97251cd76ca59c9524d32ac3d1422fece7659e1df2",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-10-1",
+      "lineage": [
+        "openai-ash-10-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "49064cbc01a23992fc49488e2c9471824188e90c21edfa29a4107e7bc1a5b6b1",
+        "80f1213300c391d41befbb5106a89b8fb490b85bf15c45d7347c7c8f0042f26f"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 2.0,
+        "frames": 48000,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "80f1213300c391d41befbb5106a89b8fb490b85bf15c45d7347c7c8f0042f26f",
+        "playback": {
+          "bytes": 96044,
+          "relative_path": "65887fa460318b41bd248dc859d0b4c9d2f52ded1685007fa02c17f2f3baccd3-before.wav",
+          "sha256": "49064cbc01a23992fc49488e2c9471824188e90c21edfa29a4107e7bc1a5b6b1"
+        },
+        "rate": 24000,
+        "sha256": "49064cbc01a23992fc49488e2c9471824188e90c21edfa29a4107e7bc1a5b6b1"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 256128,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "5f95743803d9dc60e1608bf13f06f76b1efa02d6af3ad499d3ad206e67ced0f6"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          32000
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 64044,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "8e4cca5dbd4d4dbae3fa5c658b5f81c38026d1c0df2e980073aa61eb5f64f364"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          30720
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          30720
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 48000,
+        "source_original_native_enclosure": [
+          0,
+          46080
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [
+          [
+            30720,
+            32000
+          ]
+        ],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-11-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 31200,
+        "pcm_sha256": "c3155c3af475bec44f9e72427c48d204c9c893df9a26a2cd93c8ae225a525ca8",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-11-1",
+      "lineage": [
+        "openai-ash-11-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "97ae3021810e4139255df171e6a34d91768da9db21c33a8d606b589284ca1773",
+        "77eb50c8522e089011086216f1324afafaf9497821805f6a6542a8d547147259"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 1.95,
+        "frames": 46800,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "77eb50c8522e089011086216f1324afafaf9497821805f6a6542a8d547147259",
+        "playback": {
+          "bytes": 93644,
+          "relative_path": "dc7c3b0e6c3a87786db64670dd15f6fe0f45748e58d97f776af424862db5e56c-before.wav",
+          "sha256": "97ae3021810e4139255df171e6a34d91768da9db21c33a8d606b589284ca1773"
+        },
+        "rate": 24000,
+        "sha256": "97ae3021810e4139255df171e6a34d91768da9db21c33a8d606b589284ca1773"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 249728,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "e5d73cda2754e0c34d80cb5186b5daaf0a9c8ce0c3d784ac6be251f3b680ba70"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          31200
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 62444,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "c747c53e45ee1139f9404f7d64276d174c2fb61d027f091b1c38f173e2bad5f4"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          30400
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          30400
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 46800,
+        "source_original_native_enclosure": [
+          0,
+          45600
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [
+          [
+            30400,
+            31200
+          ]
+        ],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-12-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 50400,
+        "pcm_sha256": "112af7cee43ce10405945d41e12c9b4d2c4ec7f4e1c62f2e5f92f6bfd1f802cc",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-12-1",
+      "lineage": [
+        "openai-ash-12-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "33e5c5f49cf1dfaf41d4d7f14dade57d9facc96d08b5679ada604aaa3ad9c32b",
+        "5579bd5756c9ba7388f5dc9f4969b8aa9400fc1daad40fd7b052b03258788cac"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 3.15,
+        "frames": 75600,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "5579bd5756c9ba7388f5dc9f4969b8aa9400fc1daad40fd7b052b03258788cac",
+        "playback": {
+          "bytes": 151244,
+          "relative_path": "59f2795c73697e10372877cfe9110029538b559cc8f7a137fefeda2abf4d76a5-before.wav",
+          "sha256": "33e5c5f49cf1dfaf41d4d7f14dade57d9facc96d08b5679ada604aaa3ad9c32b"
+        },
+        "rate": 24000,
+        "sha256": "33e5c5f49cf1dfaf41d4d7f14dade57d9facc96d08b5679ada604aaa3ad9c32b"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 403328,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "10c45c0ddc82dd4eca76027431c7c75b4c2fdf4dbf7075cd4fa65164066f9f86"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          50400
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 100844,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "972d853f69b7e975bc527c8d918f3c2006b11df1a1cca063dd9f472378d10f41"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          23040
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          23040
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 75600,
+        "source_original_native_enclosure": [
+          0,
+          34560
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [
+          [
+            23040,
+            50400
+          ]
+        ],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-13-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 32000,
+        "pcm_sha256": "b94b3282bd22a1a8475c0e72de1be3ad57045efc7df7ecc20efe3ef1bef5deb6",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-13-1",
+      "lineage": [
+        "openai-ash-13-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "c757aef948a078609ce4eae6c371d5c2d008a48fc89c7cbd88350af9f3d96c28",
+        "d4398ce3540ff2fcb318a2480382e223f7a1579117471cf655011e5cdb695369"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 2.0,
+        "frames": 48000,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "d4398ce3540ff2fcb318a2480382e223f7a1579117471cf655011e5cdb695369",
+        "playback": {
+          "bytes": 96044,
+          "relative_path": "da6be12f3653a8924daeb2949c3993d487863496a7b1012d084f9a38c0bca319-before.wav",
+          "sha256": "c757aef948a078609ce4eae6c371d5c2d008a48fc89c7cbd88350af9f3d96c28"
+        },
+        "rate": 24000,
+        "sha256": "c757aef948a078609ce4eae6c371d5c2d008a48fc89c7cbd88350af9f3d96c28"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 256128,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "0e262518b8a6291ce22dd59a1c646524e6133a642a4a3784caffd95628f45dce"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          32000
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 64044,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "227bd7b9aec0558788f80038c5960136441742ab9fb060710516cd5b5d718825"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          23680
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          23680
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 48000,
+        "source_original_native_enclosure": [
+          0,
+          35520
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [
+          [
+            23680,
+            32000
+          ]
+        ],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-16-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 31200,
+        "pcm_sha256": "60c5926fb29b5c1bebb1eb8cdbb15e68598410f82c887529a60a086ab59ba6d9",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-16-1",
+      "lineage": [
+        "openai-ash-16-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "28587f0d42b293edfc9f83413b5c2c9b70f35bcc0327259d005d4b880ed7b692",
+        "ce0e30a888f7b9a6120d09996ac62514c4f688277f4332aceabd778f1a4c2006"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 1.95,
+        "frames": 46800,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "ce0e30a888f7b9a6120d09996ac62514c4f688277f4332aceabd778f1a4c2006",
+        "playback": {
+          "bytes": 93644,
+          "relative_path": "922eb21759aa9773b555ea3bcdb344354a4d2576412464e129f1e546e180b167-before.wav",
+          "sha256": "28587f0d42b293edfc9f83413b5c2c9b70f35bcc0327259d005d4b880ed7b692"
+        },
+        "rate": 24000,
+        "sha256": "28587f0d42b293edfc9f83413b5c2c9b70f35bcc0327259d005d4b880ed7b692"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 249728,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "7dff6c2052e29ef0c42196a8ce6793b0435bb4f85f86777ca16504e5b947f399"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          31200
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 62444,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "499c0f8b146dcebf5efc7bbf5a0e67ef0693a63bac33ef373e8cf7e1af12d4ff"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          30080
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          30080
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 46800,
+        "source_original_native_enclosure": [
+          0,
+          45120
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [
+          [
+            30080,
+            31200
+          ]
+        ],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-17-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 41600,
+        "pcm_sha256": "5eeacd2b1f6529dbd56e2779a0e4d914930967814c236190c34787ee0984ae20",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-17-1",
+      "lineage": [
+        "openai-ash-17-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "5a701cfb4572b75e7b1c580339af7afef59f4a23b3a665c5a353c69169c4a84c",
+        "c5af8fe09337ce2b1bb53bfe1e8543a58497e389d8f0124f529f0e79e0dd930a"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 2.6,
+        "frames": 62400,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "c5af8fe09337ce2b1bb53bfe1e8543a58497e389d8f0124f529f0e79e0dd930a",
+        "playback": {
+          "bytes": 124844,
+          "relative_path": "21f6f565a9472ac0c882a5515b285dc026b7d003991333fc3386ba687bc97449-before.wav",
+          "sha256": "5a701cfb4572b75e7b1c580339af7afef59f4a23b3a665c5a353c69169c4a84c"
+        },
+        "rate": 24000,
+        "sha256": "5a701cfb4572b75e7b1c580339af7afef59f4a23b3a665c5a353c69169c4a84c"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 332928,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "9b2894081312d28846bb901b895f767fe24dada8c7034704e358e5465532f1d4"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          41600
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 83244,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "0b0c8b7ad666516563ea4704a55b52e4e28bde630c43432bd76ffb9826b0089a"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          30400
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          30400
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 62400,
+        "source_original_native_enclosure": [
+          0,
+          45600
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [
+          [
+            30400,
+            41600
+          ]
+        ],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    },
+    {
+      "aliases": [],
+      "background": null,
+      "base_id": "openai-ash-18-1",
+      "canonical": {
+        "channels": 1,
+        "encoding": "PCM_S16LE",
+        "frames": 44000,
+        "pcm_sha256": "26dbf0bcde0a6c60484271e9a58f70825209c24dc7ed136c33989a3aeada1f12",
+        "sample_rate_hz": 16000,
+        "sample_width_bytes": 2
+      },
+      "gain": {
+        "additional_gain_db": 0.0,
+        "already_applied": true,
+        "locked_gain_db": 0.0
+      },
+      "id": "openai-ash-18-1",
+      "lineage": [
+        "openai-ash-18-1",
+        "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+        "2f55ef101814427a6a12e9075d55799015a4ad34edcae747977bb1238677fa47",
+        "47e264623400b4a175daa733f91d88bded8351d05471c5454727c1c8a1d1b8c1"
+      ],
+      "occasion": {
+        "authority": "source_manifest_synthetic_session",
+        "id": "synthetic-batch-v1",
+        "recording_date": null
+      },
+      "original": {
+        "acceptance": "accepted",
+        "ancestry": {
+          "provider": "openai",
+          "session_id": "synthetic-batch-v1",
+          "voice_family": "openai:ash"
+        },
+        "channels": 1,
+        "duration_seconds": 2.75,
+        "frames": 66000,
+        "path": "synthetic-metadata-only.wav",
+        "pcm_sha256": "47e264623400b4a175daa733f91d88bded8351d05471c5454727c1c8a1d1b8c1",
+        "playback": {
+          "bytes": 132044,
+          "relative_path": "33cd2d1ec4332e7391a9f8acb340190779e75dd0ee916dcb6aa74a4e5efd4ecd-before.wav",
+          "sha256": "2f55ef101814427a6a12e9075d55799015a4ad34edcae747977bb1238677fa47"
+        },
+        "rate": 24000,
+        "sha256": "2f55ef101814427a6a12e9075d55799015a4ad34edcae747977bb1238677fa47"
+      },
+      "preparation": {
+        "corrected_float": {
+          "bytes": 352128,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "893645793f08976ddd301cf7ebc6904f0db1141645d81ff4f51a9259d0d40910"
+        },
+        "max_source_bytes": 268435456,
+        "native_interval": [
+          0,
+          44000
+        ],
+        "operation": "corrected_tts_reuse"
+      },
+      "provider": "openai",
+      "role": "positive",
+      "schema": "dataset-source",
+      "source": {
+        "bytes": 88044,
+        "path": "synthetic-metadata-only.wav",
+        "sha256": "a563ca1a75383fe9295ad322ef2b81cdbe176d8b6da5a6a9f34fa58cc7f2fabb"
+      },
+      "split": "train",
+      "status": "prepared_not_admitted",
+      "target_interval": {
+        "acceptance_origin": "owner_blanket_default_policy",
+        "authority": "accepted_by_owner_default_policy",
+        "clock": "corrected_whole_clip_mono16k",
+        "evaluation_eligible": false,
+        "full_phrase_confirmed": false,
+        "interval_changed": false,
+        "listened_entirely": false,
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "outside_target_is_negative": false,
+        "proposal_samples": [
+          0,
+          29440
+        ],
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "sample_rate_hz": 16000,
+        "samples": [
+          0,
+          29440
+        ],
+        "schema": "typed-target-interval",
+        "source_original_frames": 66000,
+        "source_original_native_enclosure": [
+          0,
+          44160
+        ],
+        "source_original_rate_hz": 24000,
+        "train_admitted": false,
+        "uncertain_context_intervals": [
+          [
+            29440,
+            44000
+          ]
+        ],
+        "verified": false
+      },
+      "train_admitted": false,
+      "variant": "clean",
+      "voice": "openai:ash"
+    }
+  ],
+  "cases": [
+    {
+      "name": "openai-ash-01-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-01-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 27200,
+          "pcm_sha256": "86dbbad60b9ef45757ce21856749c18ff72f82a0aa56d923bced5b9936a59910",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-01-1",
+        "lineage": [
+          "openai-ash-01-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3",
+          "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.7,
+          "frames": 40800,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8",
+          "playback": {
+            "bytes": 81644,
+            "relative_path": "2cec93960f3b9255c267634f357bdd39a22995ed6114404c2695c90f23303c26-before.wav",
+            "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+          },
+          "rate": 24000,
+          "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 217728,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            27200
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 54444,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "8da1ad9e0fbc312776028e5020fcd7b7af3c97b1724ae654588e914538029d80"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            27200
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 40800,
+          "source_original_native_enclosure": [
+            0,
+            40800
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-03-2",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-03-2",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 28000,
+          "pcm_sha256": "1368d17f719108f1f0511ae6f1500f96cd3ae247fad371fef12653c9f7e68b99",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": -1.218686269909682
+        },
+        "id": "openai-ash-03-2",
+        "lineage": [
+          "openai-ash-03-2",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "3c6f13f0e03601567a202a9b17322ed731381d56ecd28fa95ee62ac1a6ce1c67",
+          "d3d41b107815bd745bd636c0d42a8cae23dced40c4659b7432e9d4f8996a9a71"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.75,
+          "frames": 42000,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "d3d41b107815bd745bd636c0d42a8cae23dced40c4659b7432e9d4f8996a9a71",
+          "playback": {
+            "bytes": 84044,
+            "relative_path": "39c9dece9440118f22b007229908da93777c5eaf5ca6f8de3e3bbc611fa88640-before.wav",
+            "sha256": "3c6f13f0e03601567a202a9b17322ed731381d56ecd28fa95ee62ac1a6ce1c67"
+          },
+          "rate": 24000,
+          "sha256": "3c6f13f0e03601567a202a9b17322ed731381d56ecd28fa95ee62ac1a6ce1c67"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 224128,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "483a6408d0b1f999c7b418041dfd6dceb68833b3e0c88541b90a6149edd808f0"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            28000
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 56044,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "5b3d497758d3fffdf4cc537cd136dc2815b9ba44bc9226b633c9897c5fd4162b"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            28000
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 42000,
+          "source_original_native_enclosure": [
+            0,
+            42000
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-04-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-04-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 24800,
+          "pcm_sha256": "fdad26d2c5bdc282240aff80cd697b9371b025035573cc99e5619824cec092c2",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-04-1",
+        "lineage": [
+          "openai-ash-04-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "3e78b55c97dfb99edcd8e0c034aed76e039b26b79a02853d061755ead77ce47a",
+          "e178dfe0191e5836177e3fdddec004374d720884a1f080614b47f4d825f7c1f2"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.55,
+          "frames": 37200,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "e178dfe0191e5836177e3fdddec004374d720884a1f080614b47f4d825f7c1f2",
+          "playback": {
+            "bytes": 74444,
+            "relative_path": "40d0bb5d5ec7d296856a7e1a8a0b07ef2c7059979896dc246402830a049deaf1-before.wav",
+            "sha256": "3e78b55c97dfb99edcd8e0c034aed76e039b26b79a02853d061755ead77ce47a"
+          },
+          "rate": 24000,
+          "sha256": "3e78b55c97dfb99edcd8e0c034aed76e039b26b79a02853d061755ead77ce47a"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 198528,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "28d815fae394d0818e26d6da783306d6099853af60677128b96ec6c60c2e4de5"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            24800
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 49644,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "04807df8786ea5d61d1ff5a9b94fcbdc88b273ce7a178ae4a423976d91f1642a"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            24800
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 37200,
+          "source_original_native_enclosure": [
+            0,
+            37200
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-05-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-05-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 32800,
+          "pcm_sha256": "994176d28cf0450f899c96acdd3f1ebc6768a984e3b26bf69e88f0ee845a9815",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-05-1",
+        "lineage": [
+          "openai-ash-05-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "8c68fe8174def1adcf83a632cd29fa1b14a12a5082086422bffb691809f50df2",
+          "b0a42ceb47766f3c4c6e43406af8d41c0fd3a1d618bf85b3f93ecb10f7bf9725"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 2.05,
+          "frames": 49200,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "b0a42ceb47766f3c4c6e43406af8d41c0fd3a1d618bf85b3f93ecb10f7bf9725",
+          "playback": {
+            "bytes": 98444,
+            "relative_path": "673c055e58a1e79147059dbf44b4892bac3971c58531451d31fd430dbaa2ec01-before.wav",
+            "sha256": "8c68fe8174def1adcf83a632cd29fa1b14a12a5082086422bffb691809f50df2"
+          },
+          "rate": 24000,
+          "sha256": "8c68fe8174def1adcf83a632cd29fa1b14a12a5082086422bffb691809f50df2"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 262528,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "69666841b877d1a874ac5ab4e04ecce96018b7de315728389304f4f13b2e7d07"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            32800
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 65644,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "f33275b541896be51c21809e37cae62b02478f191bb8b93c832194e2ffd6e7f0"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            32800
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            32800
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 49200,
+          "source_original_native_enclosure": [
+            0,
+            49200
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-06-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-06-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 28800,
+          "pcm_sha256": "f60c4a3a14bea3ff88e3eb38da0c8bbf4434fb84aba3545471458bc0e0736e0f",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-06-1",
+        "lineage": [
+          "openai-ash-06-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "eea3c3c8b93acb4fa2e36e6edd67a23dbb7e3e4ee63d80efe4c5312d993c63de",
+          "ec468c9dafb6a7171480a2e4abfe5f061aa07e75af37359fd7d80cbb098b713d"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.8,
+          "frames": 43200,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "ec468c9dafb6a7171480a2e4abfe5f061aa07e75af37359fd7d80cbb098b713d",
+          "playback": {
+            "bytes": 86444,
+            "relative_path": "f07148fcdc853758129c45f2be05b120c3142d850ac79e6f373fc1678e54623c-before.wav",
+            "sha256": "eea3c3c8b93acb4fa2e36e6edd67a23dbb7e3e4ee63d80efe4c5312d993c63de"
+          },
+          "rate": 24000,
+          "sha256": "eea3c3c8b93acb4fa2e36e6edd67a23dbb7e3e4ee63d80efe4c5312d993c63de"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 230528,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "d5e41dc9ba097dc0d977877f15d0b705b969e6dbc5d102f5fa05066d70bed4a9"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            28800
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 57644,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "9caac0628f029876e6b234396d5d71028adb7504e86e34ab0302a3f7d0b083b1"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            28800
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 43200,
+          "source_original_native_enclosure": [
+            0,
+            43200
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-07-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-07-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 33600,
+          "pcm_sha256": "8aa4b16dc0c5df0ab53a06b83396b575befda398fd4e084cbfbb35a92a1bd4dd",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-07-1",
+        "lineage": [
+          "openai-ash-07-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "5871e4927b9d921cccbb17f5be73c5fcc593ff5dff604536ba77a41262d9d9ee",
+          "edad52c5252ea5cf15607f5f050053928f00fefdfcef2e6556c8ea4f136f91f7"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 2.1,
+          "frames": 50400,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "edad52c5252ea5cf15607f5f050053928f00fefdfcef2e6556c8ea4f136f91f7",
+          "playback": {
+            "bytes": 100844,
+            "relative_path": "5a185fab613b8c59db0ecf14b3ff7b075e16c2ce314e412d1ad8b878d4dae826-before.wav",
+            "sha256": "5871e4927b9d921cccbb17f5be73c5fcc593ff5dff604536ba77a41262d9d9ee"
+          },
+          "rate": 24000,
+          "sha256": "5871e4927b9d921cccbb17f5be73c5fcc593ff5dff604536ba77a41262d9d9ee"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 268928,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "924fc29d7d9a0a3f1a6d038eae48b634621a64da172ace3281c298a2ffeeaf86"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            33600
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 67244,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "44a158a68c20a8ad9661d0f31212101b678fde55aa150ccc13e97c8437c3ec9e"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            25280
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            25280
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 50400,
+          "source_original_native_enclosure": [
+            0,
+            37920
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [
+            [
+              25280,
+              33600
+            ]
+          ],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-10-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-10-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 32000,
+          "pcm_sha256": "fa37672c026d3ce036e6cc97251cd76ca59c9524d32ac3d1422fece7659e1df2",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-10-1",
+        "lineage": [
+          "openai-ash-10-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "49064cbc01a23992fc49488e2c9471824188e90c21edfa29a4107e7bc1a5b6b1",
+          "80f1213300c391d41befbb5106a89b8fb490b85bf15c45d7347c7c8f0042f26f"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 2.0,
+          "frames": 48000,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "80f1213300c391d41befbb5106a89b8fb490b85bf15c45d7347c7c8f0042f26f",
+          "playback": {
+            "bytes": 96044,
+            "relative_path": "65887fa460318b41bd248dc859d0b4c9d2f52ded1685007fa02c17f2f3baccd3-before.wav",
+            "sha256": "49064cbc01a23992fc49488e2c9471824188e90c21edfa29a4107e7bc1a5b6b1"
+          },
+          "rate": 24000,
+          "sha256": "49064cbc01a23992fc49488e2c9471824188e90c21edfa29a4107e7bc1a5b6b1"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 256128,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "5f95743803d9dc60e1608bf13f06f76b1efa02d6af3ad499d3ad206e67ced0f6"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            32000
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 64044,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "8e4cca5dbd4d4dbae3fa5c658b5f81c38026d1c0df2e980073aa61eb5f64f364"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            30720
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            30720
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 48000,
+          "source_original_native_enclosure": [
+            0,
+            46080
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [
+            [
+              30720,
+              32000
+            ]
+          ],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-11-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-11-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 31200,
+          "pcm_sha256": "c3155c3af475bec44f9e72427c48d204c9c893df9a26a2cd93c8ae225a525ca8",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-11-1",
+        "lineage": [
+          "openai-ash-11-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "97ae3021810e4139255df171e6a34d91768da9db21c33a8d606b589284ca1773",
+          "77eb50c8522e089011086216f1324afafaf9497821805f6a6542a8d547147259"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.95,
+          "frames": 46800,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "77eb50c8522e089011086216f1324afafaf9497821805f6a6542a8d547147259",
+          "playback": {
+            "bytes": 93644,
+            "relative_path": "dc7c3b0e6c3a87786db64670dd15f6fe0f45748e58d97f776af424862db5e56c-before.wav",
+            "sha256": "97ae3021810e4139255df171e6a34d91768da9db21c33a8d606b589284ca1773"
+          },
+          "rate": 24000,
+          "sha256": "97ae3021810e4139255df171e6a34d91768da9db21c33a8d606b589284ca1773"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 249728,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "e5d73cda2754e0c34d80cb5186b5daaf0a9c8ce0c3d784ac6be251f3b680ba70"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            31200
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 62444,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "c747c53e45ee1139f9404f7d64276d174c2fb61d027f091b1c38f173e2bad5f4"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            30400
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            30400
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 46800,
+          "source_original_native_enclosure": [
+            0,
+            45600
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [
+            [
+              30400,
+              31200
+            ]
+          ],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-12-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-12-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 50400,
+          "pcm_sha256": "112af7cee43ce10405945d41e12c9b4d2c4ec7f4e1c62f2e5f92f6bfd1f802cc",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-12-1",
+        "lineage": [
+          "openai-ash-12-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "33e5c5f49cf1dfaf41d4d7f14dade57d9facc96d08b5679ada604aaa3ad9c32b",
+          "5579bd5756c9ba7388f5dc9f4969b8aa9400fc1daad40fd7b052b03258788cac"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 3.15,
+          "frames": 75600,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "5579bd5756c9ba7388f5dc9f4969b8aa9400fc1daad40fd7b052b03258788cac",
+          "playback": {
+            "bytes": 151244,
+            "relative_path": "59f2795c73697e10372877cfe9110029538b559cc8f7a137fefeda2abf4d76a5-before.wav",
+            "sha256": "33e5c5f49cf1dfaf41d4d7f14dade57d9facc96d08b5679ada604aaa3ad9c32b"
+          },
+          "rate": 24000,
+          "sha256": "33e5c5f49cf1dfaf41d4d7f14dade57d9facc96d08b5679ada604aaa3ad9c32b"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 403328,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "10c45c0ddc82dd4eca76027431c7c75b4c2fdf4dbf7075cd4fa65164066f9f86"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            50400
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 100844,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "972d853f69b7e975bc527c8d918f3c2006b11df1a1cca063dd9f472378d10f41"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            23040
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            23040
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 75600,
+          "source_original_native_enclosure": [
+            0,
+            34560
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [
+            [
+              23040,
+              50400
+            ]
+          ],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-13-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-13-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 32000,
+          "pcm_sha256": "b94b3282bd22a1a8475c0e72de1be3ad57045efc7df7ecc20efe3ef1bef5deb6",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-13-1",
+        "lineage": [
+          "openai-ash-13-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "c757aef948a078609ce4eae6c371d5c2d008a48fc89c7cbd88350af9f3d96c28",
+          "d4398ce3540ff2fcb318a2480382e223f7a1579117471cf655011e5cdb695369"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 2.0,
+          "frames": 48000,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "d4398ce3540ff2fcb318a2480382e223f7a1579117471cf655011e5cdb695369",
+          "playback": {
+            "bytes": 96044,
+            "relative_path": "da6be12f3653a8924daeb2949c3993d487863496a7b1012d084f9a38c0bca319-before.wav",
+            "sha256": "c757aef948a078609ce4eae6c371d5c2d008a48fc89c7cbd88350af9f3d96c28"
+          },
+          "rate": 24000,
+          "sha256": "c757aef948a078609ce4eae6c371d5c2d008a48fc89c7cbd88350af9f3d96c28"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 256128,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "0e262518b8a6291ce22dd59a1c646524e6133a642a4a3784caffd95628f45dce"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            32000
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 64044,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "227bd7b9aec0558788f80038c5960136441742ab9fb060710516cd5b5d718825"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            23680
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            23680
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 48000,
+          "source_original_native_enclosure": [
+            0,
+            35520
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [
+            [
+              23680,
+              32000
+            ]
+          ],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-16-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-16-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 31200,
+          "pcm_sha256": "60c5926fb29b5c1bebb1eb8cdbb15e68598410f82c887529a60a086ab59ba6d9",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-16-1",
+        "lineage": [
+          "openai-ash-16-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "28587f0d42b293edfc9f83413b5c2c9b70f35bcc0327259d005d4b880ed7b692",
+          "ce0e30a888f7b9a6120d09996ac62514c4f688277f4332aceabd778f1a4c2006"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.95,
+          "frames": 46800,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "ce0e30a888f7b9a6120d09996ac62514c4f688277f4332aceabd778f1a4c2006",
+          "playback": {
+            "bytes": 93644,
+            "relative_path": "922eb21759aa9773b555ea3bcdb344354a4d2576412464e129f1e546e180b167-before.wav",
+            "sha256": "28587f0d42b293edfc9f83413b5c2c9b70f35bcc0327259d005d4b880ed7b692"
+          },
+          "rate": 24000,
+          "sha256": "28587f0d42b293edfc9f83413b5c2c9b70f35bcc0327259d005d4b880ed7b692"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 249728,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "7dff6c2052e29ef0c42196a8ce6793b0435bb4f85f86777ca16504e5b947f399"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            31200
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 62444,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "499c0f8b146dcebf5efc7bbf5a0e67ef0693a63bac33ef373e8cf7e1af12d4ff"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            30080
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            30080
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 46800,
+          "source_original_native_enclosure": [
+            0,
+            45120
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [
+            [
+              30080,
+              31200
+            ]
+          ],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-17-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-17-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 41600,
+          "pcm_sha256": "5eeacd2b1f6529dbd56e2779a0e4d914930967814c236190c34787ee0984ae20",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-17-1",
+        "lineage": [
+          "openai-ash-17-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "5a701cfb4572b75e7b1c580339af7afef59f4a23b3a665c5a353c69169c4a84c",
+          "c5af8fe09337ce2b1bb53bfe1e8543a58497e389d8f0124f529f0e79e0dd930a"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 2.6,
+          "frames": 62400,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "c5af8fe09337ce2b1bb53bfe1e8543a58497e389d8f0124f529f0e79e0dd930a",
+          "playback": {
+            "bytes": 124844,
+            "relative_path": "21f6f565a9472ac0c882a5515b285dc026b7d003991333fc3386ba687bc97449-before.wav",
+            "sha256": "5a701cfb4572b75e7b1c580339af7afef59f4a23b3a665c5a353c69169c4a84c"
+          },
+          "rate": 24000,
+          "sha256": "5a701cfb4572b75e7b1c580339af7afef59f4a23b3a665c5a353c69169c4a84c"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 332928,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "9b2894081312d28846bb901b895f767fe24dada8c7034704e358e5465532f1d4"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            41600
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 83244,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "0b0c8b7ad666516563ea4704a55b52e4e28bde630c43432bd76ffb9826b0089a"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            30400
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            30400
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 62400,
+          "source_original_native_enclosure": [
+            0,
+            45600
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [
+            [
+              30400,
+              41600
+            ]
+          ],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "openai-ash-18-1",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-18-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 44000,
+          "pcm_sha256": "26dbf0bcde0a6c60484271e9a58f70825209c24dc7ed136c33989a3aeada1f12",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-18-1",
+        "lineage": [
+          "openai-ash-18-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "2f55ef101814427a6a12e9075d55799015a4ad34edcae747977bb1238677fa47",
+          "47e264623400b4a175daa733f91d88bded8351d05471c5454727c1c8a1d1b8c1"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 2.75,
+          "frames": 66000,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "47e264623400b4a175daa733f91d88bded8351d05471c5454727c1c8a1d1b8c1",
+          "playback": {
+            "bytes": 132044,
+            "relative_path": "33cd2d1ec4332e7391a9f8acb340190779e75dd0ee916dcb6aa74a4e5efd4ecd-before.wav",
+            "sha256": "2f55ef101814427a6a12e9075d55799015a4ad34edcae747977bb1238677fa47"
+          },
+          "rate": 24000,
+          "sha256": "2f55ef101814427a6a12e9075d55799015a4ad34edcae747977bb1238677fa47"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 352128,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "893645793f08976ddd301cf7ebc6904f0db1141645d81ff4f51a9259d0d40910"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            44000
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 88044,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "a563ca1a75383fe9295ad322ef2b81cdbe176d8b6da5a6a9f34fa58cc7f2fabb"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "acceptance_origin": "owner_blanket_default_policy",
+          "authority": "accepted_by_owner_default_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "interval_changed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "proposal_samples": [
+            0,
+            29440
+          ],
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            29440
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 66000,
+          "source_original_native_enclosure": [
+            0,
+            44160
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [
+            [
+              29440,
+              44000
+            ]
+          ],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "registered_same_voice_pcm",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-01-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 27200,
+          "pcm_sha256": "1368d17f719108f1f0511ae6f1500f96cd3ae247fad371fef12653c9f7e68b99",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-01-1",
+        "lineage": [
+          "openai-ash-01-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3",
+          "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.7,
+          "frames": 40800,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8",
+          "playback": {
+            "bytes": 81644,
+            "relative_path": "2cec93960f3b9255c267634f357bdd39a22995ed6114404c2695c90f23303c26-before.wav",
+            "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+          },
+          "rate": 24000,
+          "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 217728,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            27200
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 54444,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "8da1ad9e0fbc312776028e5020fcd7b7af3c97b1724ae654588e914538029d80"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            27200
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 40800,
+          "source_original_native_enclosure": [
+            0,
+            40800
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "registry_record_binding"
+    },
+    {
+      "name": "registered_same_voice_wav",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-01-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 27200,
+          "pcm_sha256": "86dbbad60b9ef45757ce21856749c18ff72f82a0aa56d923bced5b9936a59910",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-01-1",
+        "lineage": [
+          "openai-ash-01-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3",
+          "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.7,
+          "frames": 40800,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8",
+          "playback": {
+            "bytes": 81644,
+            "relative_path": "2cec93960f3b9255c267634f357bdd39a22995ed6114404c2695c90f23303c26-before.wav",
+            "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+          },
+          "rate": 24000,
+          "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 217728,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            27200
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 54444,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "5b3d497758d3fffdf4cc537cd136dc2815b9ba44bc9226b633c9897c5fd4162b"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            27200
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 40800,
+          "source_original_native_enclosure": [
+            0,
+            40800
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "registry_record_binding"
+    },
+    {
+      "name": "original_native_interval",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-01-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 27200,
+          "pcm_sha256": "86dbbad60b9ef45757ce21856749c18ff72f82a0aa56d923bced5b9936a59910",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-01-1",
+        "lineage": [
+          "openai-ash-01-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3",
+          "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.7,
+          "frames": 40800,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8",
+          "playback": {
+            "bytes": 81644,
+            "relative_path": "2cec93960f3b9255c267634f357bdd39a22995ed6114404c2695c90f23303c26-before.wav",
+            "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+          },
+          "rate": 24000,
+          "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 217728,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            1,
+            27200
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 54444,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "8da1ad9e0fbc312776028e5020fcd7b7af3c97b1724ae654588e914538029d80"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            27200
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 40800,
+          "source_original_native_enclosure": [
+            0,
+            40800
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "registry_record_binding"
+    },
+    {
+      "name": "provider_substitution",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-01-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 27200,
+          "pcm_sha256": "86dbbad60b9ef45757ce21856749c18ff72f82a0aa56d923bced5b9936a59910",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-01-1",
+        "lineage": [
+          "openai-ash-01-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3",
+          "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.7,
+          "frames": 40800,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8",
+          "playback": {
+            "bytes": 81644,
+            "relative_path": "2cec93960f3b9255c267634f357bdd39a22995ed6114404c2695c90f23303c26-before.wav",
+            "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+          },
+          "rate": 24000,
+          "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 217728,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            27200
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "azure",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 54444,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "8da1ad9e0fbc312776028e5020fcd7b7af3c97b1724ae654588e914538029d80"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            27200
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 40800,
+          "source_original_native_enclosure": [
+            0,
+            40800
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "openai:ash"
+      },
+      "expected": "registry_source_binding"
+    },
+    {
+      "name": "voice_substitution",
+      "row": {
+        "aliases": [],
+        "background": null,
+        "base_id": "openai-ash-01-1",
+        "canonical": {
+          "channels": 1,
+          "encoding": "PCM_S16LE",
+          "frames": 27200,
+          "pcm_sha256": "86dbbad60b9ef45757ce21856749c18ff72f82a0aa56d923bced5b9936a59910",
+          "sample_rate_hz": 16000,
+          "sample_width_bytes": 2
+        },
+        "gain": {
+          "additional_gain_db": 0.0,
+          "already_applied": true,
+          "locked_gain_db": 0.0
+        },
+        "id": "openai-ash-01-1",
+        "lineage": [
+          "openai-ash-01-1",
+          "cd661a7a9c9d584fdc2c0c703a4b7634bb4c99ae405deb3e2a62f04160a2b068",
+          "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3",
+          "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8"
+        ],
+        "occasion": {
+          "authority": "source_manifest_synthetic_session",
+          "id": "synthetic-batch-v1",
+          "recording_date": null
+        },
+        "original": {
+          "acceptance": "accepted",
+          "ancestry": {
+            "provider": "openai",
+            "session_id": "synthetic-batch-v1",
+            "voice_family": "openai:ash"
+          },
+          "channels": 1,
+          "duration_seconds": 1.7,
+          "frames": 40800,
+          "path": "synthetic-metadata-only.wav",
+          "pcm_sha256": "2015d5aaf4c4d7bf2742074539ce82f1f3c594dc7146d56788318aa2d57fa4c8",
+          "playback": {
+            "bytes": 81644,
+            "relative_path": "2cec93960f3b9255c267634f357bdd39a22995ed6114404c2695c90f23303c26-before.wav",
+            "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+          },
+          "rate": 24000,
+          "sha256": "40403ac3f22434ee8e7b99f824476809aced7f04792607f5f2760c9670ee36f3"
+        },
+        "preparation": {
+          "corrected_float": {
+            "bytes": 217728,
+            "path": "synthetic-metadata-only.wav",
+            "sha256": "22e40a8de5541b82d2d8090893ed53ebb16eb8602addf8cbad0957d902824a0d"
+          },
+          "max_source_bytes": 268435456,
+          "native_interval": [
+            0,
+            27200
+          ],
+          "operation": "corrected_tts_reuse"
+        },
+        "provider": "openai",
+        "role": "positive",
+        "schema": "dataset-source",
+        "source": {
+          "bytes": 54444,
+          "path": "synthetic-metadata-only.wav",
+          "sha256": "8da1ad9e0fbc312776028e5020fcd7b7af3c97b1724ae654588e914538029d80"
+        },
+        "split": "train",
+        "status": "prepared_not_admitted",
+        "target_interval": {
+          "authority": "weak_short_whole_clip_owner_train_only_policy",
+          "clock": "corrected_whole_clip_mono16k",
+          "evaluation_eligible": false,
+          "full_phrase_confirmed": false,
+          "listened_entirely": false,
+          "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+          "outside_target_is_negative": false,
+          "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+          "sample_rate_hz": 16000,
+          "samples": [
+            0,
+            27200
+          ],
+          "schema": "typed-target-interval",
+          "source_original_frames": 40800,
+          "source_original_native_enclosure": [
+            0,
+            40800
+          ],
+          "source_original_rate_hz": 24000,
+          "train_admitted": false,
+          "uncertain_context_intervals": [],
+          "verified": false
+        },
+        "train_admitted": false,
+        "variant": "clean",
+        "voice": "fictional-other-voice"
+      },
+      "expected": "registry_source_binding"
+    }
+  ]
+}

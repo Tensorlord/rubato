@@ -1,0 +1,1 @@
+This tracked placeholder keeps the explicitly declared Flutter asset directory present. Private runtime manifests and LiteRT binaries remain ignored.

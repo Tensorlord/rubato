@@ -1,0 +1,153 @@
+{
+  "schema": "dataset-runtime-scenarios-v1",
+  "config": {
+    "schema": "dataset-runtime-v2",
+    "output_root": "output",
+    "source_config": "source-config.json",
+    "selection_profile": "profile.json",
+    "recipe": {
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "headroom_peak": 0.5
+    },
+    "limits": {
+      "workers": 1,
+      "inflight": 1,
+      "source_cache_items": 2,
+      "hash_read_bytes": 1024,
+      "minimum_free_bytes": 1,
+      "metadata_reserve_bytes": 4096,
+      "estimate_multiplier": 1,
+      "metadata_read_bytes": 1048576
+    },
+    "live_authorities": [],
+    "expected_counts": {
+      "clean": 1,
+      "mixed": 0,
+      "negative": 0,
+      "total": 1
+    },
+    "input_profile": {
+      "path": "profiles.json",
+      "identity": "history_train"
+    },
+    "background_levels_dbfs": [
+      -30.0,
+      -50.0
+    ]
+  },
+  "row": {
+    "id": "fixture-positive",
+    "variant": "clean",
+    "canonical": {
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 4
+    },
+    "target_interval": {
+      "samples": [
+        1,
+        3
+      ],
+      "authority": "fixture",
+      "verified": true
+    },
+    "base_id": "sanitized-redmi",
+    "provider": "redmi",
+    "voice": "owner",
+    "role": "positive",
+    "background": null,
+    "lineage": [
+      "sanitized-redmi-original",
+      "owner-confirmed-redmi-session-1"
+    ],
+    "occasion": {
+      "id": "owner-confirmed-redmi-session-1",
+      "authority": "owner_confirmed_single_occasion_date_unknown",
+      "recording_date": null
+    },
+    "schema": "dataset-source-v1",
+    "split": "train",
+    "status": "prepared_not_admitted",
+    "train_admitted": false,
+    "aliases": [],
+    "source": {
+      "path": "fixture/native-redmi.wav",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "pcm16": [
+    0,
+    1,
+    -1,
+    0
+  ],
+  "metadata": {
+    "gain_db": 0
+  },
+  "journal_mutation": {
+    "field": "target_interval",
+    "value": {
+      "samples": [
+        0,
+        4
+      ],
+      "authority": "forged"
+    },
+    "error": "journal_item_changed"
+  },
+  "corruption": {
+    "bytes": [
+      99,
+      111,
+      114,
+      114,
+      117,
+      112,
+      116
+    ],
+    "error": "prepared_output_corrupt"
+  },
+  "invalid_config": {
+    "field": "workers",
+    "value": 0,
+    "error": "invalid_runtime_config"
+  },
+  "invalid_config_float": {
+    "field": "workers",
+    "value": 1.0,
+    "error": "invalid_runtime_config"
+  },
+  "authority": {
+    "file": "authority.json",
+    "content": "accepted",
+    "changed": "revoked",
+    "error": "source_or_authority_changed"
+  },
+  "incompatible_plan": {
+    "identity": "changed",
+    "error": "resume_plan_incompatible"
+  },
+  "expected": {
+    "rendered": 1,
+    "resumed": 0,
+    "verified_existing": 1
+  },
+  "capacity": {
+    "preflight_low_free_bytes": 11580,
+    "preflight_exact_free_bytes": 11581,
+    "preflight_expected": {
+      "canonical_audio_bytes": 52,
+      "source_metadata_bytes": 821,
+      "estimated_additional_bytes": 5790,
+      "temporary_worst_case_bytes": 5790,
+      "required_free_bytes": 11581
+    },
+    "adequate_free_bytes": 100000,
+    "publication_low_free_bytes": 1,
+    "preflight_error": "insufficient_disk_for_batch_and_floor",
+    "publication_error": "insufficient_disk_during_batch"
+  }
+}

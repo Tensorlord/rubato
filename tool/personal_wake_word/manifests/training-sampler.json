@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "sampler": {
+    "status": "owner_accepted",
+    "positive_mass": 0.30,
+    "negative_mass": 0.70,
+    "negative_category_masses": {
+      "speech": 0.23,
+      "near_miss": 0.10,
+      "music": 0.08,
+      "background_only": 0.05,
+      "gym": 0.05,
+      "street6": 0.03,
+      "quiet_room": 0.05,
+      "keyboard": 0.03,
+      "mouse": 0.04,
+      "knock_tap": 0.02,
+      "digital_silence": 0.02
+    },
+    "draws_per_epoch": 400000,
+    "seed": 0
+  },
+  "schedule": {
+    "batch_size": 64,
+    "learning_rate": 0.001
+  },
+  "runs": {
+    "full": {"epochs": 12},
+    "comparison": {"epochs": 4},
+    "trial": {"epochs": 2}
+  }
+}

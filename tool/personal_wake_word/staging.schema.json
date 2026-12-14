@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "files",
+    "selection_sha256",
+    "policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "asset-staging"
+    },
+    "selection_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "guest_assets_root",
+        "expected_uid",
+        "directory_mode",
+        "file_mode",
+        "chunk_bytes",
+        "maximum_file_bytes",
+        "maximum_total_bytes",
+        "transfer_wall_seconds",
+        "minimum_host_free_bytes",
+        "minimum_guest_free_bytes",
+        "host_disk_root",
+        "metadata_staging_bytes",
+        "planned_cache_bytes",
+        "guest_disk_argv",
+        "maximum_roster_bytes",
+        "maximum_roster_line_bytes"
+      ],
+      "properties": {
+        "guest_assets_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_uid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "directory_mode": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "file_mode": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chunk_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_file_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_total_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "transfer_wall_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minimum_host_free_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_guest_free_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "host_disk_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metadata_staging_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "planned_cache_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guest_disk_argv": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "maximum_roster_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_roster_line_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

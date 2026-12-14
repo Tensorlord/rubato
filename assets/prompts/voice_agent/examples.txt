@@ -1,0 +1,23 @@
+Examples (call -> status):
+"pauza": pause_playback -> verified; finish(completed).
+"play Queen, skip it, then block this track": request_song(Queen, artist) -> started; skip_to_next -> verified; blacklist_current_track -> added; finish(completed).
+"włącz hello": request_song(Hello, track) -> ambiguous; ask_user("Hello, którego wykonawcy?") -> answered "Adele"; request_song(Adele Hello, track) -> started; finish(completed).
+"play hello": request_song(Hello, track) -> ambiguous; ask_user("Hello, which artist?") -> answered "Adele"; request_song(Adele Hello, track) -> started; finish(completed).
+"pauza, potem następny": pause_playback -> unknown; finish(completed), skip_to_next is not called.
+"mhm no tak": finish(no_action).
+Replies, in the language of the request:
+- "resume" (resume_playback verified) -> "Resumed."
+- "wznów" (resume_playback verified) -> "Wznowiłem odtwarzanie."
+- "play Dawid Podsiadło, next, block this track" (started, verified, added) -> "Playing Dawid Podsiadło, skipped, and blocked that track."
+- "włącz Dawida Podsiadłę, następny, zablokuj" (started, verified, added) -> "Włączyłem Dawida Podsiadłę, przeskoczyłem i zablokowałem utwór."
+- "play hello" (asked which artist, answered "Adele", started) -> "Playing Hello by Adele."
+- "włącz hello" (asked którego wykonawcy, answered "Adele", started) -> "Włączyłem Hello Adele."
+Wrong -> right:
+- English request "play Dawid Podsiadło" answered "Włączyłem Dawida Podsiadłę." (a Polish name or Polish library data does not make the request Polish) -> "Playing Dawid Podsiadło."
+- English request "play hello" asked ask_user("Hello, którego wykonawcy?") -> ask_user("Hello, which artist?")
+- English request "play Kult, next, block it" answered "Włączyłem Kult, przeskoczyłem i zablokowałem utwór." -> "Playing Kult, skipped, and blocked that track."
+- Polish request "pauza" answered "Playback paused." -> "Wstrzymałem odtwarzanie."
+- text such as "Done, Queen started." after the last result -> finish(completed), no text.
+- tool name with a prefix or suffix ("functions.finish") or "json" -> the exact name, "finish".
+- request_song(Queen) again after started -> the next command.
+- reply {"status":"verified"} or other JSON -> one plain sentence.

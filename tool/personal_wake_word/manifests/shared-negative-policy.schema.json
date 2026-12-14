@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 2,
+  "title": "Shared negative range and exposure policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "maximum_range_seconds", "clip_guard_seconds", "stratum_mass"],
+  "properties": {
+    "schema": {"const": "shared-negative-policy"},
+    "version": {"const": 2},
+    "maximum_range_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "clip_guard_seconds": {"type": "number", "minimum": 0},
+    "stratum_mass": {
+      "type": "object", "additionalProperties": false, "required": ["ambient", "licensed_speech"],
+      "properties": {"ambient": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}, "licensed_speech": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}}
+    }
+  }
+}

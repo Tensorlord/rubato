@@ -1,0 +1,22 @@
+{
+  "schema": "voice-audio-routing-fixtures-v1",
+  "version": 2,
+  "readDeadlineMs": 1500,
+  "teardownDeadlineMs": 1000,
+  "maxFramesPerTrial": 8,
+  "postClearObservationMs": 2000,
+  "trials": [
+    {"id": "c01", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c02", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c03", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c04", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c05", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c06", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c07", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c08", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c09", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c10", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c11", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "c12", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 10000}
+  ]
+}

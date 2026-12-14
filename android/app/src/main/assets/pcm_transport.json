@@ -1,0 +1,6 @@
+{
+  "schema": "pcm-transport-v1",
+  "batchSamples": 1280,
+  "maxOutstandingCredits": 8,
+  "maxOutstandingBytes": 1400000
+}

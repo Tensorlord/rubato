@@ -1,0 +1,15 @@
+# Release signing config.
+#
+# Copy this file to `android/key.properties` (gitignored — NEVER commit the
+# real one) and fill in the values after generating the release keystore.
+# The keystore file itself is also gitignored and must never be committed.
+#
+# Setup: generate a release keystore with keytool, store it outside the
+# repository and point storeFile at it.
+#
+# storeFile is resolved relative to this module dir (android/app/), so the
+# default below expects the keystore at android/app/rubato-release.keystore.
+storeFile=rubato-release.keystore
+storePassword=<keystore password>
+keyAlias=rubato
+keyPassword=<key password>

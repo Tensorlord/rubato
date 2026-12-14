@@ -1,0 +1,432 @@
+{
+ "version": 1,
+ "note": "expected_class is authored by hand; source=recorded marks real OpenAI responses of gpt-6-luna, key and ids absent; source=documented was never observed",
+ "fixtures": [
+  {
+   "id": "auth_invalid_key_401",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 401,
+   "body": {
+    "error": {
+     "message": "Incorrect API key provided: sk-inval***************************************0000. You can find your API key at https://platform.openai.com/account/api-keys.",
+     "type": "invalid_request_error",
+     "code": "invalid_api_key",
+     "param": null
+    },
+    "status": 401
+   },
+   "headers": {},
+   "expected_class": "auth",
+   "retryable": false,
+   "note": "deliberately invalid key; the body masks the sent key"
+  },
+  {
+   "id": "auth_empty_key_401",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 401,
+   "body": {
+    "error": {
+     "message": "Incorrect API key provided: ''. You can find your API key at https://platform.openai.com/account/api-keys.",
+     "type": "invalid_request_error",
+     "param": null,
+     "code": "invalid_api_key"
+    }
+   },
+   "headers": {
+    "www-authenticate": "Bearer realm=\"OpenAI API\""
+   },
+   "expected_class": "auth",
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "bad_request_unsupported_temperature_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Unsupported parameter: 'temperature' is not supported with this model.",
+     "type": "invalid_request_error",
+     "param": "temperature",
+     "code": null
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": "temperature is not accepted by gpt-6-luna: a request-building defect"
+  },
+  {
+   "id": "bad_request_unsupported_effort_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Unsupported value: 'minimal' is not supported with the 'gpt-6-luna' model. Supported values are: 'none', 'low', 'medium', 'high', 'xhigh', and 'max'.",
+     "type": "invalid_request_error",
+     "param": "reasoning.effort",
+     "code": "unsupported_value"
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "bad_request_chat_completions_function_tools_with_effort_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.",
+     "type": "invalid_request_error",
+     "param": "reasoning_effort",
+     "code": null
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": "wrong endpoint: the adapter must use /v1/responses"
+  },
+  {
+   "id": "bad_request_strict_schema_invalid_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Invalid schema for function 'finish': In context=(), 'required' is required to be supplied and to be an array including every key in properties. Missing 'reason'.",
+     "type": "invalid_request_error",
+     "param": "tools[0].parameters",
+     "code": "invalid_function_parameters"
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "bad_request_tool_choice_unknown_name_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Tool choice 'nope' not found in 'tools' parameter.",
+     "type": "invalid_request_error",
+     "param": "tool_choice",
+     "code": null
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "bad_request_orphan_function_call_output_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "No tool call found for function call output with call_id call_missing.",
+     "type": "invalid_request_error",
+     "param": "input",
+     "code": null
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": "history rendering defect"
+  },
+  {
+   "id": "bad_request_missing_model_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Missing required parameter: 'model'.",
+     "type": "invalid_request_error",
+     "param": "model",
+     "code": "missing_required_parameter"
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": "request without a body"
+  },
+  {
+   "id": "bad_request_context_length_exceeded_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Your input exceeds the context window of this model. Please adjust your input and try again.",
+     "type": "invalid_request_error",
+     "param": "input",
+     "code": "context_length_exceeded"
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": "prompt over the context window; not a model fault"
+  },
+  {
+   "id": "model_unavailable_404",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 404,
+   "body": {
+    "error": {
+     "message": "The model `gpt-6-lunaX` does not exist or you do not have access to it.",
+     "type": "invalid_request_error",
+     "param": null,
+     "code": "model_not_found"
+    }
+   },
+   "headers": {},
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": "unknown model name or no access; configuration defect"
+  },
+  {
+   "id": "final_empty_text_200",
+   "source": "recorded",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "object": "response",
+    "status": "completed",
+    "incomplete_details": null,
+    "output": [
+     {
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 821,
+     "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "output_tokens": 4,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 825
+    }
+   },
+   "headers": {},
+   "expected_class": "empty_response",
+   "retryable": true,
+   "note": "final request without the tool list; no-action utterances such as okej, hmm, dobra; 4 completion tokens; identical on the one repeat (every failure was repeated); not seen with tool_choice none and the tool list kept"
+  },
+  {
+   "id": "tool_round_truncated_200",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "object": "response",
+    "status": "incomplete",
+    "incomplete_details": {
+     "reason": "max_output_tokens"
+    },
+    "output": [
+     {
+      "type": "reasoning",
+      "summary": []
+     },
+     {
+      "type": "reasoning",
+      "summary": []
+     },
+     {
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": []
+     }
+    ],
+    "usage": {
+     "input_tokens": 191,
+     "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "output_tokens": 1024,
+     "output_tokens_details": {
+      "reasoning_tokens": 1011
+     },
+     "total_tokens": 1215
+    }
+   },
+   "headers": {},
+   "expected_class": "truncated",
+   "retryable": true,
+   "note": "recorded once with a one-line system prompt: status incomplete, reason max_output_tokens, 1011 of 1024 output tokens were reasoning, 14.5 s; the original output had about 70 reasoning items, abbreviated here; never seen with a full system prompt"
+  },
+  {
+   "id": "rate_limited_slow_down_429",
+   "source": "documented",
+   "request_kind": "tool",
+   "status": 429,
+   "body": {
+    "error": {
+     "message": "Request rate increased too quickly.",
+     "type": "rate_limit_error",
+     "param": null,
+     "code": "slow_down"
+    }
+   },
+   "headers": {
+    "retry-after": "2"
+   },
+   "expected_class": "rate_limited",
+   "retryable": false,
+   "note": "NOT OBSERVED; authored from the OpenAI error-codes and rate-limits guides. message text authored; type and code documented"
+  },
+  {
+   "id": "billing_credit_balance_exhausted_429",
+   "source": "documented",
+   "request_kind": "tool",
+   "status": 429,
+   "body": {
+    "error": {
+     "message": "You exceeded your current quota.",
+     "type": "insufficient_quota",
+     "param": null,
+     "code": "credit_balance_exhausted"
+    }
+   },
+   "headers": {},
+   "expected_class": "rate_limited",
+   "retryable": false,
+   "note": "NOT OBSERVED; authored from the OpenAI error-codes and rate-limits guides. needs user action; never retry; billing variant of the typed rate-limit outcome"
+  },
+  {
+   "id": "billing_spend_limit_429",
+   "source": "documented",
+   "request_kind": "tool",
+   "status": 429,
+   "body": {
+    "error": {
+     "message": "Spend limit exceeded.",
+     "type": "insufficient_quota",
+     "param": null,
+     "code": "organization_spend_limit_exceeded"
+    }
+   },
+   "headers": {},
+   "expected_class": "rate_limited",
+   "retryable": false,
+   "note": "NOT OBSERVED; authored from the OpenAI error-codes and rate-limits guides. also project_spend_limit_exceeded and organization_usage_limit_exceeded"
+  },
+  {
+   "id": "auth_region_403",
+   "source": "documented",
+   "request_kind": "tool",
+   "status": 403,
+   "body": {
+    "error": {
+     "code": "unsupported_country_region_territory",
+     "message": "Country, region, or territory not supported",
+     "param": null,
+     "type": "request_forbidden"
+    }
+   },
+   "headers": {},
+   "expected_class": "auth",
+   "retryable": false,
+   "note": "NOT OBSERVED; authored from the OpenAI error-codes and rate-limits guides. the guide gives the message only; the code string is from public reports. Groq's VPN 403 is a non-JSON Cloudflare page"
+  },
+  {
+   "id": "server_error_500",
+   "source": "documented",
+   "request_kind": "tool",
+   "status": 500,
+   "body": {
+    "error": {
+     "message": "The server had an error while processing your request. Sorry about that!",
+     "type": "server_error",
+     "param": null,
+     "code": null
+    }
+   },
+   "headers": {},
+   "expected_class": "server_error",
+   "retryable": true,
+   "note": "NOT OBSERVED; authored from the OpenAI error-codes and rate-limits guides. "
+  },
+  {
+   "id": "server_overloaded_503",
+   "source": "documented",
+   "request_kind": "tool",
+   "status": 503,
+   "body": {
+    "error": {
+     "message": "Model temporarily overloaded",
+     "type": "service_unavailable_error",
+     "param": null,
+     "code": "server_is_overloaded"
+    }
+   },
+   "headers": {
+    "retry-after": "1"
+   },
+   "expected_class": "server_error",
+   "retryable": true,
+   "note": "NOT OBSERVED; authored from the OpenAI error-codes and rate-limits guides. "
+  },
+  {
+   "id": "rate_limited_observed_429",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 429,
+   "body": {
+    "error": {
+     "message": "Rate limit reached for gpt-6-luna in organization [id removed] on tokens per min (TPM): Limit 2000000, Used 1742518, Requested 800157. Please try again in 16.28s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+     "type": "tokens",
+     "param": null,
+     "code": "rate_limit_exceeded"
+    }
+   },
+   "headers": {
+    "retry-after": "17",
+    "x-ratelimit-limit-requests": "5000",
+    "x-ratelimit-limit-tokens": "2000000",
+    "x-ratelimit-remaining-requests": "4999",
+    "x-ratelimit-remaining-tokens": "257482",
+    "x-ratelimit-reset-requests": "12ms",
+    "x-ratelimit-reset-tokens": "52.275s"
+   },
+   "expected_class": "rate_limited",
+   "retryable": false,
+   "note": "tokens-per-minute 429 provoked on purpose: three sequential requests with a cached 800k-token prompt, then a fourth"
+  }
+ ]
+}

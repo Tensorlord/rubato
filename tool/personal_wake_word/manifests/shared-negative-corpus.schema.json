@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 1,
+  "title": "Frozen shared TRAIN negative corpus and preparation profile",
+  "$defs": {
+    "interval": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+    "binding": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256", "bytes"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "minLength": 64, "maxLength": 64}, "bytes": {"type": "integer", "minimum": 1}}
+    },
+    "owner_source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "path", "receipt", "receipt_schema", "source_session", "occasion_status", "occasion_ancestors", "related_sources_not_opened", "role", "sampling_stratum", "target_absence", "human_full_recording_review_claimed", "speech_free_claimed", "agent_listened", "microphone_route", "microphone_route_hardware_verified", "condition", "known_content_exclusions"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1}, "path": {"type": "string", "minLength": 1},
+        "receipt": {"type": "string", "minLength": 1},
+        "receipt_schema": {"enum": ["private-owner-target-absence-confirmation", "private-owner-negative-selection"]},
+        "source_session": {"type": "string", "minLength": 1}, "occasion_status": {"type": "string", "minLength": 1},
+        "occasion_ancestors": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "related_sources_not_opened": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "role": {"const": "ambient_negative"}, "sampling_stratum": {"const": "ambient"},
+        "target_absence": {"enum": ["owner_confirmed_exact_source_bytes", "not_independently_screened_owner_train_designation_only"]},
+        "human_full_recording_review_claimed": {"const": false}, "speech_free_claimed": {"const": false}, "agent_listened": {"const": false},
+        "microphone_route": {"type": "string", "minLength": 1}, "microphone_route_hardware_verified": {"const": false},
+        "condition": {"type": "string", "minLength": 1},
+        "known_content_exclusions": {"type": "array", "items": {"$ref": "#/$defs/interval"}}
+      }
+    },
+    "profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "version", "workspace", "output_root", "policy_path", "owner_sources", "source_intake", "historical_gym_review", "historical_gym_label", "external_root", "external_manifest", "external_ambient_source_ids", "external_speech_source_ids", "external_speech_screen_status", "external_provenance_files", "traffic_original", "split", "corpus_schema", "shared_by", "layout", "transform_contract", "review_claims", "integration_status"],
+      "properties": {
+        "schema": {"const": "private-shared-negative-preparation"}, "version": {"const": 1}, "workspace": {"type": "string", "minLength": 1},
+        "output_root": {"type": "string", "minLength": 1}, "policy_path": {"type": "string", "minLength": 1},
+        "owner_sources": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/owner_source"}},
+        "source_intake": {"type": "string", "minLength": 1}, "historical_gym_review": {"type": "string", "minLength": 1}, "historical_gym_label": {"type": "string", "minLength": 1},
+        "external_root": {"type": "string", "minLength": 1}, "external_manifest": {"type": "string", "minLength": 1},
+        "external_ambient_source_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "external_speech_source_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "external_speech_screen_status": {"const": "target_phrase_absent"},
+        "external_provenance_files": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "traffic_original": {"type": "string", "minLength": 1}, "split": {"const": "train"}, "corpus_schema": {"const": "shared-negative-corpus"},
+        "shared_by": {"const": ["redmi_only", "redmi_plus_provider"]},
+        "layout": {"type": "object", "additionalProperties": false, "required": ["audio_directory", "manifest"], "properties": {"audio_directory": {"type": "string", "minLength": 1}, "manifest": {"type": "string", "minLength": 1}}},
+        "transform_contract": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 1}},
+        "review_claims": {"type": "object", "additionalProperties": false, "required": ["agent_listened", "gym_target_absence_verified", "owner_sources_speech_free", "development_or_final_admission"], "properties": {"agent_listened": {"const": false}, "gym_target_absence_verified": {"const": false}, "owner_sources_speech_free": {"const": false}, "development_or_final_admission": {"const": false}}},
+        "integration_status": {"const": "frozen_preparation_input"}
+      }
+    },
+    "corpus": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "version", "split", "shared_by", "format", "profile", "policy", "policy_values", "runtime", "files", "sources", "authority_bindings", "accounting", "transform_contract", "review_claims", "integration_status"],
+      "properties": {
+        "schema": {"const": "shared-negative-corpus"}, "version": {"const": 1}, "split": {"const": "train"}, "shared_by": {"const": ["redmi_only", "redmi_plus_provider"]},
+        "format": {"const": {"encoding": "pcm_s16le", "sample_rate": 16000, "channels": 1, "sample_width_bytes": 2}},
+        "profile": {"$ref": "#/$defs/binding"}, "policy": {"$ref": "#/$defs/binding"}, "policy_values": {"type": "object"},
+        "runtime": {"type": "object", "required": ["python", "numpy", "scipy", "soundfile", "libsndfile", "normalization_source", "publication_source"]},
+        "files": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["source_id", "source_kind", "source_session", "role", "sampling_stratum", "split", "occasion_ancestors", "name", "sha256", "pcm_sha256", "eligible_hops", "source_index", "transform", "frontend_reset", "source_label_authority", "conditional_negative_hop_mass"],
+            "properties": {
+              "source_id": {"type": "string", "minLength": 1}, "source_kind": {"enum": ["owner_recorded", "external_licensed"]}, "source_session": {"type": "string", "minLength": 1},
+              "role": {"enum": ["ambient_negative", "speech_negative"]}, "sampling_stratum": {"enum": ["ambient", "licensed_speech"]}, "split": {"const": "train"},
+              "occasion_ancestors": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+              "name": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "minLength": 64, "maxLength": 64}, "pcm_sha256": {"type": "string", "minLength": 64, "maxLength": 64},
+              "eligible_hops": {"type": "integer", "minimum": 1}, "source_index": {"type": "integer", "minimum": 0}, "frontend_reset": {"const": true},
+              "source_label_authority": {"enum": ["owner_train_designation", "licensed_transcript_or_description"]}, "conditional_negative_hop_mass": {"type": "number", "exclusiveMinimum": 0},
+              "transform": {"type": "object", "required": ["source_interval", "source_rate", "source_channels", "source_frames", "frames", "pcm_sha256", "source_crop_pcm_sha256", "resample_up", "resample_down", "eligible_hops", "trailing_samples"], "properties": {"source_interval": {"$ref": "#/$defs/interval"}}}
+            }
+          }
+        },
+        "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["original_path", "source_binding", "native", "exclusions", "admitted_output_names", "source_session", "occasion_ancestors"]}},
+        "authority_bindings": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/binding"}},
+        "accounting": {"type": "object", "required": ["source_mass", "stratum_mass", "session_mass", "per_hop_mass", "eligible_hops"]},
+        "transform_contract": {"type": "object"}, "review_claims": {"type": "object"},
+        "integration_status": {"const": "frozen_preparation_input"}
+      }
+    }
+  }
+}

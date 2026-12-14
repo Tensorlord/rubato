@@ -1,0 +1,252 @@
+{
+  "selected_schedule": "transport-and-observation",
+  "schedules": {
+    "acknowledgement-race": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "success",
+          "delay_ms": 40,
+          "apply_mutation_before_response": true
+        }
+      ]
+    },
+    "requested-queue-late-acknowledgement": {
+      "responses": [
+        {"endpoint": "POST /me/player/queue", "outcome": "success", "delay_ms": 40, "apply_mutation_before_response": true}
+      ]
+    },
+    "requested-queue-observation-before-acknowledgement": {
+      "responses": [
+        {"endpoint": "POST /me/player/queue", "outcome": "success", "delay_ms": 1000, "apply_mutation_before_response": true}
+      ]
+    },
+    "requested-direct-rejection": {
+      "responses": [
+        {"endpoint": "PUT /me/player/play", "outcome": "rejected"}
+      ]
+    },
+    "requested-queue-auth-context-change": {
+      "responses": [
+        {"endpoint": "POST /me/player/queue", "outcome": "unauthorized"}
+      ]
+    },
+    "requested-queue-lost-acknowledgement": {
+      "responses": [
+        {"endpoint": "POST /me/player/queue", "outcome": "disconnect", "apply_mutation_before_response": true}
+      ]
+    },
+    "requested-queue-deadline-cancellation": {
+      "responses": [
+        {"endpoint": "POST /me/player/queue", "outcome": "rateLimited", "retry_after_seconds": 20}
+      ]
+    },
+    "requested-direct-deadline-cancellation": {
+      "responses": [
+        {"endpoint": "PUT /me/player/play", "outcome": "rateLimited", "delay_ms": 40, "retry_after_seconds": 20}
+      ]
+    },
+    "automatic-next-rejected": {
+      "responses": [
+        {"endpoint": "POST /me/player/next", "outcome": "rejected"}
+      ]
+    },
+    "automatic-next-lost-acknowledgement": {
+      "responses": [
+        {"endpoint": "POST /me/player/next", "outcome": "disconnect", "apply_mutation_before_response": true}
+      ]
+    },
+    "automatic-next-rate-limit-context-takeover": {
+      "responses": [
+        {"endpoint": "POST /me/player/next", "outcome": "rateLimited", "retry_after_seconds": 20}
+      ]
+    },
+    "automatic-next-accepted-without-transition": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/next",
+          "outcome": "success",
+          "response": {"status": 204, "payload": {}}
+        }
+      ]
+    },
+    "automatic-next-uncertain-without-transition": {
+      "responses": [
+        {"endpoint": "POST /me/player/next", "outcome": "disconnect"}
+      ]
+    },
+    "transport-and-observation": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rejected"
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "unauthorized",
+          "delay_ms": 40
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "retry_after_seconds": 2
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "retry_after_seconds": 5
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "disconnect",
+          "apply_mutation_before_response": true
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "serverError",
+          "apply_mutation_before_response": true
+        }
+      ]
+    },
+    "guarded-rate-limit-cancellation": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "expected_authorization": "Bearer synthetic-guarded-access",
+          "retry_after_seconds": 2
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "success"
+        }
+      ]
+    },
+    "guarded-deadline-cancellation": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "expected_authorization": "Bearer synthetic-guarded-access",
+          "retry_after_seconds": 20
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "success"
+        }
+      ]
+    },
+    "guarded-unauthorized-deadline-cancellation": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "unauthorized",
+          "expected_authorization": "Bearer synthetic-guarded-access"
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "success",
+          "expected_authorization": "Bearer synthetic-guarded-refreshed"
+        }
+      ]
+    },
+    "guarded-next-auth-revocation": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/next",
+          "outcome": "unauthorized",
+          "expected_authorization": "Bearer synthetic-guarded-access"
+        },
+        {
+          "endpoint": "POST /me/player/next",
+          "outcome": "rateLimited",
+          "expected_authorization": "Bearer synthetic-guarded-refreshed",
+          "retry_after_seconds": 2
+        },
+        {
+          "endpoint": "POST /me/player/next",
+          "outcome": "success"
+        }
+      ]
+    },
+    "guarded-auth-rate-limit-uncertain": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "unauthorized",
+          "expected_authorization": "Bearer synthetic-guarded-access"
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "expected_authorization": "Bearer synthetic-guarded-refreshed",
+          "retry_after_seconds": 2
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "expected_authorization": "Bearer synthetic-guarded-refreshed",
+          "retry_after_seconds": 5
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "disconnect",
+          "expected_authorization": "Bearer synthetic-guarded-refreshed",
+          "apply_mutation_before_response": true
+        }
+      ]
+    },
+    "guarded-retry-after-beyond-fallback": {
+      "responses": [
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "expected_authorization": "Bearer synthetic-guarded-access",
+          "retry_after_seconds": 2
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "expected_authorization": "Bearer synthetic-guarded-access",
+          "retry_after_seconds": 5
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "rateLimited",
+          "expected_authorization": "Bearer synthetic-guarded-access",
+          "retry_after_seconds": 7
+        },
+        {
+          "endpoint": "POST /me/player/queue",
+          "outcome": "success",
+          "expected_authorization": "Bearer synthetic-guarded-access"
+        }
+      ]
+    },
+    "out-of-order-player-observation": {
+      "responses": [
+        {
+          "endpoint": "GET /me/player/currently-playing",
+          "outcome": "success",
+          "delay_ms": 40,
+          "response": {
+            "status": 200,
+            "payload": {
+              "item": {"id": "t1", "uri": "spotify:track:t1", "name": "Test Track One", "duration_ms": 180000, "type": "track"},
+              "is_playing": true,
+              "progress_ms": 0
+            }
+          }
+        },
+        {
+          "endpoint": "GET /me/player/currently-playing",
+          "outcome": "success",
+          "external_transition": {
+            "uri": "spotify:track:t2",
+            "is_playing": true
+          }
+        }
+      ]
+    }
+  }
+}

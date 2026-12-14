@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "purpose": "technical_fixture_only",
+  "generation_policy": "constant arrays with declared coordinate overrides; no random input or real frontend features",
+  "profile_file": "prepared_runtime/manifests/temporal-convolution-classifier.json",
+  "feature_cache_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "feature_fill": 0.125,
+  "weight_specs": [
+    {
+      "fill": 0,
+      "entries": [
+        [
+          0,
+          95,
+          1,
+          1
+        ],
+        [
+          2,
+          95,
+          1,
+          0.5
+        ]
+      ]
+    },
+    {
+      "fill": 0,
+      "entries": [
+        [
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "fill": 1
+    },
+    {
+      "fill": 0
+    },
+    {
+      "fill": 0,
+      "entries": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          0.75
+        ]
+      ]
+    },
+    {
+      "fill": 0,
+      "entries": [
+        [
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "fill": 1
+    },
+    {
+      "fill": 0
+    },
+    {
+      "fill": 0,
+      "entries": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          1.25
+        ]
+      ]
+    },
+    {
+      "fill": 0,
+      "entries": [
+        [
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "fill": 1
+    },
+    {
+      "fill": 0
+    },
+    {
+      "fill": 0,
+      "entries": [
+        [
+          1,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "fill": -4
+    }
+  ],
+  "samples": [
+    {
+      "name": "positive_far_pair",
+      "class": 1,
+      "overrides": [
+        [
+          0,
+          95,
+          1
+        ],
+        [
+          14,
+          95,
+          1
+        ],
+        [
+          4,
+          95,
+          -0.5
+        ]
+      ],
+      "expected_score": 0.5153571499581461
+    },
+    {
+      "name": "positive_uneven_far_pair",
+      "class": 1,
+      "overrides": [
+        [
+          0,
+          95,
+          1.5
+        ],
+        [
+          14,
+          95,
+          0.5
+        ],
+        [
+          2,
+          95,
+          -0.5
+        ]
+      ],
+      "expected_score": 0.5064432991360325
+    },
+    {
+      "name": "negative_near_pair",
+      "class": 0,
+      "overrides": [
+        [
+          0,
+          95,
+          1
+        ],
+        [
+          6,
+          95,
+          1
+        ],
+        [
+          14,
+          95,
+          -0.5
+        ]
+      ],
+      "expected_score": 0.49933756717529065
+    },
+    {
+      "name": "negative_late_step",
+      "class": 0,
+      "overrides": [
+        [
+          23,
+          95,
+          2
+        ],
+        [
+          10,
+          95,
+          0.5
+        ]
+      ],
+      "expected_score": 0.22579270947179694
+    }
+  ],
+  "expected": {
+    "input_shape": [
+      1,
+      25,
+      96
+    ],
+    "output_shape": [
+      1,
+      1
+    ],
+    "dtype": "float32",
+    "absolute_score_tolerance": 1e-05,
+    "relative_score_tolerance": 0,
+    "repeats": 2,
+    "optimizer_constructed": false,
+    "fit_executed": false,
+    "weights_changed": false,
+    "accuracy_evidence": false,
+    "personal_inputs_read": false,
+    "independent_oracle": "Real-number arithmetic: three valid cross-correlations over the steps (kernel 3, dilations 1, 2, 4), each followed by population variance layer normalization over the 64 filters, epsilon 0.001, and ReLU. Every layer uses only its first and last tap and has bias 8 on filter 2: the first layer's filter 1 is channel 95 at the first tap plus 0.5 times channel 95 at the last; the second layer's filter 0 is the previous filter 1 at the first tap plus 0.75 times it at the last; the third layer's filter 1 is the previous filter 0 at the first tap plus 1.25 times it at the last. Output step t of the last layer therefore joins input steps t, t+2, ..., t+14, each through its own product of tap weights; the samples' overrides at steps 0 and 14, at 2 or 4 and at 23 make every other dilation, tap order, padding or pooling move a score (tests/test_head_architecture.py). Maximum over the 11 remaining steps; then sigmoid(4*h1-4). Recorded constants independently, never produced by TensorFlow or exporter."
+  },
+  "precision": {
+    "required_tensor_float_32_execution": false
+  },
+  "operation": {
+    "schema": "spc-head-technical-operation",
+    "devices": [
+      "/device:CPU:0",
+      "/device:GPU:0"
+    ],
+    "export_device": "/device:CPU:0",
+    "expected_gpu_count": 1,
+    "expected_compute_capability": [
+      12,
+      0
+    ],
+    "soft_device_placement": false,
+    "synchronous_execution": true,
+    "memory_growth": true,
+    "checkpoint_file": "fixture-checkpoint.npz",
+    "report_file": "technical-result.json"
+  }
+}

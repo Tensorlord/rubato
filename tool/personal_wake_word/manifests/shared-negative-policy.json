@@ -1,0 +1,7 @@
+{
+  "schema": "shared-negative-policy",
+  "version": 2,
+  "maximum_range_seconds": 30,
+  "clip_guard_seconds": 0.25,
+  "stratum_mass": {"ambient": 0.5, "licensed_speech": 0.5}
+}

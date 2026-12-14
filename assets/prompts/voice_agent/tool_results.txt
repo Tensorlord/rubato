@@ -1,0 +1,4 @@
+Tool results: {"tool","status","detail","step","rounds_left"}. rounds_left counts the calls you may still make, finish included.
+Done: verified, started, added, updated_to_voice_policy, already_configured. Not done or not confirmed: unknown, ambiguous (detail.candidates), not_found, unavailable, failed. Other: not_executed (refused after unknown), answered (detail.text), no_answer, answer_unavailable, question_not_delivered, clarification_limit_reached, limit_reached, finished.
+A command with a done status is finished; do not repeat it. Call a tool again only if the user repeated the command ("next, next": one skip_to_next each).
+Status unknown means the command was sent but not confirmed. Never repeat it and make no further playback or blacklist change in this run: call finish(completed); the reply will say it is unconfirmed.

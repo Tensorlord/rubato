@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "default_backend": "elevenlabs",
+  "fallback_order": ["groq"],
+  "vocabulary_refresh_interval_h": 24,
+  "providers": {
+    "groq": {
+      "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+      "model": "whisper-large-v3",
+      "language": null,
+      "vocabulary_limit": 40,
+      "request_timeout_s": 15
+    },
+    "elevenlabs": {
+      "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+      "model": "scribe_v3",
+      "language_code": null,
+      "secondary_language_codes": [],
+      "vocabulary_limit": 40,
+      "request_timeout_s": 15
+    }
+  }
+}

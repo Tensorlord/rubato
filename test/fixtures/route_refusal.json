@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "wakeOpen": {
+    "routePending": "route_not_released",
+    "otherFailure": "microphone_unavailable"
+  },
+  "home": {
+    "reason": "route_not_released",
+    "message": "Microphone connection is still releasing. Tap to retry."
+  }
+}

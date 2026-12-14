@@ -1,0 +1,259 @@
+{
+  "schema": "public-background-sources",
+  "version": 1,
+  "archives": {},
+  "recordings": [
+    {
+      "id": "ace-lobby-1",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_EE_lobby_1_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_EE_lobby_1_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-lobby-2",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_EE_lobby_2_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_EE_lobby_2_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-503-1",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_503_1_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_503_1_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-503-2",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_503_2_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_503_2_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-502-1",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_502_1_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_502_1_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-502-2",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_502_2_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_502_2_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-403a-1",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "development",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_403a_1_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_403a_1_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-403a-2",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "development",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_403a_2_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_403a_2_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-611-1",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "development",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_611_1_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_611_1_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-611-2",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "development",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_611_2_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_611_2_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-803-1",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "final",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_803_1_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_803_1_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-803-2",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "final",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_803_2_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_803_2_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-508-1",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "final",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_508_1_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_508_1_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "ace-508-2",
+      "provider": "ace",
+      "background": "room_tone",
+      "split": "final",
+      "source_page": "https://zenodo.org/records/6257551",
+      "location": {
+        "original": "Single_508_2_Noise_Ambient.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "attribution": "ACE corpus, J. Eaton, N. D. Gaubitch, A. H. Moore and P. A. Naylor, \"Data Corpus for the IEEE-AASP Challenge on the Acoustic Characterization of Environments (ACE)\", https://zenodo.org/records/6257551, file Single_508_2_Noise_Ambient.wav; CC BY-ND 4.0 as Imperial College London states it (the Zenodo record states CC BY 4.0); the published mono 16-bit samples",
+        "non_commercial": false
+      }
+    }
+  ]
+}

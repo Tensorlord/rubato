@@ -1,0 +1,1 @@
+This tracked placeholder keeps the declared Flutter asset directory present in a clean checkout. The offline CTC model files (model.int8.onnx, tokens.txt) are dropped in at setup and remain ignored: assets/models/README.md section 3.

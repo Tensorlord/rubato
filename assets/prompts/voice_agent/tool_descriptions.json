@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "tools": {
+    "pause_playback": {
+      "description": "Pause playback: pause, stop, silence (pauza, stop, cisza, wstrzymaj). Not for skipping. Status: verified, unknown, unavailable.",
+      "parameters": {}
+    },
+    "resume_playback": {
+      "description": "Resume paused playback (wznów, graj dalej, resume). To start a named song use request_song. Status: verified, unknown, unavailable.",
+      "parameters": {}
+    },
+    "skip_to_next": {
+      "description": "Skip to the next track (następny, przeskocz, next, skip). One call per skip. Status: verified (detail.now_playing), unknown, unavailable.",
+      "parameters": {}
+    },
+    "request_song": {
+      "description": "Find and start something the user named (puść, włącz, zagraj, play). Never for skip, pause or resume. Status: started, ambiguous (detail.candidates), not_found, unavailable. After ambiguous call ask_user, do not guess.",
+      "parameters": {
+        "query": "Only the name as spoken (title and/or artist), without command words.",
+        "kind": "What the user named; track when unsure."
+      }
+    },
+    "blacklist_current_track": {
+      "description": "Never play the track playing now again (zablokuj, nie puszczaj tego więcej, block this). Future plays are skipped; this one keeps playing. Only the current track. Status: added, updated_to_voice_policy, already_configured, ambiguous (the playing track changed; nothing changed), failed (nothing changed).",
+      "parameters": {}
+    },
+    "ask_user": {
+      "description": "Ask the user ONE short spoken question and wait for the spoken answer. Only when a command cannot be done without it, typically after ambiguous. Never to confirm a clear command or to report. Status: answered (detail.text), no_answer, answer_unavailable, question_not_delivered, clarification_limit_reached.",
+      "parameters": {
+        "question": "At most 15 words, in the language of the Request line."
+      }
+    },
+    "finish": {
+      "description": "End the tool phase: call it right after the last command has a result, or at once when there is no command. Never write text before or instead of it; the reply comes afterwards.",
+      "parameters": {
+        "reason": "completed: a command was attempted and no more will be made, whatever the results. no_action: nothing was attempted."
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+# (State, input) table of the command route lifecycle (CommandRouteLifecycle.kt), written by hand,
+# not generated from the code. Two rows cover the quiet interval and the wake re-arm deadline: the quiet
+# interval admits a verified phone fallback while the route stays Unavailable, and only the release edge
+# gives Released.
+# Columns: the idle column runs once from Idle and once from Released (same expectations).
+# Setups are reached through lifecycle inputs only (CommandRouteDriver.setup).
+# Actions run in order ('+'); expected state 'same' means unchanged. Tokens: the app's request and
+# clear calls and the effects, '-' for none. 'impossible' cells assert the guard: no transition and
+# no effect. Every row also checks that no clear is issued without a request of the app's own.
+# name: column|setup|actions|expectedState|expectedTokens|rule (the transition the row states)
+automaticStart.idle: idle|idle|automaticStart|REQUESTED|request,startRecorder|Gate passes: Requested
+automaticStart.requested: requested|requested|automaticStart|same|-|impossible: the controller drops a start while busy
+automaticStart.connected: connected|connected|automaticStart|same|-|impossible: as Requested
+automaticStart.live: live|live|automaticStart|same|-|impossible: as Requested
+automaticStart.stopping: stopping|stopping|automaticStart|same|ended:unavailable|no request before Released; only a tap or Retry is queued
+automaticStart.clearing: clearing|clearing|automaticStart|same|ended:unavailable|as Stopping
+automaticStart.unavailable: unavailable|unavailable|automaticStart|same|ended:unavailable|only an explicit Retry or tap leaves Unavailable
+connectEdge.idle: idle|idle|connectEdge|same|foreignHeld|not a connect edge: no request held, so another app holds the sink (wake pauses)
+connectEdge.requested: requested|requested|connectEdge|CONNECTED|-|with the verified recorder: Connected
+connectEdge.connected: connected|connected|connectEdge|same|-|duplicate callback ignored
+connectEdge.live: live|live|connectEdge|same|-|duplicate callback ignored
+connectEdge.stopping: stopping|stopping|connectEdge|same|-|recorded as an SCO read; no Connected
+connectEdge.clearing: clearing|clearing|connectEdge|same|-|recorded as an SCO read
+connectEdge.unavailable: unavailable|unavailable|connectEdge|same|-|recorded as an SCO read
+readyCue.idle: idle|idle|readyCue|same|-|impossible: no command reader
+readyCue.requested: requested|requested|readyCue|same|-|impossible: frames before Connected are discarded
+readyCue.connected: connected|connected|readyCue|LIVE|cue|cue; frames kept from Connected on
+readyCue.live: live|live|readyCue|same|-|impossible: the cue is given once
+readyCue.stopping: stopping|stopping|readyCue|same|-|impossible: the reader is stopped
+readyCue.clearing: clearing|clearing|readyCue|same|-|impossible: as Stopping
+readyCue.unavailable: unavailable|unavailable|readyCue|same|-|impossible: as Stopping
+readerExit.idle: idle|idleWakeListening|readerExit|same|wakeRearm|wake reader released: the microphone owner is free
+readerExit.requested: requested|requested|readerExit|CLEARING|clear,ended:reader_failed|unplanned exit: Stopping, the reader is released, the clear follows at once
+readerExit.connected: connected|connected|readerExit|CLEARING|clear,ended:reader_failed|as Requested
+readerExit.live: live|live|readerExit|CLEARING|clear,ended:reader_failed|as Requested
+readerExit.stopping: stopping|stopping|readerExit|CLEARING|clear|reader released: the clear call
+readerExit.clearing: clearing|clearingReaderUnreleased|readerExit|same|-|late exit recorded; no release edge yet, Clearing continues
+readerExit.unavailable: unavailable|unavailableReaderUnreleased|readerExit|same|-|late exit recorded; no release edge, Unavailable continues
+teardownExpiry.idle: idle|idleWakeStopping|teardownExpiry|same|ended:unavailable|wake reader late: no second owner, no clear; the wake-started command ends unavailable
+teardownExpiry.requested: requested|requested|teardownExpiry|same|-|impossible: no such timer is running
+teardownExpiry.connected: connected|connected|teardownExpiry|same|-|impossible: no such timer is running
+teardownExpiry.live: live|live|teardownExpiry|same|-|impossible: no such timer is running
+teardownExpiry.stopping: stopping|stopping|teardownExpiry|CLEARING|clear|the clear call is issued anyway; reader flagged unreleased
+teardownExpiry.clearing: clearing|clearing|teardownExpiry|same|-|impossible: the timer ended when Stopping was left
+teardownExpiry.unavailable: unavailable|unavailable|teardownExpiry|same|-|impossible: as Clearing
+clearCall.idle: idle|idle|noop|same|-|impossible: no request held (global check: no clear without a request)
+clearCall.requested: requested|requested|noop|same|-|impossible: issued only on leaving Stopping
+clearCall.connected: connected|connected|noop|same|-|impossible: as Requested
+clearCall.live: live|live|noop|same|-|impossible: as Requested
+clearCall.stopping: stopping|stopping|noop|same|-|issued at reader exit or teardown expiry, exactly once (those rows)
+clearCall.clearing: clearing|clearing|noop|same|-|impossible: issued once already
+clearCall.unavailable: unavailable|unavailable|noop|same|-|impossible: issued once already
+releaseEdge.idle: idle|idle|releaseEdge|same|-|no clear of ours: not a release edge
+releaseEdge.requested: requested|requested|releaseEdge|same|-|no SCO read yet: nothing lost, the activation expiry decides
+releaseEdge.connected: connected|connected|releaseEdge|STOPPING|ended:discarded,stopReader|loss edge: utterance discarded (loss path)
+releaseEdge.live: live|live|releaseEdge|STOPPING|ended:discarded,stopReader|loss edge: utterance discarded (loss path)
+releaseEdge.stopping: stopping|stopping|releaseEdge|same|-|loss before the clear recorded; the clear is still issued
+releaseEdge.clearing: clearing|clearing|releaseEdge|RELEASED|settledReleased,wakeRearm|release edge with the reader released: Released
+releaseEdge.unavailable: unavailable|unavailable|releaseEdge|RELEASED|settledReleased,wakeRearm|late release edge with the reader released: Released
+releaseEdge.clearingReaderUnreleased: clearing|clearingReaderUnreleased|releaseEdge|RELEASED|settledReleased|release edge settles the route while reader ownership remains separately fenced
+releaseEdge.unavailableReaderUnreleased: unavailable|unavailableReaderUnreleased|releaseEdge|RELEASED|settledReleased|late release edge settles the route while the reader remains fenced
+releaseExpiry.idle: idle|idle|releaseExpiry|same|-|impossible: no such timer is running
+releaseExpiry.requested: requested|requested|releaseExpiry|same|-|impossible: no such timer is running
+releaseExpiry.connected: connected|connected|releaseExpiry|same|-|impossible: no such timer is running
+releaseExpiry.live: live|live|releaseExpiry|same|-|impossible: no such timer is running
+releaseExpiry.stopping: stopping|stopping|releaseExpiry|same|-|impossible: no such timer is running
+releaseExpiry.clearing: clearing|clearing|releaseExpiry|UNAVAILABLE|settledUnavailable|release missing: Unavailable, no second owner
+releaseExpiry.unavailable: unavailable|unavailable|releaseExpiry|same|-|impossible: the timer ended at the Clearing expiry
+activationExpiry.idle: idle|idle|activationExpiry|same|-|impossible: no such timer is running
+activationExpiry.requested: requested|requested|activationExpiry|STOPPING|ended:unavailable,stopReader|attempt ends unavailable, reader stop; fallback offered after a release edge or the quiet interval
+activationExpiry.connected: connected|connected|activationExpiry|same|-|impossible: the timer ended at Connected
+activationExpiry.live: live|live|activationExpiry|same|-|impossible: the timer ended at Connected
+activationExpiry.stopping: stopping|stopping|activationExpiry|same|-|impossible: cancelled on leaving Requested
+activationExpiry.clearing: clearing|clearing|activationExpiry|same|-|impossible: as Stopping
+activationExpiry.unavailable: unavailable|unavailable|activationExpiry|same|-|impossible: as Stopping
+firstLiveFrameExpiry.idle: idle|idle|firstLiveFrameExpiry|same|-|impossible: no such timer is running
+firstLiveFrameExpiry.requested: requested|requested|firstLiveFrameExpiry|same|-|impossible: the deadline exceeds the activation deadline (ordering)
+firstLiveFrameExpiry.connected: connected|connected|firstLiveFrameExpiry|STOPPING|ended:unavailable,stopReader|attempt unavailable, reader stop; verified fallback offered once Released
+firstLiveFrameExpiry.live: live|live|firstLiveFrameExpiry|same|-|impossible: the cue cancelled the timer
+firstLiveFrameExpiry.stopping: stopping|stopping|firstLiveFrameExpiry|same|-|impossible: cancelled on leaving Connected
+firstLiveFrameExpiry.clearing: clearing|clearing|firstLiveFrameExpiry|same|-|impossible: as Stopping
+firstLiveFrameExpiry.unavailable: unavailable|unavailable|firstLiveFrameExpiry|same|-|impossible: as Stopping
+tap.idle: idle|idle|tap|REQUESTED|request,startRecorder|Gate passes: Requested
+tap.requested: requested|requested|tap|same|-|ignored while the command is busy; no queued start
+tap.connected: connected|connected|tap|same|-|ignored, as Requested
+tap.live: live|live|tap|same|-|ignored, as Requested
+tap.stopping: stopping|stopping|tap|same|-|one queued start, runs under the Gate at Released
+tap.clearing: clearing|clearing|tap|same|-|waits as in Stopping
+tap.unavailable: unavailable|unavailable|tap|REQUESTED|request,startRecorder|explicit start under the Gate with the reader released
+wakeDetection.idle: idle|idleWakeListening|wakeDetection|same|stopWake|wake reader stop and teardown, then the Gate
+wakeDetection.requested: requested|requested|wakeDetection|same|-|impossible: no wake recorder runs (one owner)
+wakeDetection.connected: connected|connected|wakeDetection|same|-|impossible: as Requested
+wakeDetection.live: live|live|wakeDetection|same|-|impossible: as Requested
+wakeDetection.stopping: stopping|stopping|wakeDetection|same|-|impossible: as Requested
+wakeDetection.clearing: clearing|clearing|wakeDetection|same|-|impossible: as Requested
+wakeDetection.unavailable: unavailable|unavailableWakeRearmed|wakeDetection|same|ended:unavailable|after the re-arm deadline: the command ends unavailable, no request
+headsetLoss.idle: idle|idle|headsetLoss|same|-|no effect on wake (built-in)
+headsetLoss.requested: requested|requested|headsetLoss|same|-|before the connect edge not observed: the activation expiry ends the attempt
+headsetLoss.connected: connected|connected|headsetLoss|STOPPING|ended:discarded,stopReader|loss edge: utterance discarded (loss path)
+headsetLoss.live: live|live|headsetLoss|STOPPING|ended:discarded,stopReader|loss edge: utterance discarded (loss path)
+headsetLoss.stopping: stopping|stopping|headsetLoss|same|-|loss recorded; the clear is still issued
+headsetLoss.clearing: clearing|clearing|headsetLoss|RELEASED|settledReleased,wakeRearm|a non-SCO callback after the clear is the release edge
+headsetLoss.unavailable: unavailable|unavailable|headsetLoss|RELEASED|settledReleased,wakeRearm|late release edge
+linkDrop.idle: idle|idle|linkDrop|same|-|no effect
+linkDrop.requested: requested|requested|linkDrop|same|-|as headset loss
+linkDrop.connected: connected|connected|linkDrop|STOPPING|ended:discarded,stopReader|as headset loss
+linkDrop.live: live|live|linkDrop|STOPPING|ended:discarded,stopReader|as headset loss
+linkDrop.stopping: stopping|stopping|linkDrop|same|-|as headset loss
+linkDrop.clearing: clearing|clearing|linkDrop|RELEASED|settledReleased,wakeRearm|as headset loss
+linkDrop.unavailable: unavailable|unavailable|linkDrop|RELEASED|settledReleased,wakeRearm|as headset loss
+callStart.idle: idle|idleWakeListening|callStart|same|stopWake|blocks the Gate and wake; the wake generation ends
+callStart.requested: requested|requested|callStart|STOPPING|ended:cancelled,stopReader|command cancelled; the call holds the SCO sink
+callStart.connected: connected|connected|callStart|STOPPING|ended:cancelled,stopReader|as Requested
+callStart.live: live|live|callStart|STOPPING|ended:cancelled,stopReader|as Requested
+callStart.stopping: stopping|stopping|callStart|same|-|teardown continues; fallback and wake blocked
+callStart.clearing: clearing|clearing|callStart|same|-|no release edge while the call holds SCO
+callStart.unavailable: unavailable|unavailable|callStart|same|-|stays Unavailable; fallback and wake blocked
+callEnd.idle: idle|idleInCall|callEnd|same|foreignCleared,foreignHeld,wakeRearmVerified|normal mode with the call's sink still read: another hold, then its clear edge re-arms wake on a verified built-in recorder
+callEnd.requested: requested|requested|modeNormal|same|-|impossible: a call start cancelled the command first
+callEnd.connected: connected|connected|modeNormal|same|-|impossible: as Requested
+callEnd.live: live|live|modeNormal|same|-|impossible: as Requested
+callEnd.stopping: stopping|stoppingInCall|callEnd|same|-|recorded; teardown continues
+callEnd.clearing: clearing|clearingInCall|callEnd|RELEASED|settledReleased,wakeRearm|the non-SCO callback that follows is the release edge
+callEnd.unavailable: unavailable|unavailableInCall|callEnd|RELEASED|settledReleased,wakeRearm|late release edge: Released, then recovery and wake re-arm
+foreignSco.idle: idle|idle|foreignSco+tap|same|ended:unavailable,foreignHeld|wake pauses; the Gate refuses a start on an SCO read
+foreignSco.requested: requested|requested|foreignSco|CONNECTED|-|indistinguishable from the app's own link: taken as the connect edge
+foreignSco.connected: connected|connected|foreignSco|same|-|indistinguishable from the app's own link
+foreignSco.live: live|live|foreignSco|same|-|as Connected
+foreignSco.stopping: stopping|stopping|foreignSco|same|-|as Connected
+foreignSco.clearing: clearing|clearing|foreignSco+releaseExpiry|UNAVAILABLE|settledUnavailable|no release edge while it holds the sink: expiry into Unavailable
+foreignSco.unavailable: unavailable|unavailable|foreignSco|same|-|stays Unavailable; the holder ending is the late release edge
+serviceStop.idle: idle|idleWakeListening|serviceStop|same|stopWake|wake reader stop and teardown; no route
+serviceStop.requested: requested|requested|serviceStop|STOPPING|ended:cancelled,stopReader|cancel; lease kept until Released or the Clearing expiry
+serviceStop.connected: connected|connected|serviceStop|STOPPING|ended:cancelled,stopReader|as Requested
+serviceStop.live: live|live|serviceStop|STOPPING|ended:cancelled,stopReader|as Requested
+serviceStop.stopping: stopping|stopping|tap+serviceStop|same|-|teardown continues; a queued start is dropped
+serviceStop.clearing: clearing|clearing|tap+serviceStop|same|-|lease kept; a queued start is dropped
+serviceStop.unavailable: unavailable|unavailable|serviceStop|same|-|nothing queued
+permissionLoss.idle: idle|idleWakeListening|permissionLoss|same|stopWake|wake stops; the Gate blocks until the permission is back
+permissionLoss.requested: requested|requested|permissionLoss|STOPPING|ended:unavailable,stopReader|the reader fails: permission outcome
+permissionLoss.connected: connected|connected|permissionLoss|STOPPING|ended:unavailable,stopReader|as Requested
+permissionLoss.live: live|live|permissionLoss|STOPPING|ended:unavailable,stopReader|as Requested
+permissionLoss.stopping: stopping|stopping|tap+permissionLoss|same|-|teardown continues; a queued start is dropped
+permissionLoss.clearing: clearing|clearing|tap+permissionLoss|same|-|as Stopping
+permissionLoss.unavailable: unavailable|unavailable|permissionLoss|same|-|stays Unavailable; Retry needs the permission
+captureEnd.idle: idle|idle|captureEnd|same|-|impossible: no command capture
+captureEnd.requested: requested|requested|captureEnd|same|-|impossible: frames are not kept before Connected
+captureEnd.connected: connected|connected|captureEnd|STOPPING|ended:captured,stopReader|VAD end before the cue: normal end, the utterance goes on
+captureEnd.live: live|live|captureEnd|STOPPING|ended:captured,stopReader|normal end, the utterance goes on
+captureEnd.liveUtteranceCap: live|live|utteranceCap|STOPPING|ended:captured,stopReader|the cap counted from Connected ends the capture
+captureEnd.stopping: stopping|stopping|captureEnd|same|-|impossible: the capture already ended
+captureEnd.clearing: clearing|clearing|captureEnd|same|-|impossible: as Stopping
+captureEnd.unavailable: unavailable|unavailable|captureEnd|same|-|impossible: as Stopping
+cancel.idle: idle|idle|cancel|same|-|nothing to cancel
+cancel.requested: requested|requested|cancel|STOPPING|ended:cancelled,stopReader|discard, reader stop
+cancel.connected: connected|connected|cancel|STOPPING|ended:cancelled,stopReader|as Requested
+cancel.live: live|live|cancel|STOPPING|ended:cancelled,stopReader|as Requested
+cancel.stopping: stopping|stopping|tap+cancel|same|-|already stopping; a queued start is dropped
+cancel.clearing: clearing|clearing|tap+cancel|same|-|as Stopping
+cancel.unavailable: unavailable|unavailable|cancel|same|-|as Stopping
+quietInterval.idle: idle|idle|quietExpiry|same|-|void: the interval runs only from the clear after an activation expiry
+quietInterval.requested: requested|requested|quietExpiry|same|-|void
+quietInterval.connected: connected|connected|quietExpiry|same|-|void
+quietInterval.live: live|live|quietExpiry|same|-|void
+quietInterval.stopping: stopping|stopping|quietExpiry|same|-|void
+quietInterval.clearing: clearing|clearingAfterActivationExpiry|quietExpiry|UNAVAILABLE|fallback|no edge: verified phone fallback may start; the route stays Unavailable, not Released
+quietInterval.unavailable: unavailable|unavailable|quietExpiry|same|-|void
+wakeRearmDeadline.idle: idle|idle|wakeRearmExpiry|same|-|void
+wakeRearmDeadline.requested: requested|requested|wakeRearmExpiry|same|-|void
+wakeRearmDeadline.connected: connected|connected|wakeRearmExpiry|same|-|void
+wakeRearmDeadline.live: live|live|wakeRearmExpiry|same|-|void
+wakeRearmDeadline.stopping: stopping|stopping|wakeRearmExpiry|same|-|void
+wakeRearmDeadline.clearing: clearing|clearing|wakeRearmExpiry|same|-|void: the release deadline ends Clearing first (ordering)
+wakeRearmDeadline.unavailable: unavailable|unavailable|wakeRearmExpiry|same|wakeRearmVerified|wake re-arms on the verified built-in microphone without leaving Unavailable

@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "background_pairing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draws_per_level",
+        "seed"
+      ],
+      "properties": {
+        "draws_per_level": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "maximum_rows_per_segment_and_level": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "positive": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "negative": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "rows_per_clip": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "channel_policy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "all"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "seed"
+          ],
+          "properties": {
+            "kind": {
+              "const": "one"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "weights": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "number",
+        "maximum": 0
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "output_root",
+    "source_config",
+    "selection_profile",
+    "input_profile",
+    "recipe",
+    "limits",
+    "live_authorities",
+    "expected_counts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "dataset-runtime-v2"
+    },
+    "output_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_config": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selection_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_rate_hz",
+        "channels",
+        "sample_width_bytes",
+        "headroom_peak"
+      ],
+      "properties": {
+        "sample_rate_hz": {
+          "const": 16000
+        },
+        "channels": {
+          "const": 1
+        },
+        "sample_width_bytes": {
+          "const": 2
+        },
+        "headroom_peak": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workers",
+        "inflight",
+        "source_cache_items",
+        "hash_read_bytes",
+        "minimum_free_bytes",
+        "metadata_reserve_bytes",
+        "estimate_multiplier",
+        "metadata_read_bytes"
+      ],
+      "properties": {
+        "workers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inflight": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_cache_items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hash_read_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_free_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "metadata_reserve_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "estimate_multiplier": {
+          "type": "number",
+          "minimum": 1
+        },
+        "metadata_read_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "live_authorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "expected_counts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "clean",
+        "mixed",
+        "negative",
+        "total"
+      ],
+      "properties": {
+        "clean": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mixed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "negative": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "input_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "identity"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "background_levels_dbfs": {
+      "$ref": "#/$defs/levels"
+    },
+    "foreground_level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "level_dbfs"
+      ],
+      "properties": {
+        "seed": {
+          "type": "integer"
+        },
+        "level_dbfs": {
+          "type": "object"
+        }
+      }
+    },
+    "background_segmentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment_seconds",
+        "maximum_segments_per_recording",
+        "seed"
+      ],
+      "properties": {
+        "segment_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maximum_segments_per_recording": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "type": "integer"
+        }
+      }
+    },
+    "catalog_sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "positives",
+        "negatives_per_kind"
+      ],
+      "properties": {
+        "seed": {
+          "type": "integer"
+        },
+        "positives": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "negatives_per_kind": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "background_pairing": {
+      "$ref": "#/$defs/background_pairing"
+    },
+    "negative_rendering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "rows_per_clip",
+        "background_only"
+      ],
+      "properties": {
+        "seed": {
+          "type": "integer"
+        },
+        "rows_per_clip": {
+          "$ref": "#/$defs/rows_per_clip"
+        },
+        "background_only": {
+          "type": "boolean"
+        }
+      }
+    },
+    "channel_policy": {
+      "$ref": "#/$defs/channel_policy"
+    },
+    "lc3_library": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extends": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_root",
+        "canary"
+      ],
+      "properties": {
+        "base_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_ledger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_registry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seed",
+            "clips",
+            "segments"
+          ],
+          "properties": {
+            "seed": {
+              "type": "integer"
+            },
+            "clips": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "const": "all"
+                }
+              ]
+            },
+            "segments": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "const": "all"
+                }
+              ]
+            }
+          }
+        },
+        "host_memory_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "holdout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channels",
+        "routes"
+      ],
+      "properties": {
+        "channels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "routes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "channels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plain_rows_policy",
+        "definitions"
+      ],
+      "properties": {
+        "plain_rows_policy": {
+          "$ref": "#/$defs/channel_policy"
+        },
+        "definitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "native_routes",
+              "rules",
+              "chain",
+              "seed"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_routes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rules": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "chain": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object"
+                }
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "splits": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "foreign_voice_families": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "zero_run_envelope": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "longest_run_samples",
+                  "runs_per_second"
+                ],
+                "properties": {
+                  "longest_run_samples": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "runs_per_second": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "excluded_sources": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reason",
+          "authority"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "backgrounds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "backgrounds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "levels_dbfs": {
+            "$ref": "#/$defs/levels"
+          },
+          "background_pairing": {
+            "$ref": "#/$defs/background_pairing"
+          },
+          "channel_policy": {
+            "$ref": "#/$defs/channel_policy"
+          },
+          "negative_rendering": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seed",
+              "rows_per_clip",
+              "background_only"
+            ],
+            "properties": {
+              "seed": {
+                "type": "integer"
+              },
+              "rows_per_clip": {
+                "$ref": "#/$defs/rows_per_clip"
+              },
+              "background_only": {
+                "type": "boolean"
+              },
+              "level_assignment": {
+                "enum": [
+                  "ranked",
+                  "hashed"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "background_levels_dbfs"
+      ]
+    },
+    {
+      "required": [
+        "contexts"
+      ]
+    }
+  ]
+}

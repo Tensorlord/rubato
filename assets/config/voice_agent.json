@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "default_provider": "openai",
+  "round_limit": 4,
+  "ask_user_limit": 2,
+  "max_run_tokens": 16000,
+  "retry": {
+    "max_retries": 1
+  },
+  "prompt": {
+    "components": {
+      "language_known": [
+        "run_phases.txt",
+        "tool_results.txt",
+        "decisions.txt",
+        "examples_language_given.txt",
+        "reply_phase_language_given.txt"
+      ],
+      "language_unknown": [
+        "run_phases.txt",
+        "tool_results.txt",
+        "decisions.txt",
+        "examples.txt",
+        "reply_phase.txt"
+      ]
+    },
+    "result_format": "json"
+  },
+  "dialogue": {
+    "no_speech_timeout_s": 6,
+    "max_answer_s": 10,
+    "max_answer_chars": 400,
+    "speech_guard_interval_s": 0.4
+  },
+  "providers": {
+    "openai": {
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6-luna",
+      "request_timeout_s": 8,
+      "run_deadline_s": 30,
+      "temperature": null,
+      "tool_round": {
+        "reasoning_effort": "medium",
+        "max_output_tokens": 1024
+      },
+      "final_reply": {
+        "reasoning_effort": "medium",
+        "max_output_tokens": 1024
+      }
+    },
+    "groq": {
+      "base_url": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-20b",
+      "request_timeout_s": 8,
+      "run_deadline_s": 30,
+      "temperature": 0,
+      "tool_round": {
+        "reasoning_effort": "medium",
+        "max_output_tokens": 1024
+      },
+      "final_reply": {
+        "reasoning_effort": "medium",
+        "max_output_tokens": 1024
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "note": "Responses of Groq POST /openai/v1/audio/transcriptions (model whisper-large-v3-turbo, no language parameter) to one short Polish and one short English clip, recorded for each response_format. The clips were synthesised speech (Windows SAPI voices pl-PL and en-US, 16 kHz mono PCM16) and are not kept. Only the request id under x_groq.id is scrubbed; for text the body is a plain string. Finding: only verbose_json carries a language, as the top-level member 'language' holding the full English name.",
+ "recordings": {
+  "pl": {
+   "json": {
+    "text": " Włącz następny utwór.",
+    "x_groq": {
+     "id": "req_scrubbed"
+    }
+   },
+   "verbose_json": {
+    "task": "transcribe",
+    "language": "Polish",
+    "duration": 2.115000064,
+    "text": " Włącz następny utwór.",
+    "segments": [
+     {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 1.3199999,
+      "text": " Włącz następny utwór.",
+      "tokens": [
+       50365,
+       343,
+       43558,
+       39662,
+       1634,
+       2839,
+       86,
+       15614,
+       13,
+       50431
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.17506275,
+      "compression_ratio": 0.7647059,
+      "no_speech_prob": 0
+     }
+    ],
+    "x_groq": {
+     "id": "req_scrubbed"
+    }
+   },
+   "text": " Włącz następny utwór."
+  },
+  "en": {
+   "json": {
+    "text": " Play the next track.",
+    "x_groq": {
+     "id": "req_scrubbed"
+    }
+   },
+   "verbose_json": {
+    "task": "transcribe",
+    "language": "English",
+    "duration": 2.005000064,
+    "text": " Play the next track.",
+    "segments": [
+     {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 1.28,
+      "text": " Play the next track.",
+      "tokens": [
+       50365,
+       5506,
+       264,
+       958,
+       2837,
+       13,
+       50429
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.4527639,
+      "compression_ratio": 0.7241379,
+      "no_speech_prob": 0
+     }
+    ],
+    "x_groq": {
+     "id": "req_scrubbed"
+    }
+   },
+   "text": " Play the next track."
+  }
+ }
+}

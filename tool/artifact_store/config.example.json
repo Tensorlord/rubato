@@ -1,0 +1,7 @@
+{
+  "endpoint": "http://192.0.2.10:8333",
+  "data_bucket": "artifact-data",
+  "model_bucket": "artifact-models",
+  "registry_directory": "artifact_registry",
+  "artifacts_directory": "artifact-store-work"
+}

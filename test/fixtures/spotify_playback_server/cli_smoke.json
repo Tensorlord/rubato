@@ -1,0 +1,21 @@
+{
+  "selected_schedule": "cli-smoke",
+  "schedules": {
+    "cli-smoke": {
+      "address": "127.0.0.1",
+      "port": 0,
+      "no_device": true,
+      "responses": [
+        {
+          "endpoint": "PUT /me/player/play",
+          "outcome": "success",
+          "apply_mutation_before_response": true,
+          "response": {
+            "status": 204,
+            "payload": {"fixture": "cli-smoke"}
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,780 @@
+{
+ "version": 1,
+ "note": "Fault and response bodies of the Groq chat-completions adapter. expected_class and retryable are written by hand from the provider's documented behaviour. source=recorded: real provider error bodies with the organisation ID scrubbed; source=authored: documented or constructed forms, not observed. status -1 stands for no HTTP response.",
+ "fixtures": [
+  {
+   "id": "tool_prose_with_text_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Tool choice is required, but model did not call a tool",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": "Sukces. Dodano."
+    }
+   },
+   "expected_class": "prose_without_call",
+   "retryable": true,
+   "note": "model wrote the summary instead of finish"
+  },
+  {
+   "id": "tool_prose_empty_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Tool choice is required, but model did not call a tool",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": ""
+    }
+   },
+   "expected_class": "prose_without_call",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "tool_leaked_channel_skip_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Tool call validation failed: tool call validation failed: attempted to call tool 'skip_to_next<|channel|>commentary' which was not in request.tools",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": "{\"name\": \"skip_to_next<|channel|>commentary\", \"arguments\": {}}"
+    }
+   },
+   "expected_class": "leaked_channel_name",
+   "retryable": true,
+   "note": "failed_generation holds a rebuildable call"
+  },
+  {
+   "id": "tool_leaked_channel_finish_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Tool call validation failed: tool call validation failed: attempted to call tool 'finish<|channel|>commentary' which was not in request.tools",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": "{\"name\": \"finish<|channel|>commentary\", \"arguments\": {\"reason\":\"completed\"}}"
+    }
+   },
+   "expected_class": "leaked_channel_name",
+   "retryable": true,
+   "note": "failed_generation holds a rebuildable call"
+  },
+  {
+   "id": "tool_leaked_channel_bad_arguments_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Tool call validation failed: tool call validation failed: attempted to call tool 'skip_to_next<|channel|>commentary' which was not in request.tools",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": "{\"name\": \"skip_to_next<|channel|>commentary\", \"arguments\": {\"\":\"\"}}"
+    }
+   },
+   "expected_class": "leaked_channel_name",
+   "retryable": true,
+   "note": "arguments {\"\":\"\"} are not schema-valid: never rebuilt"
+  },
+  {
+   "id": "tool_undeclared_name_json_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Tool call validation failed: tool call validation failed: attempted to call tool 'json' which was not in request.tools",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": "{\"name\": \"json\", \"arguments\": {\"reason\":\"completed\"}}"
+    }
+   },
+   "expected_class": "undeclared_name",
+   "retryable": true,
+   "note": "arguments look like finish; mapping json to finish would be inference"
+  },
+  {
+   "id": "tool_output_parse_failed_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.",
+     "type": "invalid_request_error",
+     "code": "output_parse_failed",
+     "failed_generation": ""
+    }
+   },
+   "expected_class": "output_parse_failed",
+   "retryable": true,
+   "note": "empty failed_generation"
+  },
+  {
+   "id": "tool_arguments_not_json_400",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Failed to parse tool call arguments as JSON",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": "{\"name\": \"response\", \"arguments\": Sukces. Dodano.\"}"
+    }
+   },
+   "expected_class": "args_json_invalid",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "rate_limited_daily_tokens_429",
+   "source": "recorded",
+   "request_kind": "tool",
+   "status": 429,
+   "body": {
+    "error": {
+     "message": "Rate limit reached for model `openai/gpt-oss-20b` in organization `org_REDACTED` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199213, Requested 1298. Please try again in 3m40.752s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+     "type": "tokens",
+     "code": "rate_limit_exceeded"
+    }
+   },
+   "expected_class": "rate_limited",
+   "retryable": false,
+   "note": "variant tpd; ends the run visibly"
+  },
+  {
+   "id": "tool_empty_response_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": ""
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "expected_class": "empty_response",
+   "retryable": true,
+   "note": "no call, no text, finish_reason stop"
+  },
+  {
+   "id": "tool_truncated_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": ""
+      },
+      "finish_reason": "length"
+     }
+    ]
+   },
+   "expected_class": "truncated",
+   "retryable": true,
+   "note": "runaway output cut at the cap"
+  },
+  {
+   "id": "tool_text_without_call_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Gotowe."
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "expected_class": "text_without_call",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "tool_two_calls_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "call_0",
+         "type": "function",
+         "function": {
+          "name": "skip_to_next",
+          "arguments": "{}"
+         }
+        },
+        {
+         "id": "call_1",
+         "type": "function",
+         "function": {
+          "name": "pause_playback",
+          "arguments": "{}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls"
+     }
+    ]
+   },
+   "expected_class": "multiple_calls",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "tool_prefixed_name_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "call_0",
+         "type": "function",
+         "function": {
+          "name": "functions.finish",
+          "arguments": "{\"reason\":\"completed\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls"
+     }
+    ]
+   },
+   "expected_class": "undeclared_name",
+   "retryable": true,
+   "note": "exact names only; no name remapping"
+  },
+  {
+   "id": "tool_extra_property_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "call_0",
+         "type": "function",
+         "function": {
+          "name": "skip_to_next",
+          "arguments": "{\"count\":2}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls"
+     }
+    ]
+   },
+   "expected_class": "schema_invalid",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "tool_enum_violation_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "call_0",
+         "type": "function",
+         "function": {
+          "name": "finish",
+          "arguments": "{\"reason\":\"done\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls"
+     }
+    ]
+   },
+   "expected_class": "schema_invalid",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "tool_arguments_not_json_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "call_0",
+         "type": "function",
+         "function": {
+          "name": "finish",
+          "arguments": "reason: completed"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls"
+     }
+    ]
+   },
+   "expected_class": "args_json_invalid",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "tool_valid_finish_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "call_0",
+         "type": "function",
+         "function": {
+          "name": "finish",
+          "arguments": "{\"reason\":\"completed\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls"
+     }
+    ]
+   },
+   "expected_class": null,
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "tool_valid_request_song_200",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "call_0",
+         "type": "function",
+         "function": {
+          "name": "request_song",
+          "arguments": "{\"query\":\"Sanah\",\"kind\":\"artist\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls"
+     }
+    ]
+   },
+   "expected_class": null,
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "rate_limited_minute_tokens_429",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 429,
+   "body": {
+    "error": {
+     "message": "Rate limit reached for model `openai/gpt-oss-20b` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7400, Requested 1500. Please try again in 4.5s.",
+     "type": "tokens",
+     "code": "rate_limit_exceeded"
+    }
+   },
+   "expected_class": "rate_limited",
+   "retryable": false,
+   "note": "variant tpm"
+  },
+  {
+   "id": "rate_limited_minute_requests_429",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 429,
+   "body": {
+    "error": {
+     "message": "Rate limit reached for model `openai/gpt-oss-20b` service tier `on_demand` on requests per minute (RPM): Limit 30, Used 30, Requested 1. Please try again in 2s.",
+     "type": "requests",
+     "code": "rate_limit_exceeded"
+    }
+   },
+   "expected_class": "rate_limited",
+   "retryable": false,
+   "note": "variant rpm"
+  },
+  {
+   "id": "auth_401",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 401,
+   "body": {
+    "error": {
+     "message": "Invalid API Key",
+     "type": "invalid_request_error",
+     "code": "invalid_api_key"
+    }
+   },
+   "expected_class": "auth",
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "auth_403",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 403,
+   "body": {
+    "error": {
+     "message": "Forbidden",
+     "type": "permissions_error",
+     "code": "forbidden"
+    }
+   },
+   "expected_class": "auth",
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "server_error_503",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 503,
+   "body": {
+    "error": {
+     "message": "Service unavailable",
+     "type": "internal_server_error",
+     "code": "service_unavailable"
+    }
+   },
+   "expected_class": "server_error",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "network_error",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": -1,
+   "body": "ConnectionResetError: connection reset",
+   "expected_class": "network_error",
+   "retryable": true,
+   "note": "status -1 stands for no HTTP response"
+  },
+  {
+   "id": "bad_request_other_400",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Unsupported parameter",
+     "type": "invalid_request_error",
+     "code": "invalid_request_error"
+    }
+   },
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "final_reply_text_200",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Włączyłem Sanah i przeskoczyłem do następnego utworu."
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "expected_class": null,
+   "retryable": false,
+   "note": ""
+  },
+  {
+   "id": "final_reply_json_echo_200",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "{\"outcome\":\"ok\"}"
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "expected_class": "invalid_reply",
+   "retryable": true,
+   "note": "recorded earlier: the model echoed the raw outcome as its reply"
+  },
+  {
+   "id": "final_reply_status_json_200",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "{\"tool\":\"finish\",\"status\":\"finished\"}"
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "expected_class": "invalid_reply",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "final_reply_harmony_token_200",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Gotowe.<|channel|>final"
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "expected_class": "invalid_reply",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "final_reply_tool_name_200",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "finish"
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "expected_class": "invalid_reply",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "final_reply_empty_length_200",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": ""
+      },
+      "finish_reason": "length"
+     }
+    ]
+   },
+   "expected_class": "truncated",
+   "retryable": true,
+   "note": "reasoning consumed the whole cap; earlier cap 400 caused 10 of 29"
+  },
+  {
+   "id": "final_reply_empty_200",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": ""
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "expected_class": "empty_response",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "final_reply_with_call_200",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 200,
+   "body": {
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "call_0",
+         "type": "function",
+         "function": {
+          "name": "finish",
+          "arguments": "{\"reason\":\"completed\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls"
+     }
+    ]
+   },
+   "expected_class": "tool_call_in_final",
+   "retryable": true,
+   "note": ""
+  },
+  {
+   "id": "final_tool_choice_none_called_tool_400",
+   "source": "authored",
+   "request_kind": "final",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "Tool choice is none, but model called a tool",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": ""
+    }
+   },
+   "expected_class": "tool_call_in_final",
+   "retryable": true,
+   "note": "message form authored; body constructed"
+  },
+  {
+   "id": "tool_additional_properties_400",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "tool call validation failed: parameters for tool pause_playback did not match schema: errors: [additionalProperties 'done', 'hint' not allowed]",
+     "type": "invalid_request_error",
+     "code": "tool_use_failed",
+     "failed_generation": ""
+    }
+   },
+   "expected_class": "schema_invalid",
+   "retryable": true,
+   "note": "message form authored; body constructed"
+  },
+  {
+   "id": "tool_not_found_404",
+   "source": "authored",
+   "request_kind": "tool",
+   "status": 404,
+   "body": {
+    "error": {
+     "message": "The model does not exist or you do not have access to it.",
+     "type": "invalid_request_error",
+     "code": "model_not_found"
+    }
+   },
+   "expected_class": "bad_request",
+   "retryable": false,
+   "note": "other 4xx"
+  }
+ ]
+}

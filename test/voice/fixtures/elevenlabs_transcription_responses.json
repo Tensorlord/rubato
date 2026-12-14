@@ -1,0 +1,85 @@
+{
+ "version": 1,
+ "note": "Responses of ElevenLabs POST /v1/speech-to-text (model scribe_v3, pcm_s16le_16) to one 3 s synthetic clip per language (Windows SAPI voices en-US and pl-PL). recorded entries are real bodies with the transcription id and the request id scrubbed and the word list cut to the first word; the Polish text keeps its diacritics as spoken. authored entries are documented forms that were not observed. Finding: language_code is ISO-639-3 (eng, pol) whatever the request used.",
+ "responses": [
+  {
+   "id": "en_auto",
+   "source": "recorded",
+   "status": 200,
+   "body": {
+    "language_code": "eng",
+    "language_probability": 0.5559436678886414,
+    "text": "Play some Daft Punk on Spotify.",
+    "words": [
+     {"text": "Play", "start": 0.12, "end": 0.32, "type": "word", "logprob": -0.0005}
+    ],
+    "transcription_id": "scrubbed",
+    "audio_duration_secs": 3.0
+   },
+   "expected_text": "Play some Daft Punk on Spotify.",
+   "expected_language": "English"
+  },
+  {
+   "id": "pl_hint_iso1",
+   "source": "recorded",
+   "status": 200,
+   "body": {
+    "language_code": "pol",
+    "language_probability": 1.0,
+    "text": "Włącz muzykę Pink Floyd na Spotify.",
+    "words": [
+     {"text": "Włącz", "start": 0.1, "end": 0.5, "type": "word", "logprob": -0.001}
+    ],
+    "transcription_id": "scrubbed",
+    "audio_duration_secs": 3.0
+   },
+   "expected_text": "Włącz muzykę Pink Floyd na Spotify.",
+   "expected_language": "Polish"
+  },
+  {
+   "id": "no_speech",
+   "source": "authored",
+   "status": 200,
+   "body": {
+    "language_code": "eng",
+    "language_probability": 0.2,
+    "text": "",
+    "words": [],
+    "transcription_id": "scrubbed",
+    "audio_duration_secs": 1.0
+   },
+   "expected_text": "",
+   "expected_language": "English"
+  }
+ ],
+ "failures": [
+  {
+   "id": "keyterm_too_long_400",
+   "source": "recorded",
+   "status": 400,
+   "body": {"detail": {"type": "validation_error", "code": "invalid_parameters", "message": "All keywords must be at most 50 characters.", "status": "invalid_keyword_length", "request_id": "scrubbed", "param": "keywords"}},
+   "expected_class": "unavailable"
+  },
+  {
+   "id": "secondary_without_primary_500",
+   "source": "recorded",
+   "status": 500,
+   "body": {"type": "service_unavailable", "code": "service_unavailable", "message": "Something went wrong. You have not been charged for this request.", "status": "something_went_wrong", "request_id": "scrubbed"},
+   "expected_class": "unavailable"
+  },
+  {
+   "id": "unauthorized_401",
+   "source": "authored",
+   "status": 401,
+   "body": {"detail": {"type": "authentication_error", "code": "unauthorized", "message": "Invalid API key", "status": "invalid_api_key", "request_id": "scrubbed"}},
+   "expected_class": "unavailable"
+  },
+  {
+   "id": "text_missing_200",
+   "source": "authored",
+   "status": 200,
+   "body": {"language_code": "eng", "transcription_id": "scrubbed"},
+   "expected_class": "unavailable"
+  }
+ ]
+}

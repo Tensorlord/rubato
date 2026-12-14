@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "kind",
+    "content_id",
+    "digest",
+    "created_at",
+    "created_on",
+    "files",
+    "inputs",
+    "facts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "artifact-version-manifest"
+    },
+    "version": {
+      "const": 1
+    },
+    "kind": {
+      "$ref": "#/$defs/kind"
+    },
+    "content_id": {
+      "$ref": "#/$defs/content_id"
+    },
+    "digest": {
+      "$ref": "#/$defs/sha256"
+    },
+    "name": {
+      "$ref": "#/$defs/label"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z(?![\\s\\S])"
+    },
+    "created_on": {
+      "enum": [
+        "host",
+        "training-vm"
+      ]
+    },
+    "files": {
+      "$comment": "file_list.require_file_list checks each entry: path, bytes and sha256.",
+      "type": "array",
+      "minItems": 1
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input"
+      }
+    },
+    "facts": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "source-set"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/source_name"
+          },
+          "inputs": {
+            "maxItems": 0
+          },
+          "facts": {
+            "$ref": "#/$defs/clip_set_facts"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "eval-set"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "inputs": {
+            "maxItems": 0
+          },
+          "facts": {
+            "$ref": "#/$defs/clip_set_facts"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "rendered-set"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "facts": {
+            "$ref": "#/$defs/rendered_set_facts"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "feature-store"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "facts": {
+            "$ref": "#/$defs/feature_store_facts"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "dataset"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "facts": {
+            "$ref": "#/$defs/dataset_facts"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "model"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "facts": {
+            "$ref": "#/$defs/model_facts"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "kind": {
+      "enum": [
+        "source-set",
+        "rendered-set",
+        "feature-store",
+        "dataset",
+        "eval-set",
+        "model"
+      ]
+    },
+    "content_id": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*-[0-9a-f]{8}(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+(?![\\s\\S])"
+    },
+    "source_name": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9-]+(?![\\s\\S])"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stored_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_id",
+        "digest"
+      ],
+      "properties": {
+        "content_id": {
+          "$ref": "#/$defs/content_id"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "unarchived_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "not_archived"
+      ],
+      "properties": {
+        "not_archived": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "input": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "content_id",
+            "digest"
+          ],
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/kind"
+            },
+            "content_id": {
+              "$ref": "#/$defs/content_id"
+            },
+            "digest": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "not_archived"
+          ],
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/kind"
+            },
+            "not_archived": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      ]
+    },
+    "backbone_files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mel",
+        "embedding"
+      ],
+      "properties": {
+        "mel": {
+          "$ref": "#/$defs/sha256"
+        },
+        "embedding": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "clip_set_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_rate_hz",
+        "channel_count",
+        "sample_format",
+        "clip_count",
+        "clip_sha256"
+      ],
+      "properties": {
+        "sample_rate_hz": {
+          "$ref": "#/$defs/count"
+        },
+        "channel_count": {
+          "$ref": "#/$defs/count"
+        },
+        "sample_format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clip_count": {
+          "$ref": "#/$defs/count"
+        },
+        "clip_sha256": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "rendered_set_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_sha256",
+        "row_count",
+        "selection_sha256",
+        "source_sets"
+      ],
+      "properties": {
+        "extends": {
+          "$ref": "#/$defs/stored_reference"
+        },
+        "plan_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "row_count": {
+          "$ref": "#/$defs/count"
+        },
+        "selection_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_sets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/stored_reference"
+              },
+              {
+                "$ref": "#/$defs/unarchived_reference"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "feature_store_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extraction_version",
+        "projection",
+        "backbone_pins",
+        "record_count",
+        "store_aggregate_sha256"
+      ],
+      "properties": {
+        "extends": {
+          "$ref": "#/$defs/stored_reference"
+        },
+        "extraction_version": {
+          "$ref": "#/$defs/count"
+        },
+        "projection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backbone_pins": {
+          "$ref": "#/$defs/backbone_files"
+        },
+        "record_count": {
+          "$ref": "#/$defs/count"
+        },
+        "store_aggregate_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "dataset_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_sha256",
+        "feature_store",
+        "row_count",
+        "extraction_version",
+        "projection",
+        "backbone_pins",
+        "source_sets",
+        "rows_sha256"
+      ],
+      "properties": {
+        "extends": {
+          "$ref": "#/$defs/stored_reference"
+        },
+        "dataset_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "feature_store": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/stored_reference"
+            },
+            {
+              "$ref": "#/$defs/unarchived_reference"
+            }
+          ]
+        },
+        "row_count": {
+          "$ref": "#/$defs/count"
+        },
+        "extraction_version": {
+          "$ref": "#/$defs/count"
+        },
+        "projection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backbone_pins": {
+          "$ref": "#/$defs/backbone_files"
+        },
+        "source_sets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/source_name"
+          }
+        },
+        "rows_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "model_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_sha256",
+        "checkpoint_sha256",
+        "window_count",
+        "frontend_sha256",
+        "runtime_values",
+        "dataset_sha256"
+      ],
+      "properties": {
+        "model_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "checkpoint_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "window_count": {
+          "$ref": "#/$defs/count"
+        },
+        "frontend_sha256": {
+          "$ref": "#/$defs/backbone_files"
+        },
+        "runtime_values": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "threshold",
+            "warmupSteps",
+            "cooldownSamples"
+          ],
+          "properties": {
+            "threshold": {
+              "type": "number"
+            },
+            "warmupSteps": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cooldownSamples": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "dataset_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

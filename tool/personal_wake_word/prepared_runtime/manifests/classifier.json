@@ -1,0 +1,36 @@
+{
+  "profile_id": "frozen-frontend",
+  "architecture": "flatten-dense-layernorm-relu-dense-layernorm-relu-sigmoid",
+  "input_shape": [
+    1,
+    25,
+    96
+  ],
+  "output_shape": [
+    1,
+    1
+  ],
+  "hidden_units": 32,
+  "layer_norm_epsilon": 0.001,
+  "kernel_initializers": [
+    {
+      "class_name": "GlorotUniform",
+      "config": {
+        "seed": 20260908
+      }
+    },
+    {
+      "class_name": "GlorotUniform",
+      "config": {
+        "seed": 20260909
+      }
+    },
+    {
+      "class_name": "GlorotUniform",
+      "config": {
+        "seed": 20260910
+      }
+    }
+  ],
+  "maximum_absolute_score_error": 1e-05
+}

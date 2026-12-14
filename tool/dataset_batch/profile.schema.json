@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset-profile-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "sources",
+    "exclude_voices",
+    "variants",
+    "backgrounds"
+  ],
+  "properties": {
+    "schema": {
+      "const": "dataset-profile-v1"
+    },
+    "sources": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "redmi",
+          "azure",
+          "openai",
+          "elevenlabs",
+          "piper"
+        ]
+      }
+    },
+    "exclude_voices": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "voice"
+        ],
+        "properties": {
+          "provider": {
+            "enum": [
+              "redmi",
+              "azure",
+              "openai",
+              "elevenlabs",
+              "piper"
+            ]
+          },
+          "voice": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "clean",
+          "mixed"
+        ]
+      }
+    },
+    "backgrounds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "splits": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "train",
+          "development",
+          "final"
+        ]
+      }
+    },
+    "sampler_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "sources",
+          "variants",
+          "backgrounds",
+          "relative_weight"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "redmi",
+                "azure",
+                "openai",
+                "elevenlabs",
+                "piper"
+              ]
+            }
+          },
+          "variants": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "clean",
+                "mixed"
+              ]
+            }
+          },
+          "backgrounds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "relative_weight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  }
+}

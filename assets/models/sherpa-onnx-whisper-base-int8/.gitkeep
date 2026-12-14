@@ -1,0 +1,1 @@
+This tracked placeholder keeps the declared Flutter asset directory present in a clean checkout. The opt-in Whisper base int8 files are dropped in by hand and remain ignored: assets/models/README.md section 3.

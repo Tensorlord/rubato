@@ -1,0 +1,150 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- OAuth token exchange and (later) the Spotify Web API need network. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Track-change push source: the system binds
+         SpotifyMediaSessionListener only after the user grants notification
+         access in system settings. -->
+    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"/>
+    <!-- Voice pipeline: mic FGS. The microphone type +
+         FOREGROUND_SERVICE_MICROPHONE are mandatory on Android 14+
+         (missing type = crash). RECORD_AUDIO is re-checked before every
+         startForeground (SecurityException guard). WAKE_LOCK covers the
+         capture window; RECEIVE_BOOT_COMPLETED feeds the tap-to-restart
+         notification (a mic FGS can NOT auto-start from boot on 14+). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Command route (AudioManager set/clearCommunicationDevice, API 31+) and
+         the evaluation-only route probe. The route seam uses AudioManager,
+         AudioDeviceInfo and AudioRecord only: no Bluetooth, scan, location,
+         call or contact permission. Headset command capture is
+         switched by headsetCommandCaptureEnabled in voice_audio_routing.json. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Lets the Settings permissions hub fire
+         ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS (OEM-kill protection
+         for the voice FGS). -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <application
+        android:label="Rubato"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Track-change detection: exported is required for
+             intent-filter services on targetSdk 31+; the BIND_NOTIFICATION_
+             LISTENER_SERVICE permission restricts binding to the system. -->
+        <service
+            android:name=".SpotifyMediaSessionListener"
+            android:label="Track-change detection"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+        <!-- Voice pipeline backbone: mic-type FGS owning the
+             one cached FlutterEngine. exported=false — started only by our
+             own Dart code via VoiceServiceChannel. It keeps a
+             wanted-state flag, isRunning watchdog probe,
+             restart-reminder management. -->
+        <service
+            android:name=".VoiceForegroundService"
+            android:label="Voice wake-word service"
+            android:exported="false"
+            android:foregroundServiceType="microphone"/>
+        <!-- Quick Settings tile — tap starts tap-to-talk
+             from anywhere by delivering ACTION_QUICK_TALK to MainActivity
+             (same Dart path as the FGS "Talk" action). The system binds it;
+             exported=true + the BIND_QUICK_SETTINGS_TILE permission are the
+             required TileService declaration. -->
+        <service
+            android:name=".QuickTalkTile"
+            android:label="Quick talk"
+            android:icon="@mipmap/ic_launcher"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+        </service>
+        <!-- After a reboot, a mic FGS can NOT auto-start on
+             Android 14+ — this receiver only posts the "tap to restart wake
+             word" notification (and only when wake-word listening was
+             active before the reboot). Never starts the service. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <!-- The App Remote connection after a launcher start targets the
+             installed Spotify package; declare package visibility for
+             Android 11+ (the library's own manifest declares it too). -->
+        <package android:name="com.spotify.music" />
+        <!-- speech_to_text (system-STT backend) must SEE a
+             SpeechRecognizer service on Android 11+ package visibility;
+             without this query initialize() reports unavailable. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Android 11+ package visibility: flutter_appauth launches the OAuth
+             browser via an explicit VIEW/APP_BROWSER intent; without these
+             queries the launch can fail with "no browser available". Mirrors
+             the flutter_appauth example app manifest. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.APP_BROWSER"/>
+            <data android:scheme="https"/>
+        </intent>
+        <!-- User-tapped Spotify recovery resolves only the installed app URI. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="spotify"/>
+        </intent>
+    </queries>
+</manifest>

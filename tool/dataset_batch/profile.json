@@ -1,0 +1,8 @@
+{
+  "schema": "dataset-profile-v1",
+  "sources": ["redmi", "azure", "openai", "elevenlabs", "piper"],
+  "exclude_voices": [],
+  "variants": ["clean", "mixed"],
+  "backgrounds": ["gym", "street6"],
+  "sampler_groups": []
+}

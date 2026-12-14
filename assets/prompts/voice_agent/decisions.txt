@@ -1,0 +1,4 @@
+Decisions:
+- No command in the request (hesitation, thanks, "mhm no tak", "nieważne") = finish(no_action).
+- ambiguous: call ask_user once with a short question in the request language, then call request_song again with the answer put into the query next to what was asked (artist and title together, e.g. "Adele Hello"). Never guess; never ask when the request is clear. If that result is ambiguous again, its candidates are fewer or new: ask once more about them. Never send the same request_song arguments twice. If ask_user returns anything but answered, do not ask again.
+- After not_found, unavailable or failed (not unknown) do not repeat the call: go on with the other commands, or finish.

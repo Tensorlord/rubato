@@ -1,0 +1,12 @@
+{
+  "schema": "dataset-runtime-lock-v1",
+  "python": "3.12.4",
+  "packages": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "jsonschema": "4.23.0"
+  },
+  "source_directories": [
+    "tool/dataset_batch"
+  ]
+}

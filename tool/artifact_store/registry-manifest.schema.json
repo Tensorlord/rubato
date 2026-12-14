@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 2,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "kind",
+    "content_id",
+    "digest",
+    "inputs",
+    "release",
+    "aliases"
+  ],
+  "properties": {
+    "schema": {
+      "const": "artifact-registry-manifest"
+    },
+    "version": {
+      "const": 2
+    },
+    "kind": {
+      "$ref": "#/$defs/kind"
+    },
+    "content_id": {
+      "$ref": "#/$defs/content_id"
+    },
+    "digest": {
+      "$ref": "#/$defs/sha256"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/stored_input"
+          },
+          {
+            "$ref": "#/$defs/unarchived_input"
+          }
+        ]
+      }
+    },
+    "source_name": {
+      "$ref": "#/$defs/source_name"
+    },
+    "release": {
+      "$ref": "#/$defs/release"
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/alias"
+      }
+    },
+    "metrics": {
+      "$ref": "#/$defs/metrics"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "model"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "metrics": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "source-set"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source_name"
+        ]
+      },
+      "else": {
+        "properties": {
+          "source_name": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "source_name": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9-]+(?![\\s\\S])"
+    },
+    "release": {
+      "$comment": "At most the 32 characters the app accepts as a model version.",
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+    },
+    "alias": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "kind": {
+      "enum": [
+        "source-set",
+        "rendered-set",
+        "feature-store",
+        "dataset",
+        "eval-set",
+        "model"
+      ]
+    },
+    "content_id": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*-[0-9a-f]{8,64}(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "stored_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "content_id",
+        "digest"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "content_id": {
+          "$ref": "#/$defs/content_id"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "unarchived_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "not_archived"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "not_archived": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eval_set",
+        "sets"
+      ],
+      "properties": {
+        "eval_set": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "content_id",
+            "digest"
+          ],
+          "properties": {
+            "content_id": {
+              "$ref": "#/$defs/content_id"
+            },
+            "digest": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "sets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/non_phrase_result"
+              },
+              {
+                "$ref": "#/$defs/positive_result"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "non_phrase_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "channel",
+        "kind",
+        "passed",
+        "wakes_after_warmup"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "non-phrase"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "wakes_after_warmup": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "positive_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "channel",
+        "kind",
+        "passed",
+        "lowest_detection_rate",
+        "minimum_detection_rate"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "positive"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "lowest_detection_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_detection_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

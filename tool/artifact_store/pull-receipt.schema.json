@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "operation_id",
+    "outcome",
+    "content_id",
+    "kind",
+    "digest",
+    "root",
+    "files",
+    "bytes",
+    "started_at",
+    "completed_at",
+    "verification"
+  ],
+  "properties": {
+    "schema": {
+      "const": "artifact-pull-receipt"
+    },
+    "version": {
+      "const": 1
+    },
+    "operation_id": {
+      "type": "string",
+      "pattern": "^pull-[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "outcome": {
+      "enum": [
+        "completed",
+        "incomplete"
+      ]
+    },
+    "content_id": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*-[0-9a-f]{8}(?![\\s\\S])"
+    },
+    "kind": {
+      "enum": [
+        "source-set",
+        "rendered-set",
+        "feature-store",
+        "dataset",
+        "eval-set",
+        "model"
+      ]
+    },
+    "digest": {
+      "$ref": "#/$defs/sha256"
+    },
+    "root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "files": {
+      "$comment": "file_list.require_file_list checks each entry: path, bytes and sha256.",
+      "type": "array",
+      "minItems": 1
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "started_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "completed_at": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/timestamp"
+        }
+      ]
+    },
+    "verification": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "files",
+            "bytes"
+          ],
+          "properties": {
+            "method": {
+              "const": "sha256"
+            },
+            "files": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "outcome": {
+        "const": "completed"
+      }
+    },
+    "required": [
+      "outcome"
+    ]
+  },
+  "then": {
+    "properties": {
+      "completed_at": {
+        "type": "string"
+      },
+      "verification": {
+        "type": "object"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "completed_at": {
+        "type": "null"
+      },
+      "verification": {
+        "type": "null"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z(?![\\s\\S])"
+    }
+  }
+}

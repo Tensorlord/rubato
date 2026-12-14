@@ -1,0 +1,45 @@
+{
+  "schema": "dataset-selection-policy-v1",
+  "revocations": [
+    {
+      "base_id": "openai-ash-02-1",
+      "identities": [
+        "openai-ash-02-1"
+      ],
+      "hashes": [
+        "9ae155ad7ea09c88d5d68c4417c232e37825fc73003ae8598dee3859b50114ef",
+        "9942099c1a9e0a77dbba4ffa442eccad7492387910457bc4ae9ee1a252e66604",
+        "03ba11234f6d6a6dddc4faed42e9af578756b4b36858673f9e553c24fa2167e2",
+        "5b69411416e3063a6a1b9e36e23d9ac35863a39b13265776248870db070327b4"
+      ],
+      "authority": "owner_content_revocation",
+      "scope": "base_aliases_and_all_descendants"
+    }
+  ],
+  "canonical": {
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "sample_width_bytes": 2
+  },
+  "roles": [
+    "positive",
+    "negative",
+    "background"
+  ],
+  "variants": [
+    "clean",
+    "mixed",
+    "negative",
+    "background"
+  ],
+  "backgrounds": [
+    "gym",
+    "street6",
+    "room_tone",
+    "clean",
+    null
+  ],
+  "split": "train",
+  "status": "prepared_not_admitted",
+  "train_admitted": false
+}

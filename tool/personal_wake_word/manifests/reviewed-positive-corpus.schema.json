@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 1,
+  "title": "Source-bound human positive cohort preparation",
+  "$defs": {
+    "digest": {"type": "string", "minLength": 64, "maxLength": 64},
+    "text": {"type": "string", "minLength": 1},
+    "interval": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+    "hops": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+    "binding": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256", "bytes"],
+      "properties": {"path": {"$ref": "#/$defs/text"}, "sha256": {"$ref": "#/$defs/digest"}, "bytes": {"type": "integer", "minimum": 1}}
+    },
+    "key": {
+      "type": "object", "additionalProperties": false, "required": ["original_sha256", "attempt_id"],
+      "properties": {"original_sha256": {"$ref": "#/$defs/digest"}, "attempt_id": {"$ref": "#/$defs/text"}}
+    },
+    "context": {
+      "type": "object", "additionalProperties": false, "required": ["leading_zero_samples", "trailing_zero_samples", "frontend_reset"],
+      "properties": {"leading_zero_samples": {"type": "integer", "minimum": 0}, "trailing_zero_samples": {"type": "integer", "minimum": 0}, "frontend_reset": {"const": true}}
+    },
+    "window": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_interval", "phrase", "sample_count", "context", "eligible_hop_ends", "incomplete_tail_samples"],
+      "properties": {
+        "source_interval": {"$ref": "#/$defs/interval"}, "phrase": {"$ref": "#/$defs/interval"}, "sample_count": {"type": "integer", "minimum": 1},
+        "context": {"$ref": "#/$defs/context"}, "eligible_hop_ends": {"allOf": [{"$ref": "#/$defs/hops"}, {"minItems": 1}]}, "incomplete_tail_samples": {"type": "integer", "minimum": 0}
+      }
+    },
+    "claims": {
+      "type": "object", "additionalProperties": false,
+      "required": ["new_owner_annotation_required", "new_recording_occasion_created", "independent_accuracy_measured", "frontend_inference_verified", "residual_positive_audio_admitted_as_negative", "training_ready", "concurrency_ready"],
+      "properties": {
+        "new_owner_annotation_required": {"const": false}, "new_recording_occasion_created": {"const": false}, "independent_accuracy_measured": {"const": false},
+        "frontend_inference_verified": {"const": false}, "residual_positive_audio_admitted_as_negative": {"const": false}, "training_ready": {"const": false}, "concurrency_ready": {"const": false}
+      }
+    },
+    "profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "version", "workspace", "output_root", "source_closure", "prepared_policy", "occasion_evidence"],
+      "properties": {
+        "schema": {"const": "private-reviewed-positive-preparation"}, "version": {"const": 1}, "workspace": {"$ref": "#/$defs/text"}, "output_root": {"$ref": "#/$defs/text"},
+        "source_closure": {"$ref": "#/$defs/binding"}, "prepared_policy": {"$ref": "#/$defs/binding"}, "occasion_evidence": {"$ref": "#/$defs/binding"}
+      }
+    },
+    "attempt": {
+      "type": "object", "required": ["attempt_id", "start_sample", "end_sample", "status", "reviewed", "reason"],
+      "properties": {"attempt_id": {"$ref": "#/$defs/text"}, "start_sample": {"type": "integer", "minimum": 0}, "end_sample": {"type": "integer", "minimum": 1}, "status": {"enum": ["accepted", "rejected", "uncertain", "proposed"]}, "reviewed": {"type": "boolean"}, "reason": {"type": "string"}}
+    },
+    "source_identity": {
+      "type": "object", "additionalProperties": false, "required": ["wav_sha256", "pcm_sha256", "sample_rate", "sample_count"],
+      "properties": {"wav_sha256": {"$ref": "#/$defs/digest"}, "pcm_sha256": {"$ref": "#/$defs/digest"}, "sample_rate": {"type": "integer", "minimum": 1}, "sample_count": {"type": "integer", "minimum": 1}}
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["original", "copy", "review", "pcm_sha256", "sample_count", "sample_rate", "session_review_complete", "source_session", "source_identity", "attempts", "reviewer", "reviewed_at"],
+      "properties": {
+        "original": {"$ref": "#/$defs/binding"}, "copy": {"$ref": "#/$defs/binding"}, "review": {"$ref": "#/$defs/binding"}, "pcm_sha256": {"$ref": "#/$defs/digest"},
+        "sample_count": {"type": "integer", "minimum": 1}, "sample_rate": {"type": "integer", "minimum": 1}, "session_review_complete": {"const": true}, "source_session": {"$ref": "#/$defs/text"},
+        "source_identity": {"$ref": "#/$defs/source_identity"}, "attempts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/attempt"}}, "reviewer": {"$ref": "#/$defs/text"}, "reviewed_at": {"$ref": "#/$defs/text"}
+      }
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile", "source_closure", "prepared_policy", "occasion_evidence", "runtime", "implementation"],
+      "properties": {
+        "profile": {"$ref": "#/$defs/binding"}, "source_closure": {"$ref": "#/$defs/binding"}, "prepared_policy": {"$ref": "#/$defs/binding"}, "occasion_evidence": {"$ref": "#/$defs/binding"},
+        "runtime": {"type": "object", "additionalProperties": false, "required": ["python", "numpy"], "properties": {"python": {"$ref": "#/$defs/text"}, "numpy": {"$ref": "#/$defs/text"}}},
+        "implementation": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/digest"}}
+      }
+    },
+    "unit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["original_sha256", "attempt_id", "unit_id", "source_session", "source_kind", "role", "split", "representation", "review_sha256", "phrase_boundaries_verified", "original_pcm_sha256", "wav", "pcm_sha256", "window", "receipt", "continuous_source_hop_ends"],
+      "properties": {
+        "original_sha256": {"$ref": "#/$defs/digest"}, "attempt_id": {"$ref": "#/$defs/text"}, "unit_id": {"$ref": "#/$defs/digest"}, "source_session": {"$ref": "#/$defs/text"},
+        "source_kind": {"const": "owner_recorded"}, "role": {"const": "positive_verified"}, "split": {"const": "train"}, "representation": {"const": "source_phrase_crop_with_declared_zero_context"},
+        "review_sha256": {"$ref": "#/$defs/digest"}, "phrase_boundaries_verified": {"const": true}, "original_pcm_sha256": {"$ref": "#/$defs/digest"}, "wav": {"$ref": "#/$defs/binding"}, "pcm_sha256": {"$ref": "#/$defs/digest"},
+        "window": {"$ref": "#/$defs/window"}, "receipt": {"$ref": "#/$defs/binding"}, "continuous_source_hop_ends": {"$ref": "#/$defs/hops"}
+      }
+    },
+    "receipt": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "version", "preparation_identity_sha256", "source_binding", "attempt", "window", "wav", "pcm_sha256", "operators"],
+      "properties": {"schema": {"const": "reviewed-positive-window-receipt"}, "version": {"const": 1}, "preparation_identity_sha256": {"$ref": "#/$defs/digest"}, "source_binding": {"$ref": "#/$defs/source"}, "attempt": {"$ref": "#/$defs/attempt"}, "window": {"$ref": "#/$defs/window"}, "wav": {"$ref": "#/$defs/binding"}, "pcm_sha256": {"$ref": "#/$defs/digest"}, "operators": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"enum": ["exact_integer_phrase_crop", "zero_context", "independent_frontend_reset"]}}}
+    },
+    "corpus": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "version", "preparation_identity", "preparation_identity_sha256", "format", "sources", "source_sessions", "review_accepted_cohort", "admitted_cohort", "accepted_but_ineligible", "units", "nonaccepted_attempts", "negatives", "shared_by", "integration_status", "claims", "continuous_context"],
+      "properties": {
+        "schema": {"const": "reviewed-positive-corpus"}, "version": {"const": 1}, "preparation_identity": {"$ref": "#/$defs/identity"}, "preparation_identity_sha256": {"$ref": "#/$defs/digest"},
+        "format": {"type": "object", "additionalProperties": false, "required": ["encoding", "sample_rate", "channels", "sample_width_bytes"], "properties": {"encoding": {"const": "pcm_s16le"}, "sample_rate": {"type": "integer", "minimum": 1}, "channels": {"type": "integer", "minimum": 1}, "sample_width_bytes": {"type": "integer", "minimum": 1}}},
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}}, "source_sessions": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/text"}},
+        "review_accepted_cohort": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/key"}}, "admitted_cohort": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/key"}},
+        "accepted_but_ineligible": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["original_sha256", "attempt_id", "reason"], "properties": {"original_sha256": {"$ref": "#/$defs/digest"}, "attempt_id": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"}}}},
+        "units": {"type": "array", "items": {"$ref": "#/$defs/unit"}},
+        "nonaccepted_attempts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["original_sha256", "attempt"], "properties": {"original_sha256": {"$ref": "#/$defs/digest"}, "attempt": {"$ref": "#/$defs/attempt"}}}},
+        "negatives": {"type": "array", "maxItems": 0},
+        "shared_by": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"enum": ["redmi_only", "redmi_plus_provider"]}},
+        "integration_status": {"const": "prepared_data_only_trainer_integration_pending"}, "claims": {"$ref": "#/$defs/claims"},
+        "continuous_context": {"type": "object", "additionalProperties": false, "required": ["frontend_reset", "coordinates", "zero_padding_added"], "properties": {"frontend_reset": {"const": "once_per_original_source"}, "coordinates": {"const": "original_native_samples"}, "zero_padding_added": {"const": false}}}
+      }
+    }
+  },
+  "oneOf": [{"$ref": "#/$defs/profile"}, {"$ref": "#/$defs/corpus"}, {"$ref": "#/$defs/receipt"}]
+}

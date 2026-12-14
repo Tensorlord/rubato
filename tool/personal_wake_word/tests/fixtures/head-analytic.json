@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "purpose": "technical_fixture_only",
+  "generation_policy": "constant arrays with declared coordinate overrides and diagonal entries; no random input or real frontend features",
+  "profile_file": "prepared_runtime/manifests/classifier.json",
+  "feature_cache_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "feature_fill": 0.125,
+  "weight_specs": [
+    {
+      "fill": 0,
+      "entries": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          2399,
+          1,
+          0.5
+        ]
+      ]
+    },
+    {
+      "fill": 0
+    },
+    {
+      "fill": 1
+    },
+    {
+      "fill": 0
+    },
+    {
+      "fill": 0,
+      "diagonal": 1
+    },
+    {
+      "fill": 0
+    },
+    {
+      "fill": 1
+    },
+    {
+      "fill": 0
+    },
+    {
+      "fill": 0,
+      "entries": [
+        [
+          0,
+          0,
+          0.2
+        ],
+        [
+          1,
+          0,
+          -0.1
+        ]
+      ]
+    },
+    {
+      "fill": -0.5
+    }
+  ],
+  "samples": [
+    {
+      "name": "negative_first",
+      "class": 0,
+      "overrides": [
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          24,
+          95,
+          0.5
+        ]
+      ],
+      "expected_score": 0.2593081370102703
+    },
+    {
+      "name": "positive_last",
+      "class": 1,
+      "overrides": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          24,
+          95,
+          -0.5
+        ]
+      ],
+      "expected_score": 0.6486030560375343
+    },
+    {
+      "name": "positive_varied",
+      "class": 1,
+      "overrides": [
+        [
+          0,
+          0,
+          0.75
+        ],
+        [
+          24,
+          95,
+          0.25
+        ]
+      ],
+      "expected_score": 0.6331694051886584
+    },
+    {
+      "name": "negative_varied",
+      "class": 0,
+      "overrides": [
+        [
+          0,
+          0,
+          -0.75
+        ],
+        [
+          24,
+          95,
+          0.75
+        ]
+      ],
+      "expected_score": 0.25826162454355545
+    }
+  ],
+  "expected": {
+    "input_shape": [
+      1,
+      25,
+      96
+    ],
+    "output_shape": [
+      1,
+      1
+    ],
+    "dtype": "float32",
+    "absolute_score_tolerance": 1e-05,
+    "relative_score_tolerance": 0,
+    "repeats": 2,
+    "optimizer_constructed": false,
+    "fit_executed": false,
+    "weights_changed": false,
+    "accuracy_evidence": false,
+    "personal_inputs_read": false,
+    "independent_oracle": "Real-number arithmetic: population variance layer normalization epsilon 0.001, ReLU twice, then sigmoid(0.2*h0-0.1*h1-0.5); recorded constants independently, never produced by TensorFlow or exporter."
+  },
+  "precision": {
+    "required_tensor_float_32_execution": false
+  },
+  "operation": {
+    "schema": "spc-head-technical-operation",
+    "devices": [
+      "/device:CPU:0",
+      "/device:GPU:0"
+    ],
+    "export_device": "/device:CPU:0",
+    "expected_gpu_count": 1,
+    "expected_compute_capability": [
+      12,
+      0
+    ],
+    "soft_device_placement": false,
+    "synchronous_execution": true,
+    "memory_growth": true,
+    "checkpoint_file": "fixture-checkpoint.npz",
+    "report_file": "technical-result.json"
+  }
+}

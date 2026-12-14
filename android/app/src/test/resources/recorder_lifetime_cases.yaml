@@ -1,0 +1,12 @@
+version: 1
+partialStartFailure: released
+stopDuringAllocation: releasedAfterAllocation
+stopDuringStart: releasedAfterStartup
+readerDoesNotExit: unavailableUntilReaderExit
+teardownDeadlineMs: 10
+routeActivationDeadlineMs: 1500
+startupOrder: allocate|initialize|preferred|callbacks|capture
+partialStartStage: preferred
+initializationFailure: allocatedThenReleased
+allocationFailure: noRecorderToRelease
+failedStartupCleanup: unavailableUntilRelease

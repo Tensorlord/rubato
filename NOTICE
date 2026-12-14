@@ -1,0 +1,80 @@
+Rubato
+Copyright 2026 Tensorlord
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Rubato is not affiliated with, endorsed by or sponsored by Spotify AB.
+"Spotify" is a trademark of Spotify AB. This license grants no rights to
+Spotify's name, marks, SDKs or content; use of the Spotify Web API and the
+Spotify App Remote SDK is governed by Spotify's Developer Terms and Policy.
+
+-------------------------------------------------------------------------------
+Code derived from third-party sources
+-------------------------------------------------------------------------------
+
+tool/dataset_batch/android_resampler.py
+  Port of the Android Open Source Project AudioResampler
+  (platform/frameworks/av).
+  Copyright (C) The Android Open Source Project.
+  Licensed under the Apache License, Version 2.0. Changes are stated in the
+  file header.
+
+tool/dataset_batch/packet_loss_concealment.py
+  Port of the packet loss concealment of CRAS (ChromiumOS audio server,
+  chromiumos/third_party/adhd).
+  Copyright 2019 The Chromium OS Authors; Copyright 2021 The ChromiumOS Authors.
+  Licensed under the BSD 3-Clause License; the license text is reproduced in
+  the file header.
+
+Wake-word feature frontend (Kotlin and Python)
+  The streaming mel-spectrogram / embedding frontend follows the algorithm of
+  openWakeWord by David Scripka (https://github.com/dscripka/openWakeWord),
+  licensed under the Apache License, Version 2.0.
+
+-------------------------------------------------------------------------------
+Components that are NOT included in this repository
+-------------------------------------------------------------------------------
+
+The following are downloaded or supplied locally and keep their own terms:
+
+- openWakeWord pre-trained models (melspectrogram.tflite,
+  embedding_model.tflite), release v0.5.1, by David Scripka: CC BY-NC-SA 4.0
+  according to upstream. The embedding model is a re-implementation of
+  Google's speech_embedding model (Apache-2.0). Any wake-word classifier
+  trained on their features, and any APK bundling them, is subject to those
+  non-commercial, ShareAlike terms; the Apache-2.0 licence of this repository
+  does not apply to such classifiers.
+- Silero VAD model (silero_vad.onnx): MIT License, Copyright (c) 2020-present
+  Silero Team.
+- Spotify App Remote SDK (spotify-app-remote.aar): fetched from Spotify's
+  official android-sdk releases; Spotify's terms apply.
+- Optional offline speech models from the sherpa-onnx releases (see
+  assets/models/README.md): the multilingual NeMo FastConformer CTC model
+  (NVIDIA; terms on its model card) and the Whisper base model (OpenAI, MIT).
+  An APK that bundles one must carry its attribution.
+- Public datasets and measured responses downloaded by the training pipeline
+  at run time, with the licences recorded in the pipeline's source lists:
+  ESC-50 (CC BY-NC 3.0), DEMAND (CC BY-SA 3.0), LibriSpeech and FLEURS
+  (CC BY 4.0), Free Music Archive (only tracks under CC BY, CC0 or public
+  domain), POLIPHONE impulse responses (CC BY 4.0), the Aachen Impulse
+  Response database (MIT) and OpenSLR SLR26 simulated room responses
+  (Apache-2.0). Weights trained on them inherit their terms.
+- Public background recordings listed, with each recording's source page,
+  licence and attribution, in
+  tool/personal_wake_word/negative_sources/background_sources.json and
+  supplied locally or downloaded at run time: EigenScape (Lite) by M. C. Green
+  and D. Murphy (CC BY 4.0) and Freesound recordings under CC0 1.0, CC BY 3.0
+  or CC BY 4.0. Audio converted or mixed from a CC BY recording must carry its
+  attribution.
+- Room-tone recordings of the ACE corpus (J. Eaton, N. D. Gaubitch, A. H. Moore
+  and P. A. Naylor), listed in
+  tool/personal_wake_word/negative_sources/room_tone_sources.json: CC BY-ND 4.0
+  as Imperial College London states it (the Zenodo record states CC BY 4.0).
+  The stricter licence applies: audio adapted from them (mono conversions,
+  mixes) may be used privately but may not be redistributed.
+- Piper text-to-speech (GPL-3.0) runs as an external process and is not
+  distributed with this project. Its voices are downloaded separately and keep
+  their own licences.
+- Tools the developer installs and this repository does not distribute:
+  FFmpeg through PyAV and libsndfile through soundfile (LGPL), Google liblc3
+  (Apache-2.0) and the NVIDIA NGC TensorFlow container (NVIDIA licence).

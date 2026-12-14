@@ -1,0 +1,453 @@
+{
+  "schema": "public-background-sources",
+  "version": 1,
+  "archives": {
+    "eigenscape-lite": "https://zenodo.org/api/records/2628463/files/Lite-EigenScape.zip/content"
+  },
+  "recordings": [
+    {
+      "id": "freesound-503161",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "train",
+      "source_page": "https://freesound.org/people/logancircle2/sounds/503161/",
+      "location": {
+        "original": "503161__logancircle2__gym-ambience-busy-american-gym.aiff"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "\"Gym ambience -- busy American gym\" by logancircle2, https://freesound.org/people/logancircle2/sounds/503161/, CC-BY-4.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-360629",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "train",
+      "source_page": "https://freesound.org/people/Pfannkuchn/sounds/360629/",
+      "location": {
+        "original": "360629__pfannkuchn__fitness-studio-gym-ambience-weights-and-equipment.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"Fitness studio / Gym ambience. Weights and equipment.\" by Pfannkuchn, https://freesound.org/people/Pfannkuchn/sounds/360629/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-708087",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "train",
+      "source_page": "https://freesound.org/people/Rinaldobowles56/sounds/708087/",
+      "location": {
+        "original": "708087__rinaldobowles56__gym-ambience-sound-of-a-gym.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"Gym ambience, sound of a gym. recorded on  H6Zoom XY capsule\" by Rinaldobowles56, https://freesound.org/people/Rinaldobowles56/sounds/708087/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-445772",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "train",
+      "source_page": "https://freesound.org/people/DDT197/sounds/445772/",
+      "location": {
+        "original": "445772__ddt197__gym-ambience-v2.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"Gym ambience V2.WAV\" by DDT197, https://freesound.org/people/DDT197/sounds/445772/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-338289",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "train",
+      "source_page": "https://freesound.org/people/gladkiy/sounds/338289/",
+      "location": {
+        "original": "338289__gladkiy__fight-club-trainings-omni-270216.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"Fight club trainings OMNI 27.02.16.wav\" by gladkiy, https://freesound.org/people/gladkiy/sounds/338289/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-400625",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "train",
+      "source_page": "https://freesound.org/people/Ciuas/sounds/400625/",
+      "location": {
+        "original": "400625__ciuas__gym-2.mp3"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"Gym 2.mp3\" by Ciuas, https://freesound.org/people/Ciuas/sounds/400625/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-328061",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "development",
+      "source_page": "https://freesound.org/people/GuntherDorksen/sounds/328061/",
+      "location": {
+        "original": "328061__guntherdorksen__gym-ambience_-very-busy-gym-ambience.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-3.0",
+        "name": "Creative Commons Attribution 3.0 Unported",
+        "url": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "\"GYM AMBIENCE_ Very busy gym ambience.wav\" by GuntherDorksen, https://freesound.org/people/GuntherDorksen/sounds/328061/, CC-BY-3.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-682662",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "development",
+      "source_page": "https://freesound.org/people/IN-NO-V8/sounds/682662/",
+      "location": {
+        "original": "682662__in-no-v8__muay-thai-gym-training-ambience.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"Muay Thai Gym Training Ambience\" by IN-NO-V8, https://freesound.org/people/IN-NO-V8/sounds/682662/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-875149",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "development",
+      "source_page": "https://freesound.org/people/Gokiaranger/sounds/875149/",
+      "location": {
+        "original": "875149__gokiaranger__fitness-studio-roomtone.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"Fitness Studio Roomtone\" by Gokiaranger, https://freesound.org/people/Gokiaranger/sounds/875149/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-737103",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "final",
+      "source_page": "https://freesound.org/people/ashwinrajashekar/sounds/737103/",
+      "location": {
+        "original": "737103__ashwinrajashekar__boxing-gym.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"Boxing Gym\" by ashwinrajashekar, https://freesound.org/people/ashwinrajashekar/sounds/737103/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-733670",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "final",
+      "source_page": "https://freesound.org/people/Salom%C3%A9_Lubczanski/sounds/733670/",
+      "location": {
+        "original": "733670__salome_lubczanski__ambient-gym-ropeskippin-morning.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "\"Ambient Gym Ropeskippin morning\" by Salomé_Lubczanski, https://freesound.org/people/Salom%C3%A9_Lubczanski/sounds/733670/, CC-BY-4.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "freesound-441502",
+      "provider": "freesound",
+      "background": "gym",
+      "split": "final",
+      "source_page": "https://freesound.org/people/mjaltakona/sounds/441502/",
+      "location": {
+        "original": "441502__mjaltakona__gym.wav"
+      },
+      "channel": "mean",
+      "licence": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "\"gym.wav\" by mjaltakona, https://freesound.org/people/mjaltakona/sounds/441502/, CC0-1.0; mono 16-bit conversion of the original file",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-busy-street-1",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "BusyStreet.1.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), BusyStreet.1, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-busy-street-3",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "BusyStreet.3.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), BusyStreet.3, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-quiet-street-1",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "QuietStreet.1.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), QuietStreet.1, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-quiet-street-5",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "QuietStreet.5.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), QuietStreet.5, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-pedestrian-zone-4",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "PedestrianZone.4.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), PedestrianZone.4, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-pedestrian-zone-8",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "train",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "PedestrianZone.8.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), PedestrianZone.8, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-busy-street-6",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "development",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "BusyStreet.6.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), BusyStreet.6, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-busy-street-7",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "development",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "BusyStreet.7.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), BusyStreet.7, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-quiet-street-3",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "development",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "QuietStreet.3.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), QuietStreet.3, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-busy-street-5",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "final",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "BusyStreet.5.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), BusyStreet.5, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-busy-street-8",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "final",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "BusyStreet.8.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), BusyStreet.8, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    },
+    {
+      "id": "eigenscape-quiet-street-7",
+      "provider": "eigenscape",
+      "background": "street6",
+      "split": "final",
+      "source_page": "https://zenodo.org/records/2628463",
+      "location": {
+        "archive": "eigenscape-lite",
+        "member": "QuietStreet.7.flac"
+      },
+      "channel": 0,
+      "licence": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "EigenScape (M. C. Green and D. Murphy, doi 10.5281/zenodo.2628463), QuietStreet.7, CC-BY-4.0; omnidirectional channel only",
+        "non_commercial": false
+      }
+    }
+  ]
+}

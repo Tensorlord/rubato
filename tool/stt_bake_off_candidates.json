@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "candidates": [
+    {
+      "id": "groq-turbo",
+      "use_vocabulary": false,
+      "price_usd_per_audio_hour": 0.04,
+      "speech_recognition": {
+        "version": 1,
+        "default_backend": "groq",
+        "fallback_order": [
+          "groq"
+        ],
+        "vocabulary_refresh_interval_h": 24,
+        "providers": {
+          "groq": {
+            "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+            "model": "whisper-large-v3-turbo",
+            "language": null,
+            "vocabulary_limit": 40,
+            "request_timeout_s": 15
+          },
+          "elevenlabs": {
+            "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+            "model": "scribe_v3",
+            "language_code": null,
+            "secondary_language_codes": [],
+            "vocabulary_limit": 40,
+            "request_timeout_s": 15
+          }
+        }
+      }
+    },
+    {
+      "id": "groq-v3-auto",
+      "use_vocabulary": true,
+      "price_usd_per_audio_hour": 0.111,
+      "speech_recognition": {
+        "version": 1,
+        "default_backend": "groq",
+        "fallback_order": [
+          "groq"
+        ],
+        "vocabulary_refresh_interval_h": 24,
+        "providers": {
+          "groq": {
+            "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+            "model": "whisper-large-v3",
+            "language": null,
+            "vocabulary_limit": 40,
+            "request_timeout_s": 15
+          },
+          "elevenlabs": {
+            "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+            "model": "scribe_v3",
+            "language_code": null,
+            "secondary_language_codes": [],
+            "vocabulary_limit": 40,
+            "request_timeout_s": 15
+          }
+        }
+      }
+    },
+    {
+      "id": "groq-v3-pl",
+      "use_vocabulary": true,
+      "price_usd_per_audio_hour": 0.111,
+      "speech_recognition": {
+        "version": 1,
+        "default_backend": "groq",
+        "fallback_order": [
+          "groq"
+        ],
+        "vocabulary_refresh_interval_h": 24,
+        "providers": {
+          "groq": {
+            "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+            "model": "whisper-large-v3",
+            "language": "pl",
+            "vocabulary_limit": 40,
+            "request_timeout_s": 15
+          },
+          "elevenlabs": {
+            "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+            "model": "scribe_v3",
+            "language_code": null,
+            "secondary_language_codes": [],
+            "vocabulary_limit": 40,
+            "request_timeout_s": 15
+          }
+        }
+      }
+    },
+    {
+      "id": "elevenlabs-scribe-v3",
+      "use_vocabulary": true,
+      "price_usd_per_audio_hour": 0.25,
+      "speech_recognition": {
+        "version": 1,
+        "default_backend": "elevenlabs",
+        "fallback_order": [
+          "groq"
+        ],
+        "vocabulary_refresh_interval_h": 24,
+        "providers": {
+          "groq": {
+            "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+            "model": "whisper-large-v3",
+            "language": null,
+            "vocabulary_limit": 40,
+            "request_timeout_s": 15
+          },
+          "elevenlabs": {
+            "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+            "model": "scribe_v3",
+            "language_code": null,
+            "secondary_language_codes": [],
+            "vocabulary_limit": 40,
+            "request_timeout_s": 15
+          }
+        }
+      }
+    },
+    {
+      "id": "android-system",
+      "use_vocabulary": true,
+      "price_usd_per_audio_hour": 0,
+      "device_recognizer": {
+        "mode": "default",
+        "language_tag": "pl-PL",
+        "detect_languages": [
+          "pl-PL",
+          "en-US"
+        ],
+        "vocabulary_limit": 40,
+        "trailing_silence_ms": 1000,
+        "result_timeout_s": 30,
+        "segmented_session": true,
+        "partial_results": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# name: sinks (id@address comma-separated)|inputs|expected sink ID|expected input ID
+uniqueMatching: 10@headset-a|20@headset-a|10|20
+addressUnavailable: 11@-|21@-|11|21
+oneAddressUnavailable: 12@headset-b|22@-|12|22
+addressMismatch: 13@headset-a|23@headset-b|-|-
+noSink: -|24@headset-a|-|-
+noInput: 14@headset-a|-|-|-
+multipleSinks: 15@headset-a,16@headset-b|25@headset-a|-|-
+multipleInputs: 17@headset-a|26@headset-a,27@headset-b|-|-

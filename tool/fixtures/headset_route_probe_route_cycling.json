@@ -1,0 +1,26 @@
+{
+  "schema": "voice-audio-routing-fixtures-v1",
+  "version": 2,
+  "readDeadlineMs": 1500,
+  "teardownDeadlineMs": 1000,
+  "maxFramesPerTrial": 8,
+  "postClearObservationMs": 2000,
+  "trials": [
+    {"id": "y00", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y01", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y02", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 0, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y03", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 100, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y04", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 250, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y05", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 500, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y06", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y07", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 0, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y08", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 100, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y09", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 250, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y10", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 500, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y11", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y12", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 0, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y13", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 100, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y14", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 250, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "y15", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 500, "delayedConsumptionMs": 0, "holdMs": 1500}
+  ]
+}

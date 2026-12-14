@@ -1,0 +1,28 @@
+{
+  "schema": "voice-audio-routing-fixtures-v1",
+  "version": 2,
+  "readDeadlineMs": 1500,
+  "teardownDeadlineMs": 1000,
+  "maxFramesPerTrial": 8,
+  "postClearObservationMs": 2000,
+  "trials": [
+    {"id": "f01", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 50},
+    {"id": "f02", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 150},
+    {"id": "f03", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300},
+    {"id": "f04", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 50},
+    {"id": "f05", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 150},
+    {"id": "f06", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300},
+    {"id": "f07", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 50},
+    {"id": "f08", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 150},
+    {"id": "f09", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300},
+    {"id": "f10", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 50},
+    {"id": "f11", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 150},
+    {"id": "f12", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300},
+    {"id": "f13", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 50},
+    {"id": "f14", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 150},
+    {"id": "f15", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300},
+    {"id": "f16", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300},
+    {"id": "f17", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300},
+    {"id": "f18", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "observationWindowEnd", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300}
+  ]
+}

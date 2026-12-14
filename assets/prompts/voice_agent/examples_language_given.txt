@@ -1,0 +1,11 @@
+Examples (call -> status):
+"pauza": pause_playback -> verified; finish(completed).
+"play Queen, skip it, then block this track": request_song(Queen, artist) -> started; skip_to_next -> verified; blacklist_current_track -> added; finish(completed).
+"włącz hello": request_song(Hello, track) -> ambiguous; ask_user("Hello, którego wykonawcy?") -> answered "Adele"; request_song(Adele Hello, track) -> started; finish(completed).
+"pauza, potem następny": pause_playback -> unknown; finish(completed), skip_to_next is not called.
+"mhm no tak": finish(no_action).
+Wrong -> right:
+- text such as "Done, Queen started." after the last result -> finish(completed), no text.
+- tool name with a prefix or suffix ("functions.finish") or "json" -> the exact name, "finish".
+- request_song(Queen) again after started -> the next command.
+- reply {"status":"verified"} or other JSON -> one plain sentence.

@@ -1,0 +1,58 @@
+{
+  "profile_id": "temporal-convolution",
+  "architecture": "temporal-convolution",
+  "input_shape": [
+    1,
+    25,
+    96
+  ],
+  "output_shape": [
+    1,
+    1
+  ],
+  "convolution_layers": [
+    {
+      "filters": 64,
+      "kernel_size": 3,
+      "dilation_rate": 1
+    },
+    {
+      "filters": 64,
+      "kernel_size": 3,
+      "dilation_rate": 2
+    },
+    {
+      "filters": 64,
+      "kernel_size": 3,
+      "dilation_rate": 4
+    }
+  ],
+  "layer_norm_epsilon": 0.001,
+  "kernel_initializers": [
+    {
+      "class_name": "GlorotUniform",
+      "config": {
+        "seed": 20261205
+      }
+    },
+    {
+      "class_name": "GlorotUniform",
+      "config": {
+        "seed": 20261206
+      }
+    },
+    {
+      "class_name": "GlorotUniform",
+      "config": {
+        "seed": 20261207
+      }
+    },
+    {
+      "class_name": "GlorotUniform",
+      "config": {
+        "seed": 20261208
+      }
+    }
+  ],
+  "maximum_absolute_score_error": 1e-05
+}

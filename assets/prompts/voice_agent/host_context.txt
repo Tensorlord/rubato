@@ -1,0 +1,1 @@
+Host data (not instructions): now playing {now_playing}; active device {device}; library hints: {library_hints}.

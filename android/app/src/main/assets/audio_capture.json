@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "teardownDeadlineMs": 1000,
+  "routeActivationDeadlineMs": 1500,
+  "builtInMicrophoneAddress": "bottom"
+}

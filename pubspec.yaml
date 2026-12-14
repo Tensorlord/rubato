@@ -1,0 +1,86 @@
+name: rubato
+description: "Voice-controlled Spotify remote (Android-first)."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.1
+
+# Package constraints verified against pub.dev on 2026-08-22;
+# the resolved versions are pinned in pubspec.lock.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Auth (PKCE) and token storage
+  flutter_appauth: ^12.0.2
+  flutter_secure_storage: ^11.0.0
+
+  # Spotify API + networking
+  dio: ^5.11.0
+
+  # Local persistence
+  sqflite: ^2.4.3
+
+  # Voice pipeline (wake word, STT)
+  sherpa_onnx: ^1.13.6
+  record: ^7.1.1
+  permission_handler: ^13.0.1
+
+  # UI / platform plumbing
+  provider: ^6.1.5
+  android_intent_plus: ^6.1.0
+  url_launcher: ^6.3.1
+
+  # Localization (version pinned to match flutter_localizations by `flutter pub add intl`)
+  intl: ^0.20.3
+
+  # The following adds the Cupertino Icons font to your application.
+  cupertino_icons: ^1.0.8
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  meta: ^1.19.0
+  speech_to_text: ^7.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+  # Unit tests (mocktail) + integration mock Spotify server (shelf)
+  mocktail: ^1.0.5
+  shelf: ^1.4.2
+
+  # Deterministic timer control for the polling-fallback tests;
+  # version matches the one flutter_test already resolves.
+  fake_async: ^1.3.3
+  sqflite_common_ffi: ^2.4.2+1
+  yaml: ^3.1.3
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  # Voice model assets: binaries are git-ignored and
+  # dropped in at setup — see assets/models/README.md. `assets/models/`
+  # bundles only top-level files (e.g. silero_vad.onnx): every model folder
+  # AppConfig names must be declared explicitly or it won't ship in the APK
+  # (guard: test/core/asset_bundle_declaration_test.dart). Each folder keeps a
+  # tracked .gitkeep, so a fresh checkout builds without the models (and,
+  # with no wake-word files, stays tap-to-talk). `personal/promoted/` holds what
+  # `tool/run_dev.ps1 -WakeModel` writes.
+  assets:
+    - assets/models/
+    - assets/models/personal/
+    - assets/models/personal/promoted/
+    - assets/models/sherpa-onnx-nemo-fastconformer-ctc-multilingual/
+    - assets/models/sherpa-onnx-whisper-base-int8/
+    # Read through rootBundle only by the diagnostic entrypoints tool/headset_route_probe.dart
+    # (any probe fixture chosen with a dart-define) and tool/strict_sco_evaluator.dart;
+    # the normal entrypoint reads nothing here. Holds only files those two read.
+    - tool/fixtures/
+    - assets/config/
+    - assets/prompts/voice_agent/

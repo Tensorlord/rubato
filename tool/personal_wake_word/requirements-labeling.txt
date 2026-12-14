@@ -1,0 +1,8 @@
+# Separate Windows local-ASR runtime; never install into the pinned TensorFlow environment.
+faster-whisper==1.2.1
+ctranslate2==4.8.1
+numpy==2.4.4
+av==18.0.0
+tokenizers==0.21.4
+huggingface-hub==0.36.2
+# Optional CUDA DLL packages are inventoried at runtime when present.

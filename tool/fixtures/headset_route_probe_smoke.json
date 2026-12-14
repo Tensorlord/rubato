@@ -1,0 +1,19 @@
+{
+  "schema": "voice-audio-routing-fixtures-v1",
+  "version": 2,
+  "readDeadlineMs": 1500,
+  "teardownDeadlineMs": 1000,
+  "maxFramesPerTrial": 8,
+  "postClearObservationMs": 2000,
+  "builtInMicrophoneAddress": "bottom",
+  "trials": [
+    {"id": "s01", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "s02", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 3000},
+    {"id": "s03", "scenario": "requestAfterClear", "requestedRoute": "bluetoothSco", "startCondition": "afterClearOffset", "startOffsetMs": 100, "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "s04", "scenario": "builtInAfterClear", "requestedRoute": "builtIn", "startCondition": "afterClearOffset", "startOffsetMs": 0, "delayedConsumptionMs": 0, "holdMs": 2000},
+    {"id": "s05", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 1500},
+    {"id": "s06", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 150},
+    {"id": "s07", "scenario": "forcedActivationExpiry", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "forcedActivationDeadlineMs": 300},
+    {"id": "s08", "scenario": "coldAcquisition", "requestedRoute": "bluetoothSco", "startCondition": "releaseEdge", "delayedConsumptionMs": 0, "holdMs": 1500}
+  ]
+}

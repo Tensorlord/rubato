@@ -1,0 +1,124 @@
+{
+  "schema": "synthetic-negative-generation",
+  "version": 5,
+  "speech": {
+    "voices": [
+      {
+        "model": "en_GB-cori-high",
+        "license": {
+          "id": "public-domain",
+          "attribution": "Piper voice en_GB-cori-high (rhasspy/piper-voices); trained on public-domain LibriVox recordings",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_GB/cori/high/MODEL_CARD"
+        },
+        "speakers": {"train": [0], "development": [], "final": []}
+      },
+      {
+        "model": "en_US-ljspeech-high",
+        "license": {
+          "id": "public-domain",
+          "attribution": "Piper voice en_US-ljspeech-high (rhasspy/piper-voices); trained on the public-domain LJ Speech dataset",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_US/ljspeech/high/MODEL_CARD"
+        },
+        "speakers": {"train": [0], "development": [], "final": []}
+      },
+      {
+        "model": "en_US-libritts-high",
+        "license": {
+          "id": "CC-BY-4.0",
+          "attribution": "Piper voice en_US-libritts-high (rhasspy/piper-voices); trained on LibriTTS (Zen et al., 2019)",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_US/libritts/high/MODEL_CARD"
+        },
+        "speakers": {
+          "train": [7, 52, 97, 142, 187, 232, 277, 322, 367, 412, 457, 502],
+          "development": [547, 592, 637, 682],
+          "final": [727, 772, 817, 862]
+        }
+      }
+    ],
+    "providers": {},
+    "spend": null,
+    "text_voice_restrictions": [
+      {
+        "texts": [
+          "Hej spoko",
+          "Hej, spotkanie",
+          "Hej sportowcu",
+          "Hej, stop",
+          "Hej, sprawdź to",
+          "Hej, co tam",
+          "Hej Zosiu",
+          "Hej, słuchaj",
+          "Hej Staszku",
+          "Hej, spokojnie",
+          "Sportify",
+          "Spotykamy się jutro",
+          "To jest spoko",
+          "Stopy mnie bolą po treningu",
+          "Szpital jest zamknięty",
+          "Sposób na wszystko",
+          "Spotkajmy się o szóstej",
+          "Sporty zimowe są fajne",
+          "Często się spotykacie",
+          "Byłem wczoraj w Sopocie",
+          "Postaw to tutaj",
+          "Włącz Spotify",
+          "Przełącz na Spotify",
+          "Otwórz Spotify",
+          "Wyłącz Spotify",
+          "Puść coś na Spotify",
+          "Spotify znowu nie działa",
+          "Słuchałem tego na Spotify",
+          "Spotify, następna piosenka",
+          "Moja playlista na Spotify",
+          "Dzięki, Spotify",
+          "Zatrzymaj Spotify",
+          "Daj głośniej na Spotify",
+          "Nie lubię reklam na Spotify",
+          "Zamknij Spotify",
+          "Mam Spotify premium",
+          "Cześć Spotify",
+          "Włącz Tidala",
+          "Otwórz YouTube",
+          "Sto tysięcy złotych",
+          "Pospać by się przydało",
+          "Sprytny pomysł",
+          "Stop, poczekaj",
+          "Stokrotka",
+          "Szkoda, że tak wyszło",
+          "Spodnie są za długie"
+        ],
+        "allowed_voices": []
+      }
+    ],
+    "renditions_per_text": {
+      "speech": {"train": 3, "development": 1, "final": 1},
+      "positive": {"train": 0, "development": 0, "final": 0},
+      "near_miss": {
+        "train": {"train": 6, "development": 0, "final": 0},
+        "control": {"train": 6, "development": 2, "final": 2},
+        "heldout": {"train": 0, "development": 2, "final": 2}
+      }
+    },
+    "synthesis_variants": [
+      {"length_scale": 1.0, "noise_scale": 0.667, "noise_w_scale": 0.8},
+      {"length_scale": 0.85, "noise_scale": 0.667, "noise_w_scale": 0.8},
+      {"length_scale": 1.15, "noise_scale": 0.667, "noise_w_scale": 0.8},
+      {"length_scale": 1.0, "noise_scale": 0.8, "noise_w_scale": 0.9}
+    ],
+    "levels_dbfs": [-22.0, -28.0, -34.0, -40.0, -46.0],
+    "leading_seconds": 0.4,
+    "minimum_seconds": 2.8
+  },
+  "digital_silence": {
+    "splits": {
+      "train": {"pure_zero_seconds": [3.0, 4.0, 5.0, 6.0], "zero_run_clips": 24},
+      "development": {"pure_zero_seconds": [3.5, 5.5], "zero_run_clips": 8},
+      "final": {"pure_zero_seconds": [4.5, 7.0], "zero_run_clips": 8}
+    },
+    "zero_run_clip_seconds": 6.0,
+    "noise_levels_dbfs": [-80.0, -70.0, -60.0, -50.0, -40.0],
+    "zero_run_milliseconds": [40, 80, 160, 320],
+    "zero_runs_per_clip": {"minimum": 2, "maximum": 6},
+    "seed": 20261110
+  }
+}

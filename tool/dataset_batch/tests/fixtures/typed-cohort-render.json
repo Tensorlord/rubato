@@ -1,0 +1,386 @@
+{
+  "schema": "typed-cohort-render-scenario-v1",
+  "runtime_fixture": "runtime.json",
+  "profile_fixture": "../../profile.json",
+  "config_file": "runtime.json",
+  "source_config_content": {
+    "schema": "sanitized-catalog-binding-v1"
+  },
+  "authority": {
+    "kind": "sanitized_owner_authority",
+    "revision": 1
+  },
+  "metadata": {
+    "schema": "dataset-source-v1",
+    "split": "train",
+    "status": "prepared_not_admitted",
+    "train_admitted": false,
+    "aliases": []
+  },
+  "canonical": {
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "encoding": "PCM_S16LE"
+  },
+  "preparation": {
+    "operation": "canonical_reuse",
+    "native_interval": [
+      0,
+      4
+    ],
+    "max_source_bytes": 4096
+  },
+  "sources": [
+    {
+      "id": "sanitized-redmi",
+      "base_id": "sanitized-redmi",
+      "provider": "redmi",
+      "voice": "owner",
+      "role": "positive",
+      "variant": "clean",
+      "background": null,
+      "lineage": [
+        "sanitized-redmi-original",
+        "owner-confirmed-redmi-session-1"
+      ],
+      "occasion": {
+        "id": "owner-confirmed-redmi-session-1",
+        "authority": "owner_confirmed_single_occasion_date_unknown",
+        "recording_date": null
+      },
+      "target_interval": {
+        "schema": "typed-target-interval-v1",
+        "samples": [
+          0,
+          4
+        ],
+        "sample_rate_hz": 16000,
+        "authority": "human_reviewed_native_interval",
+        "verified": true,
+        "uncertain_context_intervals": [],
+        "outside_target_is_negative": false,
+        "train_admitted": false,
+        "evaluation_eligible": false,
+        "clock": "exact_original_interval_mono16k",
+        "source_original_native_interval": [
+          0,
+          4
+        ],
+        "source_original_rate_hz": 16000,
+        "mapping": "canonical_sample_j_equals_original_start_plus_j"
+      },
+      "pcm16": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "original": {
+        "route": "pc_buds"
+      }
+    },
+    {
+      "id": "sanitized-tts",
+      "base_id": "sanitized-tts",
+      "provider": "azure",
+      "voice": "sanitized-voice",
+      "role": "positive",
+      "variant": "clean",
+      "background": null,
+      "lineage": [
+        "sanitized-tts-original"
+      ],
+      "occasion": {
+        "id": "synthetic-batch-v1",
+        "authority": "source_manifest_synthetic_session",
+        "recording_date": null
+      },
+      "target_interval": {
+        "schema": "typed-target-interval-v1",
+        "samples": [
+          1,
+          3
+        ],
+        "sample_rate_hz": 16000,
+        "authority": "accepted_edited",
+        "verified": false,
+        "uncertain_context_intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "outside_target_is_negative": false,
+        "train_admitted": false,
+        "evaluation_eligible": false,
+        "clock": "corrected_whole_clip_mono16k",
+        "source_original_rate_hz": 24000,
+        "source_original_frames": 6,
+        "source_original_native_enclosure": [
+          1,
+          5
+        ],
+        "mapping": "zero_origin_resampled_clock_enclosure_not_verified_native_boundaries",
+        "resampler_context": "whole_original_with_ceiling_output_frame_and_configured_filter_boundary_extension",
+        "listened_entirely": false,
+        "full_phrase_confirmed": false
+      },
+      "pcm16": [
+        2,
+        3,
+        4,
+        2
+      ],
+      "original": {
+        "route": "synthetic",
+        "frames": 6
+      }
+    },
+    {
+      "id": "sanitized-gym",
+      "base_id": "sanitized-gym",
+      "provider": "owner_recorded",
+      "voice": "ambient",
+      "role": "background",
+      "variant": "background",
+      "background": "gym",
+      "lineage": [
+        "sanitized-gym-original"
+      ],
+      "occasion": {
+        "id": "collection_a_pending_suboccasion_confirmation",
+        "authority": "conservative_group_not_independent_occasion_claim",
+        "recording_date": null
+      },
+      "target_interval": null,
+      "preparation": {
+        "operation": "canonical_reuse",
+        "native_interval": [
+          0,
+          89606
+        ],
+        "max_source_bytes": 1048576
+      },
+      "noise_frames": 89606,
+      "noise_dbfs": -24.0,
+      "original": {
+        "route": "phone_microphone"
+      }
+    },
+    {
+      "id": "sanitized-negative",
+      "base_id": "sanitized-negative",
+      "provider": "owner_recorded",
+      "voice": "ambient",
+      "role": "negative",
+      "variant": "negative",
+      "background": "street6",
+      "lineage": [
+        "sanitized-street-original"
+      ],
+      "occasion": {
+        "id": "outing_b",
+        "authority": "owner_confirmed_shared_outing_with_source_7",
+        "recording_date": null
+      },
+      "target_interval": null,
+      "noise_frames": 50000,
+      "noise_dbfs": -40.0,
+      "preparation": {
+        "operation": "canonical_reuse",
+        "native_interval": [
+          0,
+          50000
+        ],
+        "max_source_bytes": 1048576
+      },
+      "original": {
+        "route": "phone_microphone"
+      }
+    }
+  ],
+  "expected": {
+    "counts": {
+      "clean": 2,
+      "mixed": 4,
+      "negative": 1,
+      "total": 7
+    },
+    "status": "rendered",
+    "train_admitted": false,
+    "mixed_target_samples": {
+      "sanitized-redmi": [
+        44801,
+        44805
+      ],
+      "sanitized-tts": [
+        44802,
+        44804
+      ]
+    },
+    "mixed_uncertain_context": {
+      "sanitized-redmi": [],
+      "sanitized-tts": [
+        [
+          44801,
+          44802
+        ],
+        [
+          44804,
+          44805
+        ]
+      ]
+    },
+    "audio_files": 7,
+    "journal_files": 7,
+    "mixed_levels_dbfs": [
+      -30.0,
+      -50.0
+    ],
+    "context_frames": 44800,
+    "leading_frames": 44801
+  },
+  "malformed_cases": [
+    {
+      "name": "missing_occasion_authority",
+      "source_index": 0,
+      "field": "occasion",
+      "value": {
+        "id": "owner-confirmed-redmi-session-1",
+        "recording_date": null
+      },
+      "error": "selection_occasion"
+    },
+    {
+      "name": "untyped_occasion",
+      "source_index": 0,
+      "field": "occasion",
+      "value": "owner-confirmed-redmi-session-1",
+      "error": "selection_occasion"
+    },
+    {
+      "name": "untyped_recording_date",
+      "source_index": 0,
+      "field": "occasion",
+      "value": {
+        "id": "owner-confirmed-redmi-session-1",
+        "authority": "owner_confirmed_single_occasion_date_unknown",
+        "recording_date": false
+      },
+      "error": "selection_occasion"
+    },
+    {
+      "name": "unknown_split",
+      "source_index": 0,
+      "field": "split",
+      "value": "dev",
+      "error": "selection_split"
+    },
+    {
+      "name": "admission_claim",
+      "source_index": 0,
+      "field": "train_admitted",
+      "value": true,
+      "error": "selection_not_prepared"
+    },
+    {
+      "name": "invalid_source_binding",
+      "source_index": 0,
+      "field": "source",
+      "value": {
+        "path": "sanitized.wav",
+        "sha256": "invalid"
+      },
+      "error": "selection_source_binding"
+    },
+    {
+      "name": "wrong_canonical_rate",
+      "source_index": 0,
+      "path": [
+        "canonical",
+        "sample_rate_hz"
+      ],
+      "value": 48000,
+      "error": "selection_canonical_format"
+    },
+    {
+      "name": "missing_clean_pcm_identity",
+      "source_index": 0,
+      "path": [
+        "canonical",
+        "pcm_sha256"
+      ],
+      "value": null,
+      "error": "selection_canonical_identity"
+    },
+    {
+      "name": "missing_target_samples",
+      "source_index": 0,
+      "field": "target_interval",
+      "value": {
+        "authority": "human_reviewed_native_interval",
+        "verified": true,
+        "uncertain_context_intervals": []
+      },
+      "error": "selection_interval_bounds"
+    },
+    {
+      "name": "untyped_target_authority",
+      "source_index": 0,
+      "path": [
+        "target_interval",
+        "verified"
+      ],
+      "value": "true",
+      "error": "selection_interval_authority"
+    },
+    {
+      "name": "target_outside_source",
+      "source_index": 0,
+      "path": [
+        "target_interval",
+        "samples"
+      ],
+      "value": [
+        0,
+        5
+      ],
+      "error": "selection_interval_bounds"
+    },
+    {
+      "name": "invalid_uncertain_context",
+      "source_index": 1,
+      "path": [
+        "target_interval",
+        "uncertain_context_intervals"
+      ],
+      "value": [
+        [
+          0,
+          5
+        ]
+      ],
+      "error": "selection_context_bounds"
+    },
+    {
+      "name": "untyped_lineage",
+      "source_index": 0,
+      "field": "lineage",
+      "value": [
+        null
+      ],
+      "error": "selection_lineage"
+    },
+    {
+      "name": "missing_content_authorities",
+      "catalog_field": "authority_bindings",
+      "value": [],
+      "error": "selection_authority"
+    }
+  ]
+}

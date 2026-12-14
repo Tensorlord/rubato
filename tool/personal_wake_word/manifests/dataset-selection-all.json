@@ -1,0 +1,10 @@
+{
+  "schema": "dataset-selection",
+  "version": 1,
+  "sources": ["redmi", "azure", "openai", "elevenlabs", "piper"],
+  "exclude_sources": [],
+  "exclude_voices": [],
+  "variants": ["clean", "mixed"],
+  "backgrounds": ["gym", "street6"],
+  "include_negatives": true
+}
